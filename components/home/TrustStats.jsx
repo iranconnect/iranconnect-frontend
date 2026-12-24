@@ -61,7 +61,7 @@ export default function TrustStats({ stats }) {
             className="
               text-2xl md:text-3xl
               font-bold
-              text-turquoise
+              text-accent-accessible
             "
           >
             {item.value}

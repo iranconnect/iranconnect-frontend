@@ -159,14 +159,19 @@ export default function ContactPage() {
                 : "6px 6px 15px rgba(0,0,0,0.1), -6px -6px 15px rgba(255,255,255,0.4)",
           }}
         >
-          <h2 className="text-2xl font-semibold text-center mb-6">Request Account Unblock</h2>
+          <h1 className="text-2xl font-semibold text-center mb-6">Request Account Unblock</h1>
 
           {/* پیام‌های وضعیت */}
-          {errors.global && <p className="text-red-500 text-sm mb-3">{errors.global}</p>}
-          {success && <p className="text-green-500 text-sm mb-3">{success}</p>}
+          {errors.global && <p role="alert" className="text-red-500 text-sm mb-3">{errors.global}</p>}
+          {success && <p role="status" className="text-green-500 text-sm mb-3">{success}</p>}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <label htmlFor="contact-email" className="sr-only">Registered email address</label>
             <input
+              id="contact-email"
+              required
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "contact-email-error" : undefined}
               type="email"
               name="email"
               placeholder="Registered email address"
@@ -174,9 +179,14 @@ export default function ContactPage() {
               onChange={handleChange}
               className={`input-default w-full ${errors.email ? 'border-red-500' : ''}`}
             />
-            {errors.email && <p className="text-red-500 text-xs">{errors.email}</p>}
+            {errors.email && <p id="contact-email-error" role="alert" className="text-red-500 text-xs">{errors.email}</p>}
 
+            <label htmlFor="contact-message" className="sr-only">Explain your account unblock request</label>
             <textarea
+              id="contact-message"
+              required
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={errors.message ? "contact-message-error" : undefined}
               name="message"
               placeholder="Explain your account unblock request"
               rows="4"
@@ -185,7 +195,7 @@ export default function ContactPage() {
               onChange={handleChange}
               className="input-default w-full"
             />
-            {errors.message && <p className="text-red-500 text-xs">{errors.message}</p>}
+            {errors.message && <p id="contact-message-error" role="alert" className="text-red-500 text-xs">{errors.message}</p>}
 
             {/* 🔐 Google reCAPTCHA */}
             <div className="flex justify-center my-3">
@@ -195,7 +205,7 @@ export default function ContactPage() {
                 onChange={(token) => setCaptchaToken(token)}
               />
             </div>
-            {errors.captcha && <p className="text-red-500 text-xs text-center">{errors.captcha}</p>}
+            {errors.captcha && <p id="contact-captcha-error" role="alert" className="text-red-500 text-xs text-center">{errors.captcha}</p>}
 
             <button type="submit" disabled={loading} className="btn-primary w-full">
               {loading ? 'Sending...' : 'Send Verification Request'}

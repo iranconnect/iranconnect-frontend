@@ -1,4 +1,7 @@
 //components/CookieSettingsModal.js
+import { useEffect, useId, useRef } from "react";
+import { X } from "lucide-react";
+import { resolveLaunchLanguage } from "../utils/launchLanguage";
 export default function CookieSettingsModal({ lang, onClose }) {
   const texts = {
     en: {
@@ -7,6 +10,7 @@ export default function CookieSettingsModal({ lang, onClose }) {
       analytics: "Analytics cookies (optional)",
       desc: "You can enable or disable analytics cookies at any time.",
       save: "Save Preferences",
+      close: "Close cookie preferences",
     },
     fr: {
       title: "Préférences des Cookies",
@@ -14,6 +18,7 @@ export default function CookieSettingsModal({ lang, onClose }) {
       analytics: "Cookies analytiques (optionnels)",
       desc: "Vous pouvez activer ou désactiver les cookies analytiques à tout moment.",
       save: "Enregistrer",
+      close: "Fermer les préférences de cookies",
     },
     fa: {
       title: "تنظیمات کوکی‌ها",
@@ -21,44 +26,173 @@ export default function CookieSettingsModal({ lang, onClose }) {
       analytics: "کوکی‌های تحلیلی (اختیاری)",
       desc: "می‌توانید کوکی‌های تحلیلی را در هر زمان فعال یا غیرفعال کنید.",
       save: "ذخیره تنظیمات",
+      close: "بستن تنظیمات کوکی‌ها",
     },
   };
 
-  const t = texts[lang];
+  const activeLanguage = resolveLaunchLanguage(lang);
+  const t = texts[activeLanguage] || texts.en;
+
+  const dialogRef = useRef(null);
+  const closeButtonRef = useRef(null);
+
+  const titleId = useId();
+  const descriptionId = useId();
+  const essentialId = useId();
+  const analyticsId = useId();
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+
+    if (!dialog) return;
+
+    const previousFocus = document.activeElement;
+    const body = document.body;
+    const root = document.documentElement;
+
+    const previousBodyOverflow = body.style.overflow;
+    const previousRootOverflow = root.style.overflow;
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+    body.style.overflow = "hidden";
+    root.style.overflow = "hidden";
+
+    closeButtonRef.current?.focus({
+      preventScroll: true
+    });
+
+    return () => {
+      if (dialog.open) {
+        dialog.close();
+      }
+
+      body.style.overflow = previousBodyOverflow;
+      root.style.overflow = previousRootOverflow;
+
+      if (
+        previousFocus instanceof HTMLElement &&
+        previousFocus.isConnected
+      ) {
+        previousFocus.focus({
+          preventScroll: true
+        });
+      }
+    };
+  }, []);
+
+  function handleCancel(event) {
+    event.preventDefault();
+    onClose();
+  }
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+    <dialog
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      aria-describedby={descriptionId}
+      onCancel={handleCancel}
+      className="
+        fixed inset-0 m-auto
+        w-[90%] max-w-[500px]
+        max-h-[calc(100dvh-2rem)]
+        overflow-y-auto
+        bg-white text-[#0a1a44]
+        rounded-2xl p-6 shadow-xl
+        backdrop:bg-black/40
+      "
+    >
       <div
-        className="bg-white text-[#0a1a44] rounded-2xl p-6 w-[90%] md:w-[500px] shadow-xl"
         style={{
-          textAlign: lang === "fa" ? "right" : "left",
-          fontFamily: lang === "fa" ? "Vazirmatn, sans-serif" : "inherit",
+          textAlign: activeLanguage === "fa" ? "right" : "left",
+          fontFamily: activeLanguage === "fa" ? "Vazirmatn, sans-serif" : "inherit",
         }}
       >
-        <h2 className="text-xl font-semibold mb-4">{t.title}</h2>
+        <div className="flex items-start justify-between gap-3 mb-4">
+          <h2
+            id={titleId}
+            className="text-xl font-semibold"
+          >
+            {t.title}
+          </h2>
+
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            aria-label={t.close}
+            className="
+              flex h-11 w-11 shrink-0
+              items-center justify-center
+              rounded-full
+              hover:bg-gray-100
+              focus-visible:outline
+              focus-visible:outline-2
+              focus-visible:outline-offset-2
+              focus-visible:outline-[#0a1a44]
+              motion-reduce:transition-none
+            "
+          >
+            <X size={22} aria-hidden="true" />
+          </button>
+        </div>
 
         <ul className="space-y-2 text-sm">
           <li className="flex items-center gap-2">
-            <input type="checkbox" checked readOnly />
-            <span>{t.essential}</span>
+            <input
+              id={essentialId}
+              type="checkbox"
+              checked
+              disabled
+            />
+            <label htmlFor={essentialId}>
+              {t.essential}
+            </label>
           </li>
           <li className="flex items-center gap-2">
-            <input type="checkbox" />
-            <span>{t.analytics}</span>
+            <input
+              id={analyticsId}
+              type="checkbox"
+            />
+            <label
+              htmlFor={analyticsId}
+              className="cursor-pointer"
+            >
+              {t.analytics}
+            </label>
           </li>
         </ul>
 
-        <p className="mt-4 text-xs">{t.desc}</p>
+        <p
+          id={descriptionId}
+          className="mt-4 text-xs"
+        >
+          {t.desc}
+        </p>
 
         <div className="flex justify-end mt-6 gap-3">
           <button
+            type="button"
             onClick={onClose}
-            className="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-md text-sm transition-colors"
+            className="
+              bg-gray-200 hover:bg-gray-300
+              min-h-[44px] px-4 py-2
+              rounded-md text-sm transition-colors
+              focus-visible:outline
+              focus-visible:outline-2
+              focus-visible:outline-offset-2
+              focus-visible:outline-[#0a1a44]
+              motion-reduce:transition-none
+            "
           >
             {t.save}
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

@@ -407,9 +407,9 @@ export default function Login() {
               "6px 6px 16px var(--shadow-dark), -6px -6px 16px var(--shadow-light)",
           }}
         >
-          <h2 className="text-2xl font-semibold text-center mb-6">
+          <h1 className="text-2xl font-semibold text-center mb-6">
             Welcome Back 👋
-          </h2>
+          </h1>
 
           {securityMsg && (
             <div
@@ -424,7 +424,9 @@ export default function Login() {
             onSubmit={submit}
             className="space-y-4"
           >
+            <label htmlFor="login-email" className="sr-only">Email address</label>
             <input
+              id="login-email"
               type="email"
               required
               autoComplete="username"
@@ -450,7 +452,9 @@ export default function Login() {
               "
             />
 
+            <label htmlFor="login-password" className="sr-only">Password</label>
             <input
+              id="login-password"
               type="password"
               required
               autoComplete="current-password"
@@ -617,7 +621,7 @@ export default function Login() {
                   py-2
                   text-sm
                   font-medium
-                  text-turquoise
+                  text-accent-on-light
                   transition
                   hover:bg-turquoise
                   hover:text-navy
@@ -634,7 +638,7 @@ export default function Login() {
               <a
                 href="/auth/forgot"
                 className="
-                  text-turquoise
+                  text-accent-on-light
                   font-medium
                 "
               >
@@ -647,7 +651,7 @@ export default function Login() {
               <a
                 href="/auth/register"
                 className="
-                  text-turquoise
+                  text-accent-on-light
                   font-medium
                 "
               >

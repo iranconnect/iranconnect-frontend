@@ -1,9 +1,10 @@
+import { ACTIVE_LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_SWITCHING_ENABLED, resolveLaunchLanguage } from "../utils/launchLanguage";
 // frontend/components/ClaimBusinessWidget.jsx
 import { useState } from "react";
 import apiClient from "../utils/apiClient";
 
 export default function ClaimBusinessWidget({ businessId }) {
-  const [lang, setLang] = useState("en");
+  const [lang, setLang] = useState(DEFAULT_LANGUAGE);
   const [step, setStep] = useState(1);
 
   const [email, setEmail] = useState("");
@@ -166,12 +167,19 @@ export default function ClaimBusinessWidget({ businessId }) {
     <div className="card mt-8">
       <div className="flex justify-between items-center mb-3">
         <h3 className="font-semibold text-lg">{t.title}</h3>
-        <div className="flex gap-2">
-          {["en", "fr", "fa"].map((l) => (
+        <div
+          className="flex gap-2"
+          style={{
+            display: LANGUAGE_SWITCHING_ENABLED
+              ? undefined
+              : "none",
+          }}
+        >
+          {ACTIVE_LANGUAGES.map((l) => (
             <button
               key={l}
               type="button"
-              onClick={() => setLang(l)}
+              onClick={() => setLang(resolveLaunchLanguage(l))}
               className={`text-xs px-2 py-1 rounded ${
                 lang === l
                   ? "bg-[var(--text)] text-[var(--bg)]"

@@ -6,6 +6,7 @@
 /* === Root palette: Light Mode (default) === */
 :root {
   --turquoise: #40E0D0;
+  --text-accent-accessible: #087F75;
   --navy: #0A1D37;
   --white: #ffffff;
   --bg: #ffffff;
@@ -19,6 +20,7 @@
 /* === Dark Mode === */
 [data-theme='dark'] {
   --bg: #0A1D37;
+  --text-accent-accessible: var(--turquoise);
   --text: #e9f1f1;
   --card-bg: #13294b;
   --border: rgba(255, 255, 255, 0.1);
@@ -141,7 +143,7 @@ html, body, #__next {
 /* === Utility === */
 .row { display: flex; gap: 12px; align-items: center; }
 .col { display: flex; flex-direction: column; gap: 8px; }
-.text-muted { color: rgba(10, 29, 55, 0.6); }
+.text-muted { color: rgba(10, 29, 55, 0.65); }
 
 @media (max-width: 640px) {
   .container { padding: 0 12px; }
@@ -314,4 +316,15 @@ html[data-theme="dark"] .search-clear-btn:hover {
 .consent-policy-content .ql-direction-rtl {
   direction: rtl;
   text-align: right;
+}
+
+
+/* Accessible semantic foregrounds — PLR16 */
+.text-accent-accessible {
+  color: var(--text-accent-accessible);
+}
+
+/* Authentication cards may retain light surfaces in dark mode. */
+.text-accent-on-light {
+  color: #087F75;
 }

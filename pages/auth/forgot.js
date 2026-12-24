@@ -111,12 +111,14 @@ export default function ForgotPassword() {
                 : "6px 6px 15px rgba(0,0,0,0.1), -6px -6px 15px rgba(255,255,255,0.4)",
           }}
         >
-          <h2 className="text-2xl font-semibold text-center mb-6">
+          <h1 className="text-2xl font-semibold text-center mb-6">
             Reset your password 🔑
-          </h2>
+          </h1>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            <label htmlFor="forgot-email" className="sr-only">Email address</label>
             <input
+              id="forgot-email"
               type="email"
               required
               placeholder="Email address"
@@ -170,7 +172,7 @@ export default function ForgotPassword() {
                 : "Already have an account?"}{" "}
               <a
                 href="/auth/login"
-                className="text-turquoise font-medium hover:underline"
+                className="text-accent-on-light font-medium hover:underline"
               >
                 {lang === "fa"
                   ? "ورود"

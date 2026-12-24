@@ -1,3 +1,4 @@
+import { ACTIVE_LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_SWITCHING_ENABLED, resolveLaunchLanguage } from "../utils/launchLanguage";
 //frontend/components/ConsentReviewModal.jsx
 import {
   useEffect,
@@ -80,17 +81,11 @@ const TEXTS = {
 };
 
 function getInitialLanguage(value) {
-  const normalized = String(value || "")
-    .trim()
-    .toLowerCase();
-
-  return ["en", "fr", "fa"].includes(normalized)
-    ? normalized
-    : "en";
+  return resolveLaunchLanguage(value);
 }
 
 export default function ConsentReviewModal({
-  initialLanguage = "en",
+  initialLanguage = DEFAULT_LANGUAGE,
   onClose,
   onConfirmed,
 }) {
@@ -271,12 +266,19 @@ export default function ConsentReviewModal({
             </button>
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-2">
-            {["en", "fr", "fa"].map((item) => (
+          <div
+            className="mt-4 flex flex-wrap gap-2"
+            style={{
+              display: LANGUAGE_SWITCHING_ENABLED
+                ? undefined
+                : "none",
+            }}
+          >
+            {ACTIVE_LANGUAGES.map((item) => (
               <button
                 key={item}
                 type="button"
-                onClick={() => setLanguage(item)}
+                onClick={() => setLanguage(resolveLaunchLanguage(item))}
                 className={`rounded-lg border px-3 py-2 text-sm font-medium transition ${
                   language === item
                     ? "border-turquoise bg-turquoise text-navy"

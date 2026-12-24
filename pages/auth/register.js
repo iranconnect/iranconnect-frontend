@@ -150,13 +150,15 @@ export default function Register() {
                 : "6px 6px 15px rgba(0,0,0,0.1), -6px -6px 15px rgba(255,255,255,0.4)",
           }}
         >
-          <h2 className="text-2xl font-semibold text-center mb-6">
+          <h1 className="text-2xl font-semibold text-center mb-6">
             Create Your Account ✨
-          </h2>
+          </h1>
 
           <form onSubmit={submit} className="space-y-4">
             {/* 📧 فیلد ایمیل */}
+            <label htmlFor="register-email" className="sr-only">Email address</label>
             <input
+              id="register-email"
               type="email"
               required
               placeholder="Email address"
@@ -169,34 +171,40 @@ export default function Register() {
 
             {/* 🔒 فیلد رمز عبور */}
             <div className="relative">
-              <input
+              <label htmlFor="register-password" className="sr-only">Password</label>
+            <input
+              id="register-password"
                 type={showPassword ? "text" : "password"}
                 required
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full p-3 rounded-lg border border-gray-300 bg-[#f5f7fa]
+                className="w-full p-3 pr-14 min-h-[48px] rounded-lg border border-gray-300 bg-[#f5f7fa]
                            text-gray-900 shadow-inner focus:outline-none focus:ring-2
                            focus:ring-turquoise"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-3 text-sm text-turquoise"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-controls="register-password"
+                className="absolute right-1 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-md text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
               </button>
             </div>
 
             {/* 🔁 فیلد تکرار رمز عبور */}
             <div className="relative">
-              <input
+              <label htmlFor="register-confirm-password" className="sr-only">Confirm password</label>
+            <input
+              id="register-confirm-password"
                 type={showConfirmPassword ? "text" : "password"}
                 required
                 placeholder="Confirm Password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full p-3 rounded-lg border border-gray-300 bg-[#f5f7fa]
+                className="w-full p-3 pr-14 min-h-[48px] rounded-lg border border-gray-300 bg-[#f5f7fa]
                            text-gray-900 shadow-inner focus:outline-none focus:ring-2
                            focus:ring-turquoise"
               />
@@ -205,12 +213,14 @@ export default function Register() {
                 onClick={() =>
                   setShowConfirmPassword(!showConfirmPassword)
                 }
-                className="absolute right-3 top-3 text-sm text-turquoise"
+                aria-label={showConfirmPassword ? "Hide confirmation password" : "Show confirmation password"}
+                aria-controls="register-confirm-password"
+                className="absolute right-1 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-md text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 {showConfirmPassword ? (
-                  <EyeOff size={18} />
+                  <EyeOff size={18} aria-hidden="true" />
                 ) : (
-                  <Eye size={18} />
+                  <Eye size={18} aria-hidden="true" />
                 )}
               </button>
             </div>
@@ -230,7 +240,7 @@ export default function Register() {
                   setMsgType("info");
                   setShowConsentReview(true);
                 }}
-                className="mt-3 rounded-lg border border-turquoise px-4 py-2 font-medium text-turquoise transition hover:bg-turquoise hover:text-navy"
+                className="mt-3 rounded-lg border border-turquoise px-4 py-2 font-medium text-accent-on-light transition hover:bg-turquoise hover:text-navy"
               >
                 {consentPresentation
                   ? "✓ Policies reviewed and accepted"
@@ -287,7 +297,7 @@ export default function Register() {
               Already have an account?{" "}
               <a
                 href="/auth/login"
-                className="text-turquoise font-medium hover:underline"
+                className="text-accent-on-light font-medium hover:underline"
               >
                 Login
               </a>

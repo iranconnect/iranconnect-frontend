@@ -1,3 +1,4 @@
+import { DEFAULT_LANGUAGE, LANGUAGE_SWITCHING_ENABLED, resolveLaunchLanguage } from "../utils/launchLanguage";
 // components/LegalLayout.js
 import { useEffect, useRef, useState } from "react";
 import LanguageToggle from "./LanguageToggle";
@@ -6,15 +7,54 @@ import Footer from "./Footer";
 import styles from "../styles/legalContent.module.css";
 
 export default function LegalLayout({ texts, editorial = false, normalizePolicy = false }) {
-  const [lang, setLang] = useState("en");
+  const [lang, setLang] = useState(DEFAULT_LANGUAGE);
 
   const contentRef = useRef(null);
 
   useEffect(() => {
     if (!normalizePolicy || !contentRef.current) return;
-    const headings = contentRef.current.querySelectorAll(
+    let headings = contentRef.current.querySelectorAll(
       "h1, h2, h3, h4, h5, h6"
     );
+
+    // PLR16: normalize the verified English Cookie Policy
+    // heading hierarchy without changing stored content.
+    const cookieHeadings = Array.from(headings);
+    const isCookiePolicy =
+      lang === DEFAULT_LANGUAGE &&
+      window.location.pathname.replace(/\/$/, "") === "/cookies";
+
+    const matchesVerifiedHierarchy =
+      cookieHeadings.length === 5 &&
+      cookieHeadings[0].tagName === "H2" &&
+      cookieHeadings.slice(1).every(
+        heading => heading.tagName === "H3"
+      );
+
+    if (isCookiePolicy && matchesVerifiedHierarchy) {
+      cookieHeadings.forEach((heading, index) => {
+        const replacement = document.createElement(
+          index === 0 ? "h1" : "h2"
+        );
+
+        Array.from(heading.attributes).forEach(attribute => {
+          replacement.setAttribute(
+            attribute.name,
+            attribute.value
+          );
+        });
+
+        while (heading.firstChild) {
+          replacement.appendChild(heading.firstChild);
+        }
+
+        heading.replaceWith(replacement);
+      });
+
+      headings = contentRef.current.querySelectorAll(
+        "h1, h2, h3, h4, h5, h6"
+      );
+    }
     headings.forEach((heading, index) => {
       heading.classList.toggle(styles.policyTitle, index === 0);
       heading.classList.toggle(
@@ -35,9 +75,15 @@ export default function LegalLayout({ texts, editorial = false, normalizePolicy 
           textAlign: editorial ? "start" : "justify",
         }}
       >
-        <div className={editorial ? styles.languageBar : undefined}>
-          <LanguageToggle onChange={setLang} />
-        </div>
+        {LANGUAGE_SWITCHING_ENABLED && (
+          <div className={editorial ? styles.languageBar : undefined}>
+            <LanguageToggle
+              onChange={(value) =>
+                setLang(resolveLaunchLanguage(value))
+              }
+            />
+          </div>
+        )}
         {editorial ? <div className={styles.cardStartMarker} aria-hidden="true" /> : null}
 
         {/* 

@@ -1,3 +1,4 @@
+import { DEFAULT_LANGUAGE, getLaunchLanguageDirection } from "../utils/launchLanguage";
 // frontend/pages/_document.js
 import Document, {
   Html,
@@ -9,7 +10,10 @@ import Document, {
 export default class MyDocument extends Document {
   render() {
     return (
-      <Html lang="en">
+      <Html
+        lang={DEFAULT_LANGUAGE}
+        dir={getLaunchLanguageDirection(DEFAULT_LANGUAGE)}
+      >
         <Head>
           <meta
             name="theme-color"

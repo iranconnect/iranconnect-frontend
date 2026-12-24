@@ -1,19 +1,23 @@
+import { ACTIVE_LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_SWITCHING_ENABLED, resolveLaunchLanguage } from "../utils/launchLanguage";
 import { useState } from "react";
 
 export default function LanguageToggle({ onChange }) {
-  const [lang, setLang] = useState("en");
+  const [lang, setLang] = useState(DEFAULT_LANGUAGE);
 
   const handleChange = (newLang) => {
-    setLang(newLang);
-    onChange(newLang);
+    const language = resolveLaunchLanguage(newLang);
+    setLang(language);
+    onChange(language);
   };
+
+  if (!LANGUAGE_SWITCHING_ENABLED) return null;
 
   return (
     <div
       className="flex justify-center gap-3 my-4"
       style={{ direction: "ltr" }} // ⬅️ جهت ثابت LTR برای حفظ ترتیب
     >
-      {["en", "fr", "fa"].map((code) => (
+      {ACTIVE_LANGUAGES.map((code) => (
         <button
           key={code}
           onClick={() => handleChange(code)}

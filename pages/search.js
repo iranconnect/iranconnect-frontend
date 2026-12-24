@@ -1304,7 +1304,9 @@ function Home() {
               >
   
                 {/* Country */}
+                <label htmlFor="search-country" className="sr-only">Country</label>
                 <select
+                  id="search-country"
                   className={selectClass}
                   value={country}
                   onChange={handleCountryChange}
@@ -1325,7 +1327,9 @@ function Home() {
                 </select>
   
                 {/* City */}
+                <label htmlFor="search-city" className="sr-only">City</label>
                 <select
+                  id="search-city"
                   className={selectClass}
                   value={city}
                   onChange={handleCityChange}
@@ -1349,7 +1353,9 @@ function Home() {
                 </select>
   
                 {/* Category */}
+                <label htmlFor="search-category" className="sr-only">Category</label>
                 <select
+                  id="search-category"
                   className={selectClass}
                   value={category}
                   onChange={handleCategoryChange}
@@ -1375,7 +1381,9 @@ function Home() {
                 </select>
   
                 {/* Subcategory */}
+                <label htmlFor="search-subcategory" className="sr-only">Subcategory</label>
                 <select
+                  id="search-subcategory"
                   className={selectClass}
                   value={subcategory}
                   onChange={(e) => {
@@ -1406,7 +1414,9 @@ function Home() {
                 </select>
   
                 {/* Search input */}
-                <input
+                <label htmlFor="search-query" className="sr-only">Search by name or address</label>
+            <input
+              id="search-query"
                   className="
                     input-default w-full h-11
                     sm:col-span-2 sm:row-start-2

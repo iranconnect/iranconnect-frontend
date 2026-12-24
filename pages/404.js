@@ -47,7 +47,7 @@ export default function Custom404() {
           font-size: 64px;
           font-weight: 800;
           line-height: 1;
-          color: #27bdb8;
+          color: var(--text-accent-accessible);
         }
 
         h1 {

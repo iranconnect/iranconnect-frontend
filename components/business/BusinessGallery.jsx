@@ -207,7 +207,9 @@ export default function BusinessGallery({ biz }) {
 
     element.scrollBy({
       left: direction * 300,
-      behavior: "smooth",
+      behavior: window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches ? "auto" : "smooth",
     });
   }
 
@@ -241,8 +243,8 @@ export default function BusinessGallery({ biz }) {
               border border-gray-200
               bg-white/90
               shadow-md backdrop-blur
-              transition-all duration-200
-              hover:scale-105
+              transition-all motion-reduce:transition-none duration-200
+              hover:scale-105 motion-reduce:hover:scale-100
               hover:bg-white
               hover:shadow-lg
               disabled:cursor-not-allowed
@@ -263,7 +265,7 @@ export default function BusinessGallery({ biz }) {
           ref={scrollRef}
           className="
             flex gap-3 overflow-x-auto
-            scroll-smooth no-scrollbar px-8
+            scroll-smooth motion-reduce:scroll-auto no-scrollbar px-8
           "
         >
           {gallery.map(
@@ -293,9 +295,9 @@ export default function BusinessGallery({ biz }) {
                   className="
                     h-[120px] w-full
                     object-cover
-                    transition-transform
+                    transition-transform motion-reduce:transition-none
                     duration-200
-                    hover:scale-105
+                    hover:scale-105 motion-reduce:hover:scale-100
                   "
                 />
               </button>
@@ -322,8 +324,8 @@ export default function BusinessGallery({ biz }) {
               border border-gray-200
               bg-white/90
               shadow-md backdrop-blur
-              transition-all duration-200
-              hover:scale-105
+              transition-all motion-reduce:transition-none duration-200
+              hover:scale-105 motion-reduce:hover:scale-100
               hover:bg-white
               hover:shadow-lg
               disabled:cursor-not-allowed

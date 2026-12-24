@@ -1,3 +1,4 @@
+import { ACTIVE_LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_SWITCHING_ENABLED, resolveLaunchLanguage } from "../utils/launchLanguage";
 // frontend/components/CookieConsent.js
 import { useEffect, useState } from "react";
 import CookieSettingsModal from "./CookieSettingsModal";
@@ -26,7 +27,7 @@ export default function CookieConsent({
   const { status } = useAuthSession();
   const [visible, setVisible] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
-  const [lang, setLang] = useState("en");
+  const [lang, setLang] = useState(DEFAULT_LANGUAGE);
   const [texts, setTexts] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -36,7 +37,7 @@ export default function CookieConsent({
       localStorage.getItem("iran_lang") ||
       document.documentElement.getAttribute("lang") ||
       "en";
-    setLang(stored);
+    setLang(resolveLaunchLanguage(stored));
   }, []);
 
   /* 📄 Load cookie banner texts */
@@ -185,12 +186,17 @@ export default function CookieConsent({
 
         <div
           className="flex justify-center mt-3 gap-2"
-          style={{ direction: "ltr" }}
+          style={{
+            direction: "ltr",
+            display: LANGUAGE_SWITCHING_ENABLED
+              ? undefined
+              : "none",
+          }}
         >
-          {["en", "fr", "fa"].map((l) => (
+          {ACTIVE_LANGUAGES.map((l) => (
             <button
               key={l}
-              onClick={() => setLang(l)}
+              onClick={() => setLang(resolveLaunchLanguage(l))}
               className={`text-xs px-2 py-1 rounded-md transition-all ${
                 lang === l
                   ? "bg-[#0a1a44] text-white"
