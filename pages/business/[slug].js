@@ -1,3 +1,4 @@
+import { usePageCopy } from "../../locales/pageCopy";
 import { useRouter } from "next/router";
 //pages/business/[slug].js 
 import Head from "next/head";
@@ -318,6 +319,7 @@ export default function BusinessBySlug({
   biz: initialBiz,
   isStaging,
 }) {
+  const { ui, lang, dir } = usePageCopy();
   const router = useRouter();
 
   const footerRef = useRef(null);
@@ -624,19 +626,19 @@ export default function BusinessBySlug({
   if (isAdminPreviewBootstrap) {
     if (!isAuthReady) {
       return (
-        <div className="min-h-screen flex items-center justify-center">
-          <p>Loading...</p>
+        <div data-ic-content="" lang={lang} dir={dir} className="min-h-screen flex items-center justify-center">
+          <p>{ui("Loading...")}</p>
         </div>
       );
     }
 
     if (!isLoggedIn || !isAdminView) {
       return (
-        <div className="min-h-screen flex items-center justify-center px-4">
+        <div data-ic-content="" lang={lang} dir={dir} className="min-h-screen flex items-center justify-center px-4">
           <div className="text-center">
-            <h1 className="text-2xl font-semibold">Not Found</h1>
+            <h1 className="text-2xl font-semibold">{ui("Not Found")}</h1>
             <p className="mt-2 text-sm opacity-70">
-              The requested business profile is not available.
+              {ui("The requested business profile is not available.")}
             </p>
           </div>
         </div>
@@ -648,8 +650,8 @@ export default function BusinessBySlug({
       profileAudience === "reconciling"
     ) {
       return (
-        <div className="min-h-screen flex items-center justify-center">
-          <p>Loading...</p>
+        <div data-ic-content="" lang={lang} dir={dir} className="min-h-screen flex items-center justify-center">
+          <p>{ui("Loading...")}</p>
         </div>
       );
     }
@@ -659,11 +661,11 @@ export default function BusinessBySlug({
       biz?.admin_preview !== true
     ) {
       return (
-        <div className="min-h-screen flex items-center justify-center px-4">
+        <div data-ic-content="" lang={lang} dir={dir} className="min-h-screen flex items-center justify-center px-4">
           <div className="text-center">
-            <h1 className="text-2xl font-semibold">Not Found</h1>
+            <h1 className="text-2xl font-semibold">{ui("Not Found")}</h1>
             <p className="mt-2 text-sm opacity-70">
-              The requested business profile is not available.
+              {ui("The requested business profile is not available.")}
             </p>
           </div>
         </div>
@@ -677,8 +679,8 @@ export default function BusinessBySlug({
     !isProfileReady
   ) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p>Loading...</p>
+      <div data-ic-content="" lang={lang} dir={dir} className="min-h-screen flex items-center justify-center">
+        <p>{ui("Loading...")}</p>
       </div>
     );
   }
@@ -807,7 +809,7 @@ export default function BusinessBySlug({
       <div className="flex flex-col min-h-screen">
         <Header />
 
-        <main
+        <main lang={lang} dir={dir}
            className="flex-1 flex items-center justify-center px-4 py-4 md:pb-4"
            style={{
              backgroundColor: "#ffffff",

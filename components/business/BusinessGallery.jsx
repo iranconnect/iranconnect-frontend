@@ -1,4 +1,5 @@
 //frontend/components/business/BusinessGallery.jsx
+import { usePageCopy } from "../../locales/pageCopy";
 import {
   useCallback,
   useEffect,
@@ -12,6 +13,7 @@ import {
 import GalleryLightbox from "./GalleryLightbox";
 
 export default function BusinessGallery({ biz }) {
+  const { ui } = usePageCopy();
   const [activeIndex, setActiveIndex] = useState(null);
   const [stripState, setStripState] = useState({
     hasOverflow: false,
@@ -220,10 +222,10 @@ export default function BusinessGallery({ biz }) {
   return (
     <section className="card mt-6">
       <h2 className="text-xl font-semibold mb-4">
-        Gallery
+        {ui("Gallery")}
       </h2>
 
-      <div className="relative mt-4">
+      <div dir="ltr" className="relative mt-4">
         {showStripControls && (
           <button
             type="button"
@@ -233,7 +235,7 @@ export default function BusinessGallery({ biz }) {
             disabled={
               !stripState.canScrollLeft
             }
-            aria-label="Scroll gallery left"
+            aria-label={ui("Scroll gallery left")}
             className="
               absolute left-2 top-1/2 z-10
               flex h-10 w-10
@@ -281,15 +283,11 @@ export default function BusinessGallery({ biz }) {
                   overflow-hidden
                   rounded-xl
                 "
-                aria-label={`Open gallery image ${
-                  index + 1
-                } for ${biz.name}`}
+                aria-label={ui("Open gallery image {0} for {1}", index + 1, biz.name)}
               >
                 <img
                   src={image}
-                  alt={`Gallery image ${
-                    index + 1
-                  } for ${biz.name}`}
+                  alt={ui("Gallery image {0} for {1}", index + 1, biz.name)}
                   loading="lazy"
                   decoding="async"
                   className="
@@ -314,7 +312,7 @@ export default function BusinessGallery({ biz }) {
             disabled={
               !stripState.canScrollRight
             }
-            aria-label="Scroll gallery right"
+            aria-label={ui("Scroll gallery right")}
             className="
               absolute right-2 top-1/2 z-10
               flex h-10 w-10

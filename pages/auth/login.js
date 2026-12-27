@@ -1,5 +1,7 @@
+import { isConcurrentNotice } from "../../locales/feedback";
 // frontend/pages/auth/login.js
 
+import { usePageCopy } from "../../locales/pageCopy";
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import ReCAPTCHA from "react-google-recaptcha";
@@ -13,6 +15,7 @@ import ConsentReviewModal from "../../components/ConsentReviewModal";
 import { isSafeInternalPath } from "../../utils/navigationHistory";
 
 export default function Login() {
+  const { ui, lang, dir } = usePageCopy();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberEmail, setRememberEmail] =
@@ -26,7 +29,6 @@ export default function Login() {
 
   const [loading, setLoading] = useState(false);
 
-  const [lang, setLang] = useState("en");
 
   const [showConsent, setShowConsent] = useState(false);
 
@@ -106,16 +108,6 @@ export default function Login() {
         setRememberEmail(true);
       }
     } catch {}
-  }, []);
-
-  /* ───────────────────────────────────────────────
-     🔵 Load language
-  ─────────────────────────────────────────────── */
-  useEffect(() => {
-    const initialLang =
-      document.documentElement.getAttribute("lang") || "en";
-
-    setLang(initialLang);
   }, []);
 
   /* ───────────────────────────────────────────────
@@ -375,12 +367,12 @@ export default function Login() {
       }}
     >
       <Head>
-        <title>Login — IranConnect</title>
+        <title>{ui("Login — IranConnect")}</title>
         <meta name="robots" content="noindex,nofollow" />
       </Head>
       <Header />
 
-      <main
+      <main lang={lang} dir={dir}
         style={{
           flex: 1,
           display: "flex",
@@ -408,29 +400,38 @@ export default function Login() {
           }}
         >
           <h1 className="text-2xl font-semibold text-center mb-6">
-            Welcome Back 👋
+            {ui("Welcome Back 👋")}
           </h1>
 
           {securityMsg && (
-            <div
-              className="mb-4"
-              dangerouslySetInnerHTML={{
-                __html: securityMsg,
-              }}
-            />
+            <div className="mb-4">
+              {isConcurrentNotice(securityMsg) ? (
+                <>
+                  <div style={{"background": "#fff7d6", "color": "#6b4e00", "padding": "12px 14px", "border": "1px solid #f4e2a4", "borderRadius": "12px", "fontSize": "13px", "marginBottom": "10px"}}>
+                    <strong>{ui.feedback("Security notice")}</strong><br />
+                    {ui.feedback("You were logged out because we detected a login from another device. If this wasn't you, please reset your password.")}
+                  </div>
+                  <a href="/auth/forgot" style={{"display": "block", "textAlign": "center", "padding": "10px", "background": "#00c4b4", "color": "#0a1b2a", "borderRadius": "10px", "fontWeight": "600", "textDecoration": "none"}}>
+                    {ui.feedback("Reset password")}
+                  </a>
+                </>
+              ) : (
+                <bdi dir="auto">{ui.feedback(securityMsg)}</bdi>
+              )}
+            </div>
           )}
 
           <form
             onSubmit={submit}
             className="space-y-4"
           >
-            <label htmlFor="login-email" className="sr-only">Email address</label>
+            <label htmlFor="login-email" className="sr-only">{ui("Email address")}</label>
             <input
-              id="login-email"
+              dir="ltr" id="login-email"
               type="email"
               required
               autoComplete="username"
-              placeholder="Email address"
+              placeholder={ui("Email address")}
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
@@ -452,13 +453,13 @@ export default function Login() {
               "
             />
 
-            <label htmlFor="login-password" className="sr-only">Password</label>
+            <label htmlFor="login-password" className="sr-only">{ui("Password")}</label>
             <input
-              id="login-password"
+              dir="ltr" id="login-password"
               type="password"
               required
               autoComplete="current-password"
-              placeholder="Password"
+              placeholder={ui("Password")}
               value={password}
               onChange={(e) =>
                 setPassword(e.target.value)
@@ -505,7 +506,7 @@ export default function Login() {
               />
 
               <span>
-                Remember my email on this device
+                {ui("Remember my email on this device")}
               </span>
             </label>
 
@@ -555,8 +556,8 @@ export default function Login() {
               "
             >
               {loading
-                ? "Logging in…"
-                : "Login"}
+                ? ui("Logging in…")
+                : ui("Login")}
             </button>
           </form>
 
@@ -583,7 +584,7 @@ export default function Login() {
                     text-red-500
                   "
                 >
-                  {msg}
+                  {ui.feedback(msg)}
                 </p>
               </div>
             ) : (
@@ -597,7 +598,7 @@ export default function Login() {
                   color: "var(--text)",
                 }}
               >
-                {msg}
+                {ui.feedback(msg)}
               </p>
             )
           )}
@@ -627,14 +628,14 @@ export default function Login() {
                   hover:text-navy
                 "
               >
-                Verify email
+                {ui("Verify email")}
               </button>
             </div>
           )}  
 
           <div className="mt-6 text-center text-sm">
             <p>
-              Forgot your password?{" "}
+              {ui("Forgot your password?")}{" "}
               <a
                 href="/auth/forgot"
                 className="
@@ -642,12 +643,12 @@ export default function Login() {
                   font-medium
                 "
               >
-                Recover it here
+                {ui("Recover it here")}
               </a>
             </p>
 
             <p className="mt-2">
-              Don’t have an account?{" "}
+              {ui("Don’t have an account?")}{" "}
               <a
                 href="/auth/register"
                 className="
@@ -655,7 +656,7 @@ export default function Login() {
                   font-medium
                 "
               >
-                Sign up
+                {ui("Sign up")}
               </a>
             </p>
           </div>

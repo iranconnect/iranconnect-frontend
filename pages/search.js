@@ -1,4 +1,7 @@
 // frontend/pages/search.js
+import { catalogLabel } from "../locales/catalog";
+import { useLanguage } from "../contexts/LanguageContext";
+import { search, searchSort } from "../locales/search";
 import { useEffect, useRef, useState } from "react";
 import Header from '../components/Header';
 import SiteHead from "../components/SiteHead";
@@ -26,39 +29,6 @@ const SEARCH_SORT_OPTIONS = [
   "name_asc",
   "name_desc",
 ];
-
-const SEARCH_SORT_LABELS = {
-  en: [
-    "Sort by",
-    "Newest first",
-    "Oldest first",
-    "Verified first",
-    "Highest rated",
-    "Most reviewed",
-    "Name A–Z",
-    "Name Z–A",
-  ],
-  fr: [
-    "Trier par",
-    "Plus récents",
-    "Plus anciens",
-    "Vérifiés en priorité",
-    "Mieux notés",
-    "Plus d’avis",
-    "Nom A–Z",
-    "Nom Z–A",
-  ],
-  fa: [
-    "مرتب‌سازی بر اساس",
-    "جدیدترین‌ها",
-    "قدیمی‌ترین‌ها",
-    "تأییدشده‌ها در اولویت",
-    "بالاترین امتیاز",
-    "بیشترین تعداد نظرات",
-    "نام، صعودی",
-    "نام، نزولی",
-  ],
-};
 
 function normalizeSearchSort(value) {
   return typeof value === "string" &&
@@ -90,6 +60,8 @@ export default function SearchPage() {
    🔵 صفحه اصلی سرچ (بدون تغییر منطق)
    ============================================================================ */
 function Home() {
+  const { lang, dir } = useLanguage();
+  const t = search[lang];
   const router = useRouter();
   const userInteractedRef = useRef(false);
   const searchRequestVersionRef = useRef(0);
@@ -109,7 +81,6 @@ function Home() {
 
   const [sort, setSort] = useState(DEFAULT_SEARCH_SORT);
   const [sortingBusy, setSortingBusy] = useState(false);
-  const [sortLanguage, setSortLanguage] = useState("en");
 
   const [q, setQ] = useState('');
   const [country, setCountry] = useState('');
@@ -132,32 +103,6 @@ function Home() {
   ] = useState(false);
   const [loadingCities, setLoadingCities] = useState(false);
   const [theme, setTheme] = useState('light');
-
-  useEffect(() => {
-    const updateLanguage = () => {
-      const language = String(
-        router.locale ||
-        document.documentElement.lang ||
-        "en"
-      ).toLowerCase().split("-")[0];
-
-      setSortLanguage(
-        ["en", "fr", "fa"].includes(language)
-          ? language
-          : "en"
-      );
-    };
-
-    updateLanguage();
-
-    const observer = new MutationObserver(updateLanguage);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["lang"],
-    });
-
-    return () => observer.disconnect();
-  }, [router.locale]);
 
   useEffect(() => {
     return () => {
@@ -978,11 +923,11 @@ function Home() {
 
       if (err?.code === "SEARCH_QUERY_TOO_LONG") {
         setSearchError(
-          "Search text must not exceed 100 characters."
+          "long"
         );
       } else if (err?.response?.status === 429) {
         setSearchError(
-          "Too many search requests. Please wait a moment and try again."
+          "busy"
         );
       } else if (
         err?.code === "ECONNABORTED" ||
@@ -990,11 +935,11 @@ function Home() {
         err?.response?.status === 504
       ) {
         setSearchError(
-          "The search timed out. Please try again."
+          "timeout"
         );
       } else {
         setSearchError(
-          "Unable to load search results. Please try again."
+          "loadError"
         );
       }
 
@@ -1258,7 +1203,7 @@ function Home() {
     }, SEARCH_SORT_DEBOUNCE_MS);
   }
 
-  const sortLabels = SEARCH_SORT_LABELS[sortLanguage];
+  const sortLabels = searchSort[lang];
 
   const selectedCategory = categories.find(
     (item) => item.slug === category
@@ -1278,10 +1223,10 @@ function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white transition-colors">
-      <SiteHead title="Search Iranian Businesses & Professionals — IranConnect" />
+      <SiteHead title={t.headline} />
       <Header />
   
-      <main className="flex-1 px-4 py-6 md:py-8">
+      <main lang={lang} dir={dir} className="flex-1 px-4 py-6 md:py-8">
         <div className="mx-auto w-full max-w-5xl">
   
           {/* Filters */}
@@ -1304,14 +1249,15 @@ function Home() {
               >
   
                 {/* Country */}
-                <label htmlFor="search-country" className="sr-only">Country</label>
+                <label htmlFor="search-country" className="sr-only">{t.country}</label>
                 <select
+                  dir={dir}
                   id="search-country"
                   className={selectClass}
                   value={country}
                   onChange={handleCountryChange}
                 >
-                  <option value="">Country</option>
+                  <option value="">{t.country}</option>
 
                   {country && !countries.some(
                     (item) => item.country === country
@@ -1327,8 +1273,9 @@ function Home() {
                 </select>
   
                 {/* City */}
-                <label htmlFor="search-city" className="sr-only">City</label>
+                <label htmlFor="search-city" className="sr-only">{t.city}</label>
                 <select
+                  dir={dir}
                   id="search-city"
                   className={selectClass}
                   value={city}
@@ -1336,7 +1283,7 @@ function Home() {
                   disabled={loadingCities}
                 >
                   <option value="">
-                    {loadingCities ? 'Loading cities...' : 'City'}
+                    {loadingCities ? t.loadingCities : t.city}
                   </option>
 
                   {city && !cities.some(
@@ -1353,20 +1300,21 @@ function Home() {
                 </select>
   
                 {/* Category */}
-                <label htmlFor="search-category" className="sr-only">Category</label>
+                <label htmlFor="search-category" className="sr-only">{t.category}</label>
                 <select
+                  dir={dir}
                   id="search-category"
                   className={selectClass}
                   value={category}
                   onChange={handleCategoryChange}
                 >
-                  <option value="">Category</option>
+                  <option value="">{t.category}</option>
 
                   {category && !categories.some(
                     (item) => item.slug === category
                   ) && (
                     <option value={category}>
-                      {FEATURED_CATEGORY_NAMES[category] || category}
+                      {catalogLabel(lang, "category", FEATURED_CATEGORY_NAMES[category] || category)}
                     </option>
                   )}
 
@@ -1375,14 +1323,15 @@ function Home() {
                       key={cat.id}
                       value={cat.slug}
                     >
-                      {cat.name}
+                      {catalogLabel(lang, "category", cat)}
                     </option>
                   ))}
                 </select>
   
                 {/* Subcategory */}
-                <label htmlFor="search-subcategory" className="sr-only">Subcategory</label>
+                <label htmlFor="search-subcategory" className="sr-only">{t.subcategory}</label>
                 <select
+                  dir={dir}
                   id="search-subcategory"
                   className={selectClass}
                   value={subcategory}
@@ -1391,15 +1340,15 @@ function Home() {
                     setSubcategory(e.target.value);
                   }}
                 >
-                  <option value="">Subcategory</option>
+                  <option value="">{t.subcategory}</option>
 
                   {subcategory && !visibleSubcategories.some(
                     (item) => item.slug === subcategory
                   ) && (
                     <option value={subcategory} disabled>
-                      {subcategories.find(
+                      {catalogLabel(lang, "subcategory", subcategories.find(
                         (item) => item.slug === subcategory
-                      )?.name || subcategory} (Unavailable)
+                      )) || subcategory} {t.unavailable}
                     </option>
                   )}
 
@@ -1408,20 +1357,20 @@ function Home() {
                       key={sub.id}
                       value={sub.slug}
                     >
-                      {sub.name}
+                      {catalogLabel(lang, "subcategory", sub)}
                     </option>
                   ))}
                 </select>
   
                 {/* Search input */}
-                <label htmlFor="search-query" className="sr-only">Search by name or address</label>
+                <label htmlFor="search-query" className="sr-only">{t.byName}</label>
             <input
-              id="search-query"
+              id="search-query" dir="auto"
                   className="
                     input-default w-full h-11
                     sm:col-span-2 sm:row-start-2
                   "
-                  placeholder="Search by name or address"
+                  placeholder={t.byName}
                   maxLength={SEARCH_QUERY_MAX_LENGTH}
                   value={q}
                   onChange={(event) => {
@@ -1438,7 +1387,7 @@ function Home() {
                   "
                   type="submit"
                 >
-                  Search
+                  {t.search}
                 </button>
                 
                 {/* Clear button */}
@@ -1453,7 +1402,7 @@ function Home() {
                     sm:row-start-2
                   "
                 >
-                  Clear
+                  {t.clear}
                 </button>
   
               </form>
@@ -1462,7 +1411,7 @@ function Home() {
   
           {/* Results */}
           <section>
-            <div className="mb-4 flex w-full flex-wrap items-center justify-start gap-3 text-left" dir="ltr">
+            <div className="mb-4 flex w-full flex-wrap items-center justify-start gap-3 [text-align:start]" dir={dir}>
               <label
                 htmlFor="search-sort"
                 className="flex shrink-0 items-center gap-2 text-sm font-medium text-black"
@@ -1490,14 +1439,14 @@ function Home() {
                 id="search-sort"
                 value={sort}
                 onChange={handleSortChange}
-                dir={sortLanguage === "fa" ? "rtl" : "ltr"}
+                dir={dir}
                 disabled={
                   isInitializing ||
                   loadingMore ||
                   (loading && !sortingBusy) ||
                   !appliedFiltersRef.current
                 }
-                className={`h-11 min-w-0 flex-1 cursor-pointer rounded-xl border px-3 text-left text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#159b91] disabled:cursor-not-allowed disabled:opacity-60 sm:w-[200px] sm:flex-none ${
+                className={`h-11 min-w-0 flex-1 cursor-pointer rounded-xl border px-3 [text-align:start] text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#159b91] disabled:cursor-not-allowed disabled:opacity-60 sm:w-[200px] sm:flex-none ${
                   theme === "dark"
                     ? "border-[#243e5e] bg-[#13294b] text-white [color-scheme:dark]"
                     : "border-[#d9e2ec] bg-[#f5f8fa] text-[#0b1c34] [color-scheme:light]"
@@ -1516,11 +1465,11 @@ function Home() {
                 role="alert"
                 className="mb-4 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4 text-sm text-[var(--text)]"
               >
-                {searchError}
+                {t[searchError]}
               </div>
             )}
             {loading ? (
-              <p>Loading...</p>
+              <p>{t.loading}</p>
             ) : searchError && businesses.length === 0 ? null
             : businesses.length === 0 ? (
               <div
@@ -1559,7 +1508,7 @@ function Home() {
                 </svg>
 
                 <p className="text-lg font-semibold">
-                  No results found.
+                  {t.empty}
                 </p>
 
                 <p
@@ -1569,7 +1518,7 @@ function Home() {
                       : "mt-2 text-sm text-slate-600"
                   }
                 >
-                  Try adjusting your search filters.
+                  {t.adjust}
                 </p>
               </div>
             ) : (
@@ -1614,8 +1563,8 @@ function Home() {
                       "
                     >
                       {loadingMore
-                        ? "Loading..."
-                        : "Load more"}
+                        ? t.loading
+                        : t.more}
                     </button>
                   </div>
                 )}

@@ -1,7 +1,11 @@
 //frontend/components/home/HeroCTA.jsx
+import { useLanguage } from "../../contexts/LanguageContext";
+import { home } from "../../locales/home";
 import Link from "next/link";
 
 export default function HeroCTA() {
+  const { lang } = useLanguage();
+  const t = home[lang];
   return (
     <div
       className="
@@ -20,7 +24,7 @@ export default function HeroCTA() {
           px-8
         "
       >
-        Explore Businesses
+        {t.explore}
       </Link>
 
       <Link
@@ -32,7 +36,7 @@ export default function HeroCTA() {
           text-center
         "
       >
-        Add Your Business
+        {t.add}
       </Link>
     </div>
   );

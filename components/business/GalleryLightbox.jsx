@@ -1,3 +1,4 @@
+import { usePageCopy } from "../../locales/pageCopy";
 import {
   useCallback,
   useEffect,
@@ -20,6 +21,7 @@ export default function GalleryLightbox({
   onActiveIndexChange,
   onClose,
 }) {
+  const { ui, lang, dir } = usePageCopy();
   const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
   const previousFocusRef = useRef(null);
@@ -240,9 +242,9 @@ export default function GalleryLightbox({
   return createPortal(
     <div
       ref={dialogRef}
-      role="dialog"
+      role="dialog" lang={lang} dir={dir} data-ic-content=""
       aria-modal="true"
-      aria-label={`${businessName} gallery preview`}
+      aria-label={ui("{0} gallery preview", businessName)}
       className={`
         fixed inset-0 z-[10000]
         flex items-center justify-center
@@ -258,7 +260,7 @@ export default function GalleryLightbox({
         ref={closeButtonRef}
         type="button"
         onClick={requestClose}
-        aria-label="Close gallery preview"
+        aria-label={ui("Close gallery preview")}
         className="
           absolute z-20
           flex h-11 w-11
@@ -285,7 +287,7 @@ export default function GalleryLightbox({
         <button
           type="button"
           onClick={showPreviousImage}
-          aria-label="Previous gallery image"
+          aria-label={ui("Previous gallery image")}
           className="
             absolute left-4 z-20
             flex h-11 w-11
@@ -326,9 +328,7 @@ export default function GalleryLightbox({
       >
         <img
           src={activeImage}
-          alt={`Gallery image ${
-            activeIndex + 1
-          } for ${businessName}`}
+          alt={ui("Gallery image {0} for {1}", activeIndex + 1, businessName)}
           draggable={false}
           className="
             max-h-[90vh]
@@ -345,7 +345,7 @@ export default function GalleryLightbox({
         <button
           type="button"
           onClick={showNextImage}
-          aria-label="Next gallery image"
+          aria-label={ui("Next gallery image")}
           className="
             absolute right-4 z-20
             flex h-11 w-11

@@ -1,4 +1,6 @@
 //components/admin/BusinessWizard/StepServicesTags.jsx
+import { catalogLabel } from "../../../locales/catalog";
+import { useWizardCopy } from "../../../locales/wizardCopy";
 import { useEffect, useRef, useState } from "react";
 import apiClient from "../../../utils/apiClient";
 
@@ -29,6 +31,8 @@ export default function StepServicesTags({
   canEditField = () => true,
   isRequestedField = () => false,
 }) {
+  const wc = useWizardCopy();
+  const catalogLang = wc.fa ? "fa" : "en";
   const [services, setServices] = useState([]);
   const [tags, setTags] = useState([]);
   const [loadingServices, setLoadingServices] = useState(false);
@@ -343,31 +347,31 @@ export default function StepServicesTags({
   return (
     <div className="admin-section">
       <h2 className="admin-title mb-1">
-        {stepCopy.title}
+        {wc(stepCopy.title)}
       </h2>
       
       <p className="admin-muted mb-6">
-        {mode === "admin-create-ticket" || mode === "admin-edit-request" ? "Step 2 of 5 — Review submitted details and media" : stepCopy.subtitle}
+        {mode === "admin-create-ticket" || mode === "admin-edit-request" ? "Step 2 of 5 — Review submitted details and media" : wc(stepCopy.subtitle)}
       </p>
 
       {/* SERVICES */}
       <div className="mb-8">
         <h4 className="font-semibold mb-2">
-          {stepCopy.servicesTitle}
+          {wc(stepCopy.servicesTitle)}
           {mode === "admin-edit-request" && isRequestedField("services") && (<span className="ml-2 text-xs font-semibold text-red-600">Changed</span>)}
         </h4>
 
         {loadingServices ? (
           <p className="text-sm opacity-70">
-            Loading services…
+            {wc("Loading services…")}
           </p>
         ) : !subcategoryIds.length ? (
           <p className="text-sm opacity-70">
-            Please go back and select at least one subcategory.
+            {wc("Please go back and select at least one subcategory.")}
           </p>
         ) : services.length === 0 ? (
           <p className="text-sm opacity-70">
-            No active services are available for the selected subcategory.
+            {wc("No active services are available for the selected subcategory.")}
           </p>
         ) : (
           <>
@@ -383,7 +387,7 @@ export default function StepServicesTags({
                     />
         
                     <span title={s.description}>
-                      {s.name}
+                      {catalogLabel(catalogLang, "service", s)}
                     </span>
                   </label>
                 </div>
@@ -392,7 +396,7 @@ export default function StepServicesTags({
         
             {validationErrors.has("services") && (
               <p className="text-red-500 text-sm mt-2">
-                Please complete this field.
+                {wc("Please complete this field.")}
               </p>
             )}
           </>
@@ -402,24 +406,24 @@ export default function StepServicesTags({
       {/* TAGS */}
       <div className="mb-8">
         <h4 className="font-semibold mb-2">
-          {stepCopy.tagsTitle}
+          {wc(stepCopy.tagsTitle)}
           {mode === "admin-edit-request" && isRequestedField("tags") && (<span className="ml-2 text-xs font-semibold text-red-600">Changed</span>)}
         </h4>
 
         {loadingTags ? (
   <p className="text-sm opacity-70">
-    Loading tags…
+    {wc("Loading tags…")}
       </p>
     ) : tags.length === 0 ? (
       <p className="text-sm opacity-70">
-        No tags available for the selected category and services.
+        {wc("No tags available for the selected category and services.")}
       </p>
     ) : (
       <div className="space-y-6">
     
         <TagGroup
-          title="General tags"
-          description="Broad tags that can apply to many businesses."
+          title={wc("General tags")}
+          description={wc("Broad tags that can apply to many businesses.")}
           tags={generalTags}
           selectedTags={selectedTags}
           onToggle={toggleTag}
@@ -427,8 +431,8 @@ export default function StepServicesTags({
         />
     
         <TagGroup
-          title="Category tags"
-          description="Tags related to your selected business category."
+          title={wc("Category tags")}
+          description={wc("Tags related to your selected business category.")}
           tags={categoryTags}
           selectedTags={selectedTags}
           onToggle={toggleTag}
@@ -436,8 +440,8 @@ export default function StepServicesTags({
         />
     
         <TagGroup
-          title="Service-specific tags"
-          description="Tags suggested from the services you selected."
+          title={wc("Service-specific tags")}
+          description={wc("Tags suggested from the services you selected.")}
           tags={serviceTags}
           selectedTags={selectedTags}
           onToggle={toggleTag}
@@ -452,9 +456,7 @@ export default function StepServicesTags({
         <div className="mt-4 mb-6 border border-red-500 bg-red-50 rounded-lg p-4">
       
           <p className="text-sm text-red-700 font-medium mb-3">
-            You are about to remove all business tags.
-            Tags help users discover your business more easily.
-            Do you want to continue without any tags?
+            {wc("You are about to remove all business tags. Tags help users discover your business more easily. Do you want to continue without any tags?")}
           </p>
       
           <label className="flex items-start gap-2 text-sm text-red-700 cursor-pointer">
@@ -468,7 +470,7 @@ export default function StepServicesTags({
             />
       
             <span>
-              I understand that removing all tags may reduce business discoverability.
+              {wc("I understand that removing all tags may reduce business discoverability.")}
             </span>
           </label>
       
@@ -481,7 +483,7 @@ export default function StepServicesTags({
           className="admin-btn admin-btn-secondary"
           onClick={onBack}
         >
-          Back
+          {wc("Back")}
         </button>
 
         <button
@@ -489,7 +491,7 @@ export default function StepServicesTags({
           onClick={onNext}
           disabled={!canProceed}
         >
-          {stepCopy.nextLabel}
+          {wc(stepCopy.nextLabel)}
         </button>
       </div>
     </div>
@@ -503,6 +505,8 @@ function TagGroup({
   onToggle,
   disabled = false,
 }) {
+  const { fa } = useWizardCopy();
+  const catalogLang = fa ? "fa" : "en";
   if (!tags.length) {
     return null;
   }
@@ -533,7 +537,7 @@ function TagGroup({
             />
 
             <span title={tag.seo_description}>
-              {tag.name}
+              {catalogLabel(catalogLang, "tag", tag)}
             </span>
           </label>
         ))}

@@ -1,4 +1,5 @@
 //frontend/pages/auth/register.js
+import { usePageCopy } from "../../locales/pageCopy";
 import { useState, useEffect } from "react";
 import apiClient from "../../utils/apiClient"; // ← axios حذف شد و apiClient جایگزین شد
 import Head from "next/head";
@@ -9,6 +10,7 @@ import { Eye, EyeOff } from "lucide-react";
 import ConsentReviewModal from "../../components/ConsentReviewModal";
 
 export default function Register() {
+  const { ui, lang, dir } = usePageCopy();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -18,7 +20,6 @@ export default function Register() {
   const [msgType, setMsgType] = useState("info");
   const [loading, setLoading] = useState(false);
   const [theme, setTheme] = useState("light");
-  const [lang, setLang] = useState("en");
 
   const [showConsentReview, setShowConsentReview] =
     useState(false);
@@ -28,16 +29,11 @@ export default function Register() {
   
   const [captchaToken, setCaptchaToken] = useState(null);
 
-  /* 🎨 Theme & Language Watch */
+  /* 🎨 Theme watch */
   useEffect(() => {
     const currentTheme =
       document.documentElement.getAttribute("data-theme") || "light";
     setTheme(currentTheme);
-
-    // ❗ دیگر از localStorage خوانده نمی‌شود — HttpOnly
-    const htmlLang =
-      document.documentElement.getAttribute("lang") || "en";
-    setLang(htmlLang);
 
     const observer = new MutationObserver(() => {
       const newTheme = document.documentElement.getAttribute("data-theme");
@@ -121,12 +117,12 @@ export default function Register() {
       }}
     >
       <Head>
-        <title>Create Account — IranConnect</title>
+        <title>{ui("Create Account — IranConnect")}</title>
         <meta name="robots" content="noindex,nofollow" />
       </Head>
       <Header />
 
-      <main
+      <main lang={lang} dir={dir}
         style={{
           flex: 1,
           display: "flex",
@@ -151,17 +147,17 @@ export default function Register() {
           }}
         >
           <h1 className="text-2xl font-semibold text-center mb-6">
-            Create Your Account ✨
+            {ui("Create Your Account ✨")}
           </h1>
 
           <form onSubmit={submit} className="space-y-4">
             {/* 📧 فیلد ایمیل */}
-            <label htmlFor="register-email" className="sr-only">Email address</label>
+            <label htmlFor="register-email" className="sr-only">{ui("Email address")}</label>
             <input
-              id="register-email"
+              dir="ltr" id="register-email"
               type="email"
               required
-              placeholder="Email address"
+              placeholder={ui("Email address")}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full p-3 rounded-lg border border-gray-300 bg-[#f5f7fa]
@@ -171,12 +167,12 @@ export default function Register() {
 
             {/* 🔒 فیلد رمز عبور */}
             <div className="relative">
-              <label htmlFor="register-password" className="sr-only">Password</label>
+              <label htmlFor="register-password" className="sr-only">{ui("Password")}</label>
             <input
-              id="register-password"
+              dir="ltr" id="register-password"
                 type={showPassword ? "text" : "password"}
                 required
-                placeholder="Password"
+                placeholder={ui("Password")}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full p-3 pr-14 min-h-[48px] rounded-lg border border-gray-300 bg-[#f5f7fa]
@@ -186,7 +182,7 @@ export default function Register() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={showPassword ? ui("Hide password") : ui("Show password")}
                 aria-controls="register-password"
                 className="absolute right-1 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-md text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
@@ -196,12 +192,12 @@ export default function Register() {
 
             {/* 🔁 فیلد تکرار رمز عبور */}
             <div className="relative">
-              <label htmlFor="register-confirm-password" className="sr-only">Confirm password</label>
+              <label htmlFor="register-confirm-password" className="sr-only">{ui("Confirm password")}</label>
             <input
-              id="register-confirm-password"
+              dir="ltr" id="register-confirm-password"
                 type={showConfirmPassword ? "text" : "password"}
                 required
-                placeholder="Confirm Password"
+                placeholder={ui("Confirm Password")}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 className="w-full p-3 pr-14 min-h-[48px] rounded-lg border border-gray-300 bg-[#f5f7fa]
@@ -213,7 +209,7 @@ export default function Register() {
                 onClick={() =>
                   setShowConfirmPassword(!showConfirmPassword)
                 }
-                aria-label={showConfirmPassword ? "Hide confirmation password" : "Show confirmation password"}
+                aria-label={showConfirmPassword ? ui("Hide confirmation password") : ui("Show confirmation password")}
                 aria-controls="register-confirm-password"
                 className="absolute right-1 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-md text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
@@ -228,9 +224,7 @@ export default function Register() {
             {/* 🧾 پذیرش سیاست‌ها */}
             <div className="mt-4 rounded-xl border p-4 text-sm leading-6">
               <p className="font-medium">
-                Before creating your account, please review and accept
-                IranConnect’s Terms of Service, Privacy Policy, and
-                Cookie Policy.
+                {ui("Before creating your account, please review and accept IranConnect’s Terms of Service, Privacy Policy, and Cookie Policy.")}
               </p>
             
               <button
@@ -243,13 +237,13 @@ export default function Register() {
                 className="mt-3 rounded-lg border border-turquoise px-4 py-2 font-medium text-accent-on-light transition hover:bg-turquoise hover:text-navy"
               >
                 {consentPresentation
-                  ? "✓ Policies reviewed and accepted"
-                  : "Review and accept policies"}
+                  ? ui("✓ Policies reviewed and accepted")
+                  : ui("Review and accept policies")}
               </button>
             
               {consentPresentation?.presentationExpiresAt && (
                 <p className="mt-2 text-xs opacity-70">
-                  Your policy review is valid for 20 minutes.
+                  {ui("Your policy review is valid for 20 minutes.")}
                 </p>
               )}
             </div>
@@ -272,7 +266,7 @@ export default function Register() {
               className="w-full bg-turquoise text-navy py-2 rounded-lg font-medium shadow-md
                          hover:bg-turquoise/90 transition-all duration-200 mt-4"
             >
-              {loading ? "Registering..." : "Sign Up"}
+              {loading ? ui("Registering...") : ui("Sign Up")}
             </button>
           </form>
 
@@ -287,19 +281,19 @@ export default function Register() {
                   : "text-gray-700"
               }`}
             >
-              {msg}
+              {ui.feedback(msg)}
             </p>
           )}
 
           {/* لینک ورود */}
           <div className="mt-6 text-center text-sm">
             <p>
-              Already have an account?{" "}
+              {ui("Already have an account?")}{" "}
               <a
                 href="/auth/login"
                 className="text-accent-on-light font-medium hover:underline"
               >
-                Login
+                {ui("Login")}
               </a>
             </p>
           </div>

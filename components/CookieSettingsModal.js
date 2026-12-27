@@ -1,8 +1,8 @@
+import { useLanguage } from "../contexts/LanguageContext";
 //components/CookieSettingsModal.js
 import { useEffect, useId, useRef } from "react";
 import { X } from "lucide-react";
-import { resolveLaunchLanguage } from "../utils/launchLanguage";
-export default function CookieSettingsModal({ lang, onClose }) {
+export default function CookieSettingsModal({ onClose }) {
   const texts = {
     en: {
       title: "Cookie Preferences",
@@ -30,7 +30,7 @@ export default function CookieSettingsModal({ lang, onClose }) {
     },
   };
 
-  const activeLanguage = resolveLaunchLanguage(lang);
+  const { lang: activeLanguage, dir } = useLanguage();
   const t = texts[activeLanguage] || texts.en;
 
   const dialogRef = useRef(null);
@@ -92,6 +92,9 @@ export default function CookieSettingsModal({ lang, onClose }) {
     <dialog
       ref={dialogRef}
       role="dialog"
+      lang={activeLanguage}
+      dir={dir}
+      data-ic-content=""
       aria-modal="true"
       aria-labelledby={titleId}
       aria-describedby={descriptionId}

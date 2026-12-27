@@ -1,5 +1,6 @@
 // frontend/components/business/ReviewRestrictionAcknowledgementModal.jsx
 
+import { usePageCopy } from "../../locales/pageCopy";
 import {
   useEffect,
   useId,
@@ -12,6 +13,7 @@ export default function ReviewRestrictionAcknowledgementModal({
   error = "",
   onAcknowledge,
 }) {
+  const { ui, lang, dir } = usePageCopy();
   const titleId = useId();
   const descriptionId = useId();
 
@@ -143,7 +145,7 @@ export default function ReviewRestrictionAcknowledgementModal({
     >
       <div
         ref={dialogRef}
-        role="dialog"
+        role="dialog" lang={lang} dir={dir} data-ic-content=""
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
@@ -187,7 +189,7 @@ export default function ReviewRestrictionAcknowledgementModal({
             font-semibold
           "
         >
-          Review submissions temporarily disabled
+          {ui("Review submissions temporarily disabled")}
         </h2>
 
         <p
@@ -200,7 +202,7 @@ export default function ReviewRestrictionAcknowledgementModal({
             text-justify-pro
           "
         >
-          {notice.message}
+          <bdi dir="auto">{notice.message === "Review submissions are temporarily disabled." ? ui.feedback(notice.message) : notice.message}</bdi>
         </p>
 
         {restrictionUntilLabel && (
@@ -215,12 +217,12 @@ export default function ReviewRestrictionAcknowledgementModal({
             "
           >
             <p className="text-sm font-semibold">
-              Restriction period
+              {ui("Restriction period")}
             </p>
 
             <p className="mt-1 text-sm opacity-75">
-              Review submissions are disabled until{" "}
-              {restrictionUntilLabel}
+              {ui("Review submissions are disabled until")}{" "}
+              {ui(restrictionUntilLabel)}
             </p>
           </div>
         )}
@@ -258,8 +260,8 @@ export default function ReviewRestrictionAcknowledgementModal({
           "
         >
           {loading
-            ? "Recording acknowledgement..."
-            : "I understand"}
+            ? ui("Recording acknowledgement...")
+            : ui("I understand")}
         </button>
 
         <p
@@ -270,8 +272,7 @@ export default function ReviewRestrictionAcknowledgementModal({
             opacity-65
           "
         >
-          Selecting “I understand” confirms that
-          you have seen this warning.
+          {ui("Selecting “I understand” confirms that you have seen this warning.")}
         </p>
       </div>
     </div>

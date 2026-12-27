@@ -174,7 +174,7 @@ export default function AdminLayout({
     return (
       <>
         <AdminPageHead pathname={router.pathname} />
-        <div className="flex items-center justify-center min-h-screen bg-[var(--bg)] text-[var(--text)]">
+        <div lang="en" dir="ltr" className="flex items-center justify-center min-h-screen bg-[var(--bg)] text-[var(--text)]">
         <div className="text-center">
           <img
             src={
@@ -214,7 +214,7 @@ export default function AdminLayout({
     <>
       <AdminPageHead pathname={router.pathname} />
       <SentryContextReady.Provider value={sentryReady}>
-      <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex transition-colors">
+      <div lang="en" dir="ltr" className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex transition-colors">
         <Sidebar role={role} />
 
         <div className="flex-1 min-w-0 flex flex-col">
@@ -223,7 +223,7 @@ export default function AdminLayout({
             currentTheme={theme}
           />
 
-          <main className="admin-main transition-all duration-300">
+          <main lang="en" dir="ltr" className="admin-main transition-all duration-300">
             {children}
           </main>
         </div>

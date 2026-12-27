@@ -1,4 +1,5 @@
 //components/admin/BusinessWizard/index.jsx
+import { WizardScope } from "../../../locales/wizardCopy";
 import { useEffect, useState } from "react";
 import StepBasicInfo from "./StepBasicInfo";
 import StepServicesTags from "./StepServicesTags";
@@ -713,7 +714,7 @@ export default function BusinessWizard({
   }
 
   return (
-    <>
+    <WizardScope mode={mode}>
       {isAdminRequestWorkflow && (
         <div className="admin-card mb-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -907,6 +908,6 @@ export default function BusinessWizard({
           }}
         />
       )}
-    </>
+    </WizardScope>
   );
 }

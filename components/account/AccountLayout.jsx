@@ -1,4 +1,6 @@
 // frontend/components/account/AccountLayout.jsx
+import { useLanguage } from "../../contexts/LanguageContext";
+import { shared } from "../../locales/shared";
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import Head from "next/head";
@@ -37,21 +39,23 @@ function buildLoginRedirectUrl(returnTo) {
  * - Touch business logic of pages
  */
 export default function AccountLayout({ children }) {
+  const { lang, dir } = useLanguage();
+  const t = shared[lang];
   const router = useRouter();
 
   const accountTitles = {
-    "/account": "My Account — IranConnect",
-    "/account/businesses": "My Businesses — IranConnect",
-    "/account/requests": "My Requests — IranConnect",
-    "/account/new-business": "Add Business — IranConnect",
-    "/account/update-business": "Update Business — IranConnect",
-    "/account/delete-business": "Delete Business — IranConnect",
-    "/account/change-password": "Change Password — IranConnect",
-    "/account/contact-support": "Contact Support — IranConnect",
+    "/account": t.myAccount,
+    "/account/businesses": t.mine,
+    "/account/requests": t.myRequests,
+    "/account/new-business": t.addBusiness,
+    "/account/update-business": t.updateBusiness,
+    "/account/delete-business": t.deleteBusiness,
+    "/account/change-password": t.changePassword,
+    "/account/contact-support": t.support,
   };
 
   const pageTitle =
-    accountTitles[router.pathname] || "My Account — IranConnect";
+    accountTitles[router.pathname] || t.myAccount;
 
 
   const { status, role } = useAuthSession();
@@ -112,9 +116,9 @@ export default function AccountLayout({ children }) {
           <meta name="robots" content="noindex,nofollow" />
         </Head>
         <Header />
-        <main className="flex-1 flex items-center justify-center">
+        <main lang={lang} dir={dir} className="flex-1 flex items-center justify-center">
           <p className="text-sm text-gray-500">
-            Loading account...
+            {t.loadingAccount}
           </p>
         </main>
         <Footer />
@@ -133,7 +137,7 @@ export default function AccountLayout({ children }) {
           <meta name="robots" content="noindex,nofollow" />
         </Head>
         <Header />
-        <main className="flex-1 section-gap">
+        <main lang={lang} dir={dir} className="flex-1 section-gap">
           <div className="container-app">
             {children}
           </div>

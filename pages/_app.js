@@ -1,6 +1,8 @@
 // frontend/pages/_app.js
 import "../styles/globals_v3.css";
 import "../styles/admin.css";
+import "../styles/localization.css";
+import { LanguageProvider } from "../contexts/LanguageContext";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
@@ -152,7 +154,9 @@ function AppContent({ Component, pageProps }) {
 export default function App(props) {
   return (
     <AuthSessionProvider>
-      <AppContent {...props} />
+      <LanguageProvider>
+        <AppContent {...props} />
+      </LanguageProvider>
     </AuthSessionProvider>
   );
 }

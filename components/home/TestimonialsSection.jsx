@@ -1,4 +1,5 @@
 //frontend/components/home/TestimonialsSection.jsx
+import { useLanguage } from "../../contexts/LanguageContext";
 import SectionWrapper from "./SectionWrapper";
 import SectionTitle from "./SectionTitle";
 import RevealOnScroll from "../ui/RevealOnScroll";
@@ -6,12 +7,13 @@ import RevealOnScroll from "../ui/RevealOnScroll";
 import testimonials from "../../data/testimonials";
 
 export default function TestimonialsSection() {
+  const { lang } = useLanguage();
   return (
     <SectionWrapper>
       <RevealOnScroll>
         <SectionTitle
-          title="What Our Community Says"
-          subtitle="Experiences shared by members of the Iranian community."
+          title={lang === "fa" ? "نظر اعضای جامعهٔ ما" : "What Our Community Says"}
+          subtitle={lang === "fa" ? "تجربه‌هایی که اعضای جامعهٔ ایرانی به اشتراک گذاشته‌اند." : "Experiences shared by members of the Iranian community."}
           center
         />
       </RevealOnScroll>

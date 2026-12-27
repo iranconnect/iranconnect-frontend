@@ -1,4 +1,6 @@
 // components/admin/BusinessWizard/StepBasicInfo.jsx
+import { catalogLabel } from "../../../locales/catalog";
+import { useWizardCopy } from "../../../locales/wizardCopy";
 import { useEffect, useState } from "react";
 import apiClient from "../../../utils/apiClient";
 
@@ -93,6 +95,8 @@ export default function StepBasicInfo({
   canEditField = () => true,
   isRequestedField = () => false,
 }) {
+  const wc = useWizardCopy();
+  const catalogLang = wc.fa ? "fa" : "en";
   const [categories, setCategories] = useState([]);
   const [subcategories, setSubcategories] = useState([]);
   const [loadingSubs, setLoadingSubs] = useState(false);
@@ -370,34 +374,34 @@ export default function StepBasicInfo({
   return (
     <div className="admin-section">
       <h2 className="admin-title mb-1">
-        {stepCopy.title}
+        {wc(stepCopy.title)}
       </h2>
       
       <p className="admin-muted mb-6">
-        {mode === "admin-create-ticket" || mode === "admin-edit-request" ? "Step 1 of 5 — Review submitted details and media" : stepCopy.subtitle}
+        {mode === "admin-create-ticket" || mode === "admin-edit-request" ? "Step 1 of 5 — Review submitted details and media" : wc(stepCopy.subtitle)}
       </p>
 
 
       {/* Business display name */}
       <div className="mb-5">
         <label className="admin-label">
-          Business name *
+          {wc("Business name *")}
           {mode === "admin-edit-request" && isRequestedField("name") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
         </label>
-        <input
+        <input dir={wc.fa ? "auto" : undefined}
           type="text"
           className="admin-input"
           value={data?.name || ""}
           onChange={(e) => setField("name", e.target.value)}
           disabled={!canEditField("name")}
-          placeholder="e.g. Tehran Legal Services"
+          placeholder={wc("e.g. Tehran Legal Services")}
           required
         />
         {validationErrors.has("name") && (
           <p className="text-red-500 text-sm mt-1">
-            Please complete this field.
+            {wc("Please complete this field.")}
           </p>
         )}
       </div>
@@ -405,7 +409,7 @@ export default function StepBasicInfo({
       {/* Category */}
       <div className="mb-5">
         <label className="admin-label">
-          Business category *
+          {wc("Business category *")}
           {mode === "admin-edit-request" && isRequestedField("category_id") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
@@ -428,17 +432,17 @@ export default function StepBasicInfo({
 
           required
         >
-          <option value="">Select category</option>
+          <option value="">{wc("Select category")}</option>
           {categories.map((c) => (
             <option key={c.id} value={c.id}>
-              {c.name}
+              {catalogLabel(catalogLang, "category", c)}
             </option>
           ))}
         </select>
         
         {validationErrors.has("category_id") && (
           <p className="text-red-500 text-sm mt-1">
-            Please complete this field.
+            {wc("Please complete this field.")}
           </p>
         )}
         
@@ -448,17 +452,17 @@ export default function StepBasicInfo({
       {categoryId && (
         <div className="mb-6">
           <label className="admin-label">
-            Subcategories *
+            {wc("Subcategories *")}
           {mode === "admin-edit-request" && isRequestedField("subcategory_ids") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
           </label>
 
           {loadingSubs ? (
-            <p className="admin-hint">Loading…</p>
+            <p className="admin-hint">{wc("Loading…")}</p>
           ) : subcategories.length === 0 ? (
             <p className="admin-hint">
-              No subcategories available.
+              {wc("No subcategories available.")}
             </p>
           ) : (
             <>
@@ -474,14 +478,14 @@ export default function StepBasicInfo({
                       disabled={!canEditSubcategories}
                       onChange={() => toggleSubcategory(sub.id)}
                     />
-                    {sub.name}
+                    {catalogLabel(catalogLang, "subcategory", sub)}
                   </label>
                 ))}
               </div>
           
               {validationErrors.has("subcategory_ids") && (
                 <p className="text-red-500 text-sm mt-2">
-                  Please complete this field.
+                  {wc("Please complete this field.")}
                 </p>
               )}
             </>
@@ -492,12 +496,12 @@ export default function StepBasicInfo({
       {/* Legal name */}
       <div className="mb-5">
         <label className="admin-label">
-          Legal name
+          {wc("Legal name")}
           {mode === "admin-edit-request" && isRequestedField("legal_name") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
         </label>
-        <input
+        <input dir={wc.fa ? "auto" : undefined}
           type="text"
           className="admin-input"
           value={data?.legal_name || ""}
@@ -505,12 +509,12 @@ export default function StepBasicInfo({
           onChange={(e) =>
             setField("legal_name", e.target.value)
           }
-          placeholder="Registered legal entity name"
+          placeholder={wc("Registered legal entity name")}
         />
 
         {validationErrors.has("legal_name") && (
           <p className="text-red-500 text-sm mt-1">
-            Please complete this field.
+            {wc("Please complete this field.")}
           </p>
         )}
 
@@ -520,7 +524,7 @@ export default function StepBasicInfo({
       {/* Business type */}
       <div className="mb-5">
         <label htmlFor="business-type" className="admin-label">
-          Business type *
+          {wc("Business type *")}
           {mode === "admin-edit-request" && isRequestedField("business_type") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
@@ -540,17 +544,17 @@ export default function StepBasicInfo({
             setField("business_type", e.target.value)
           }
         >
-          <option value="">Select type</option>
+          <option value="">{wc("Select type")}</option>
           {BUSINESS_TYPES.map((t) => (
             <option key={t.value} value={t.value}>
-              {t.label}
+              {wc(t.label)}
             </option>
           ))}
         </select>
 
         {validationErrors.has("business_type") && (
           <p id="business-type-error" className="text-red-500 text-sm mt-1">
-            Please complete this field.
+            {wc("Please complete this field.")}
           </p>
         )}
         
@@ -559,12 +563,12 @@ export default function StepBasicInfo({
       {/* Year established */}
       <div className="mb-5">
         <label className="admin-label">
-          Year established
+          {wc("Year established")}
           {mode === "admin-edit-request" && isRequestedField("year_established") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
         </label>
-        <input
+        <input dir={wc.fa ? "ltr" : undefined}
           type="number"
           min="1900"
           inputMode="numeric"
@@ -584,7 +588,7 @@ export default function StepBasicInfo({
 
         {validationErrors.has("year_established") && (
           <p className="text-red-500 text-sm mt-1">
-            Please complete this field.
+            {wc("Please complete this field.")}
           </p>
         )}
         
@@ -593,12 +597,12 @@ export default function StepBasicInfo({
       {/* Short description */}
       <div className="mb-5">
         <label className="admin-label">
-          Short description *
+          {wc("Short description *")}
           {mode === "admin-edit-request" && isRequestedField("short_description") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
         </label>
-        <textarea
+        <textarea dir={wc.fa ? "auto" : undefined}
           className="admin-input"
           maxLength={160}
           rows={2}
@@ -607,22 +611,22 @@ export default function StepBasicInfo({
           onChange={(e) =>
             setField("short_description", e.target.value)
           }
-          placeholder="Max 160 characters"
+          placeholder={wc("Max 160 characters")}
         />
         
         <p className="text-xs text-gray-400 mt-1">
-          {(data?.short_description?.length || 0)} / 160 characters
+          {(data?.short_description?.length || 0)} {wc("/ 160 characters")}
         </p>
         {data?.short_description?.trim()?.length > 0 &&
           data.short_description.trim().length < 20 && (
             <p className="text-red-500 text-sm mt-1">
-              Minimum 20 characters required
+              {wc("Minimum 20 characters required")}
             </p>
         )}
 
         {validationErrors.has("short_description") && (
           <p className="text-red-500 text-sm mt-1">
-            Please complete this field.
+            {wc("Please complete this field.")}
           </p>
         )}
         
@@ -631,13 +635,13 @@ export default function StepBasicInfo({
       {/* Full description */}
       <div className="mb-6">
         <label className="admin-label">
-          Full description *
+          {wc("Full description *")}
           {mode === "admin-edit-request" && isRequestedField("full_description") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
         </label>
         
-        <textarea
+        <textarea dir={wc.fa ? "auto" : undefined}
           className="admin-input"
           rows={4}
           value={data?.full_description || ""}
@@ -645,7 +649,7 @@ export default function StepBasicInfo({
           onChange={(e) =>
             setField("full_description", e.target.value)
           }
-          placeholder="Write at least 50 characters about the business, services, and expertise"
+          placeholder={wc("Write at least 50 characters about the business, services, and expertise")}
           required
         />
         
@@ -653,20 +657,20 @@ export default function StepBasicInfo({
         {data?.full_description?.trim()?.length > 0 &&
           data.full_description.trim().length < 50 && (
             <p className="text-red-500 text-sm mt-1">
-              Minimum 50 characters required
+              {wc("Minimum 50 characters required")}
             </p>
         )}
 
         {validationErrors.has("full_description") &&
           !data?.full_description?.trim() && (
             <p className="text-red-500 text-sm mt-1">
-              Please complete this field.
+              {wc("Please complete this field.")}
             </p>
         )}
         
         {/* 🔵 Character counter */}
         <p className="text-xs text-gray-400 mt-1">
-          {(data?.full_description?.length || 0)} characters entered
+          {(data?.full_description?.length || 0)} {wc("characters entered")}
         </p>
       </div>
 
@@ -677,7 +681,7 @@ export default function StepBasicInfo({
           className="admin-btn admin-btn-primary"
           disabled={!canProceed}
         >
-          {stepCopy.nextLabel}
+          {wc(stepCopy.nextLabel)}
         </button>
       </div>
     </div>

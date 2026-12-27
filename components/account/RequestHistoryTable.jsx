@@ -1,3 +1,4 @@
+import { usePageCopy } from "../../locales/pageCopy";
 import React from "react";
 
 export function getRequestStatusClass(status) {
@@ -18,6 +19,7 @@ export function RequestStatusBadge({
   status,
   getStatusClass = getRequestStatusClass,
 }) {
+  const { ui } = usePageCopy();
   return (
     <span
       className={
@@ -25,7 +27,7 @@ export function RequestStatusBadge({
         getStatusClass(status)
       }
     >
-      {status || "pending"}
+      {ui.code(status || "pending")}
     </span>
   );
 }
@@ -50,6 +52,7 @@ export default function RequestHistoryTable({
   getRowKey = (row) => row.id,
   renderMobileCard,
 }) {
+  const { ui } = usePageCopy();
   const dark = theme === "dark";
 
   const tableStyle = {
@@ -65,7 +68,7 @@ export default function RequestHistoryTable({
   };
 
   const message = loading
-    ? "Loading..."
+    ? ui("Loading...")
     : error || (rows.length === 0 ? emptyMessage : "");
 
   if (!Array.isArray(rows) || !Array.isArray(columns)) {

@@ -1,3 +1,4 @@
+import { usePageCopy } from "../../locales/pageCopy";
 import {
   Globe,
   Phone,
@@ -12,6 +13,7 @@ export default function BusinessContact({
   contactModel,
   isLoggedIn,
 }) {
+  const { ui } = usePageCopy();
   if (!isLoggedIn) {
     const loginHref =
       `/auth/login?redirect=/business/${biz.slug}`;
@@ -28,19 +30,18 @@ export default function BusinessContact({
           </div>
 
           <h2 className="text-xl font-semibold">
-            Contact & Online Presence
+            {ui("Contact & Online Presence")}
           </h2>
 
           <p className="mt-2 max-w-lg text-sm text-muted">
-            Sign in to view contact details and connect directly
-            with this business.
+            {ui("Sign in to view contact details and connect directly with this business.")}
           </p>
 
           <a
             href={loginHref}
             className="btn-primary mt-5 !w-auto px-6 py-2.5"
           >
-            Sign in to view contact details
+            {ui("Sign in to view contact details")}
           </a>
         </div>
       </section>
@@ -64,14 +65,14 @@ export default function BusinessContact({
   return (
     <section className="card mt-6">
       <h2 className="text-xl font-semibold mb-5">
-        Contact & Online Presence
+        {ui("Contact & Online Presence")}
       </h2>
 
       <div className="space-y-4 text-sm">
         {phone.available && (
           <div>
             <h3 className="mb-1 font-semibold">
-              Phone
+              {ui("Phone")}
             </h3>
 
             <a
@@ -79,7 +80,7 @@ export default function BusinessContact({
               className="inline-flex items-center gap-2 text-turquoise hover:underline"
             >
               <Phone size={17} />
-              {phone.displayValue}
+              <bdi dir="ltr">{phone.displayValue}</bdi>
             </a>
           </div>
         )}
@@ -87,7 +88,7 @@ export default function BusinessContact({
         {email.available && (
           <div>
             <h3 className="mb-1 font-semibold">
-              Email
+              {ui("Email")}
             </h3>
 
             <a
@@ -95,7 +96,7 @@ export default function BusinessContact({
               className="inline-flex items-center gap-2 break-all text-turquoise hover:underline"
             >
               <Mail size={17} />
-              {email.displayValue}
+              <bdi dir="ltr">{email.displayValue}</bdi>
             </a>
           </div>
         )}
@@ -103,7 +104,7 @@ export default function BusinessContact({
         {website.available && (
           <div>
             <h3 className="mb-1 font-semibold">
-              Website
+              {ui("Website")}
             </h3>
 
             <a
@@ -113,7 +114,7 @@ export default function BusinessContact({
               className="inline-flex items-center gap-2 break-all text-turquoise hover:underline"
             >
               <Globe size={17} />
-              Visit website
+              {ui("Visit website")}
             </a>
           </div>
         )}
@@ -121,7 +122,7 @@ export default function BusinessContact({
         {hasSocialLinks && (
           <div>
             <h3 className="mb-3 font-semibold">
-              Social & Messaging
+              {ui("Social & Messaging")}
             </h3>
 
             <div className="flex flex-wrap gap-3">
@@ -130,8 +131,8 @@ export default function BusinessContact({
                   href={social.instagram.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  title="Instagram"
+                  aria-label={ui("Instagram")}
+                  title={ui("Instagram")}
                   className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] transition hover:text-pink-500"
                 >
                   <SocialBrandIcon
@@ -146,8 +147,8 @@ export default function BusinessContact({
                   href={social.facebook.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Facebook"
-                  title="Facebook"
+                  aria-label={ui("Facebook")}
+                  title={ui("Facebook")}
                   className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] transition hover:text-blue-600"
                 >
                   <SocialBrandIcon
@@ -162,8 +163,8 @@ export default function BusinessContact({
                   href={social.linkedin.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  title="LinkedIn"
+                  aria-label={ui("LinkedIn")}
+                  title={ui("LinkedIn")}
                   className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] transition hover:text-blue-700"
                 >
                   <SocialBrandIcon
@@ -194,8 +195,8 @@ export default function BusinessContact({
                   href={social.telegram.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Telegram"
-                  title="Telegram"
+                  aria-label={ui("Telegram")}
+                  title={ui("Telegram")}
                   className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] transition hover:text-sky-500"
                 >
                   <SocialBrandIcon
@@ -210,8 +211,8 @@ export default function BusinessContact({
                   href={whatsapp.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                  title="WhatsApp"
+                  aria-label={ui("WhatsApp")}
+                  title={ui("WhatsApp")}
                   className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] transition hover:text-green-500"
                 >
                   <SocialBrandIcon

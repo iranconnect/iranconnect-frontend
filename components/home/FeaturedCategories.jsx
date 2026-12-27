@@ -1,4 +1,6 @@
 //frontend/components/home/FeaturedCategories.jsx
+import { useLanguage } from "../../contexts/LanguageContext";
+import { home } from "../../locales/home";
 import SectionWrapper from "./SectionWrapper";
 import SectionTitle from "./SectionTitle";
 import RevealOnScroll from "../ui/RevealOnScroll";
@@ -7,12 +9,14 @@ import CategoryCard from "./CategoryCard";
 import featuredCategories from "../../data/featuredCategories";
 
 export default function FeaturedCategories() {
+  const { lang } = useLanguage();
+  const t = home[lang];
   return (
     <SectionWrapper id="categories">
       <RevealOnScroll>
         <SectionTitle
-          title="Popular Categories"
-          subtitle="Explore trusted Iranian professionals and local services across multiple categories."
+          title={t.popularCat}
+          subtitle={t.categoriesIntro}
           center
         />
       </RevealOnScroll>
@@ -33,7 +37,7 @@ export default function FeaturedCategories() {
               135
             )}
           >
-            <CategoryCard {...item} />
+            <CategoryCard {...item} {...t.cards?.[item.slug]} />
           </RevealOnScroll>
         ))}
       </div>

@@ -1,16 +1,21 @@
+import { useLanguage } from "../../contexts/LanguageContext";
+import { shared } from "../../locales/shared";
 export default function PageLoadingOverlay({
   visible = false,
-  label = "Loading business profile",
+  label,
 }) {
+  const { lang, dir } = useLanguage();
+  const t = shared[lang];
+  const message = label === undefined ? t.loadingBusiness : label;
   if (!visible) {
     return null;
   }
 
   return (
     <div
-      role="status"
+      role="status" data-ic-content="" lang={lang} dir={dir}
       aria-live="polite"
-      aria-label={label}
+      aria-label={message}
       data-page-loading-overlay="true"
       className={`
         fixed
@@ -43,7 +48,7 @@ export default function PageLoadingOverlay({
       />
 
       <span className="sr-only">
-        {label}
+        {message}
       </span>
 
       <style jsx global>{`

@@ -1,4 +1,6 @@
 //frontend/pages/account/businesses.js
+import { catalogLabel } from "../../locales/catalog";
+import { usePageCopy } from "../../locales/pageCopy";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
@@ -6,6 +8,7 @@ import AccountLayout from "../../components/account/AccountLayout";
 import apiClient from "../../utils/apiClient";
 
 export default function BusinessManagementPage() {
+  const { ui, lang } = usePageCopy();
   const [businesses, setBusinesses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -102,7 +105,7 @@ export default function BusinessManagementPage() {
               href="/account/new-business"
               className="inline-flex items-center justify-center rounded-lg bg-turquoise px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
             >
-              New Business
+              {ui("New Business")}
             </Link>
           </div>
 
@@ -111,21 +114,21 @@ export default function BusinessManagementPage() {
               className="text-2xl font-bold"
               style={{ color: "#0A1D37" }}
             >
-              🏢 Business Management
+              {ui("🏢 Business Management")}
             </h1>
 
             <p
               className="mt-2 text-sm"
               style={{ color: "#596579" }}
             >
-              Manage the business listings for which your ownership has been verified.
+              {ui("Manage the business listings for which your ownership has been verified.")}
             </p>
 
             <Link
               href="/account/requests"
               className="mt-3 inline-block text-sm font-medium text-turquoise hover:underline"
             >
-              View request history
+              {ui("View request history")}
             </Link>
           </div>
 
@@ -135,20 +138,20 @@ export default function BusinessManagementPage() {
           >
             {loading && (
               <p className="py-10 text-center text-sm opacity-70">
-                Loading business listings...
+                {ui("Loading business listings...")}
               </p>
             )}
 
             {!loading && error && (
               <p className="py-10 text-center text-sm text-red-500">
-                {error}
+                {ui.feedback(error)}
               </p>
             )}
 
             {!loading && !error && businesses.length === 0 && (
               <div className="py-10 text-center">
                 <p className="text-sm opacity-75">
-                  You do not have any verified business listings to manage.
+                  {ui("You do not have any verified business listings to manage.")}
                 </p>
               </div>
             )}
@@ -181,9 +184,9 @@ export default function BusinessManagementPage() {
                             </h2>
 
                             <p className="mt-1 text-xs opacity-75">
-                              {business.category || "—"}
+                              {catalogLabel(lang, "category", business.category, business.category_id) || "—"}
                               {business.sub_category
-                                ? ` · ${business.sub_category}`
+                                ? ` · ${catalogLabel(lang, "subcategory", business.sub_category, business.subcategory_id)}`
                                 : ""}
                             </p>
                           </div>
@@ -195,35 +198,35 @@ export default function BusinessManagementPage() {
                                 : "bg-green-100 text-green-700"
                             }`}
                           >
-                            {isDeleted ? "Deleted" : "Active"}
+                            {isDeleted ? ui("Deleted") : ui("Active")}
                           </span>
                         </div>
 
                         <div className="mt-4 space-y-2 text-sm">
                           <p>
-                            <strong>Location:</strong>{" "}
+                            <strong>{ui("Location:")}</strong>{" "}
                             {formatLocation(business)}
                           </p>
 
                           <p>
-                            <strong>Profile completion:</strong>{" "}
+                            <strong>{ui("Profile completion:")}</strong>{" "}
                             {formatCompletion(
                               business.completion_percentage
                             )}
                           </p>
 
                           <p>
-                            <strong>Visibility:</strong>{" "}
+                            <strong>{ui("Visibility:")}</strong>{" "}
                             {isDeleted
-                              ? "Not publicly available"
+                              ? ui("Not publicly available")
                               : business.is_public
-                              ? "Public"
-                              : "Private"}
+                              ? ui("Public")
+                              : ui("Private")}
                           </p>
 
                           {isDeleted && (
                             <p className="text-xs text-red-500">
-                              This listing is no longer publicly available.
+                              {ui("This listing is no longer publicly available.")}
                             </p>
                           )}
                         </div>
@@ -234,14 +237,14 @@ export default function BusinessManagementPage() {
                               href={`/account/update-business?businessId=${business.id}`}
                               className="rounded-lg border border-turquoise px-3 py-2 text-sm font-medium text-turquoise hover:bg-turquoise hover:text-navy transition"
                             >
-                              Update business
+                              {ui("Update business")}
                             </Link>
 
                             <Link
                               href={`/account/delete-business?businessId=${business.id}`}
                               className="rounded-lg border border-red-300 px-3 py-2 text-sm font-medium text-red-500 hover:bg-red-50 transition"
                             >
-                              Request deletion
+                              {ui("Request deletion")}
                             </Link>
                           </div>
                         )}
@@ -262,13 +265,13 @@ export default function BusinessManagementPage() {
                       }}
                     >
                       <tr>
-                        <th className="px-4 py-3">Business</th>
-                        <th className="px-4 py-3">Category</th>
-                        <th className="px-4 py-3">Location</th>
-                        <th className="px-4 py-3">Profile completion</th>
-                        <th className="min-w-[120px] px-4 py-3">Visibility</th>
-                        <th className="px-4 py-3">Lifecycle</th>
-                        <th className="px-4 py-3">Actions</th>
+                        <th className="px-4 py-3">{ui("Business")}</th>
+                        <th className="px-4 py-3">{ui("Category")}</th>
+                        <th className="px-4 py-3">{ui("Location")}</th>
+                        <th className="px-4 py-3">{ui("Profile completion")}</th>
+                        <th className="min-w-[120px] px-4 py-3">{ui("Visibility")}</th>
+                        <th className="px-4 py-3">{ui("Lifecycle")}</th>
+                        <th className="px-4 py-3">{ui("Actions")}</th>
                       </tr>
                     </thead>
 
@@ -300,11 +303,11 @@ export default function BusinessManagementPage() {
                             </td>
 
                             <td className="px-4 py-4">
-                              <p>{business.category || "—"}</p>
+                              <p>{catalogLabel(lang, "category", business.category, business.category_id) || "—"}</p>
 
                               {business.sub_category && (
                                 <p className="mt-1 text-xs opacity-70">
-                                  {business.sub_category}
+                                  {catalogLabel(lang, "subcategory", business.sub_category, business.subcategory_id)}
                                 </p>
                               )}
                             </td>
@@ -328,10 +331,10 @@ export default function BusinessManagementPage() {
                                 }`}
                               >
                                 {isDeleted
-                                  ? "Not available"
+                                  ? ui("Not available")
                                   : business.is_public
-                                  ? "Public"
-                                  : "Private"}
+                                  ? ui("Public")
+                                  : ui("Private")}
                               </span>
                             </td>
 
@@ -343,12 +346,12 @@ export default function BusinessManagementPage() {
                                     : "bg-green-100 text-green-700"
                                 }`}
                               >
-                                {isDeleted ? "Deleted" : "Active"}
+                                {isDeleted ? ui("Deleted") : ui("Active")}
                               </span>
 
                               {isDeleted && (
                                 <p className="mt-2 max-w-[180px] text-xs text-red-500">
-                                  This listing is no longer publicly available.
+                                  {ui("This listing is no longer publicly available.")}
                                 </p>
                               )}
                             </td>
@@ -360,14 +363,14 @@ export default function BusinessManagementPage() {
                                     href={`/account/update-business?businessId=${business.id}`}
                                     className="rounded-lg border border-turquoise px-3 py-2 text-xs font-medium text-turquoise hover:bg-turquoise hover:text-navy transition"
                                   >
-                                    Update
+                                    {ui("Update")}
                                   </Link>
 
                                   <Link
                                     href={`/account/delete-business?businessId=${business.id}`}
                                     className="rounded-lg border border-red-300 px-3 py-2 text-xs font-medium text-red-500 hover:bg-red-50 transition"
                                   >
-                                    Delete
+                                    {ui("Delete")}
                                   </Link>
                                 </div>
                               )}

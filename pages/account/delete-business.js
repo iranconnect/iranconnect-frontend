@@ -1,11 +1,13 @@
 /*frontend/pages/account/delete-business.js*/
 'use client';
+import { usePageCopy } from "../../locales/pageCopy";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import AccountLayout from "../../components/account/AccountLayout";
 import apiClient from "../../utils/apiClient";   // ✅ مسیر صحیح اصلاح شد
 
 export default function DeleteBusinessRequest() {
+  const { ui } = usePageCopy();
   const router = useRouter();
   const [businesses, setBusinesses] = useState([]);
   const [selectedBusiness, setSelectedBusiness] = useState("");
@@ -169,7 +171,7 @@ export default function DeleteBusinessRequest() {
               className="text-2xl font-bold text-center mb-8"
               style={{ color: "#000000" }}
             >
-              🗑️ Request Business Deletion
+              {ui("🗑️ Request Business Deletion")}
             </h2>
         
             <div
@@ -184,30 +186,30 @@ export default function DeleteBusinessRequest() {
                 "
               >
                 <h3 className="font-semibold">
-                  What happens when you request deletion?
+                  {ui("What happens when you request deletion?")}
                 </h3>
             
                 <p className="mt-2">
-                  If your request is approved, your business listing will be removed from IranConnect’s public search, profile pages, reviews, claims, rankings, and search-engine surfaces.
+                  {ui("If your request is approved, your business listing will be removed from IranConnect’s public search, profile pages, reviews, claims, rankings, and search-engine surfaces.")}
                 </p>
             
                 <p className="mt-2">
-                  The listing will no longer be publicly available. However, its historical records will remain securely stored in the IranConnect database for audit, security, ownership-verification, billing, and operational record-keeping purposes.
+                  {ui("The listing will no longer be publicly available. However, its historical records will remain securely stored in the IranConnect database for audit, security, ownership-verification, billing, and operational record-keeping purposes.")}
                 </p>
             
                 <p className="mt-3">
                   <strong>
-                    Need to restore a previously removed listing?
+                    {ui("Need to restore a previously removed listing?")}
                   </strong>
                   <br />
-                  Please submit a new business request and clearly state that you are requesting restoration of a previously removed IranConnect listing.
+                  {ui("Please submit a new business request and clearly state that you are requesting restoration of a previously removed IranConnect listing.")}
                 </p>
               </div>
             
               <form onSubmit={handleSubmit} className="space-y-4">
             {/* Select Business */}
             <div>
-              <label className="block font-medium mb-1">Business Name</label>
+              <label className="block font-medium mb-1">{ui("Business Name")}</label>
               <select
                 value={selectedBusiness}
                 onChange={(e) => setSelectedBusiness(e.target.value)}
@@ -215,10 +217,10 @@ export default function DeleteBusinessRequest() {
                 required
               >
                 {businesses.length === 0 ? (
-                  <option>No verified businesses found</option>
+                  <option value="No verified businesses found">{ui("No verified businesses found")}</option>
                 ) : (
                   <>
-                    <option value="">Select a business...</option>
+                    <option value="">{ui("Select a business...")}</option>
                     {businesses.map((b) => (
                       <option key={b.id} value={b.id}>
                         {b.name} ({b.city})
@@ -231,17 +233,17 @@ export default function DeleteBusinessRequest() {
 
             {/* Reason */}
             <div>
-              <label className="block font-medium mb-1">Reason for Deletion</label>
+              <label className="block font-medium mb-1">{ui("Reason for Deletion")}</label>
               <select
                 value={reason}
                 onChange={(e) => handleChange("reason", e.target.value)}
                 className={`${inputClass} appearance-none pr-8`}
                 required
               >
-                <option value="">Select reason...</option>
-                <option value="closed">Business permanently closed</option>
-                <option value="not_owner">I am not the owner/manager</option>
-                <option value="other">Other</option>
+                <option value="">{ui("Select reason...")}</option>
+                <option value="closed">{ui("Business permanently closed")}</option>
+                <option value="not_owner">{ui("I am not the owner/manager")}</option>
+                <option value="other">{ui("Other")}</option>
               </select>
             </div>
 
@@ -249,29 +251,29 @@ export default function DeleteBusinessRequest() {
               <div>
                 <input
                   type="text"
-                  placeholder="Enter your reason"
-                  value={customReason}
+                  placeholder={ui("Enter your reason")}
+                  dir="auto" value={customReason}
                   onChange={(e) => handleChange("customReason", e.target.value)}
                   className={`${inputClass} ${errors.customReason ? "border-red-500" : ""}`}
                 />
                 {errors.customReason && (
-                  <p className="text-red-400 text-sm mt-1">{errors.customReason}</p>
+                  <p className="text-red-400 text-sm mt-1">{ui.feedback(errors.customReason)}</p>
                 )}
               </div>
             )}
 
             {/* Notes */}
             <div>
-              <label className="block font-medium mb-1">Notes for Admin</label>
+              <label className="block font-medium mb-1">{ui("Notes for Admin")}</label>
               <textarea
                 rows={3}
-                value={description}
+                dir="auto" value={description}
                 onChange={(e) => handleChange("description", e.target.value)}
                 className={`${inputClass} ${errors.description ? "border-red-500" : ""}`}
-                placeholder="Explain any details for the admin..."
+                placeholder={ui("Explain any details for the admin...")}
               />
               {errors.description && (
-                <p className="text-red-400 text-sm mt-1">{errors.description}</p>
+                <p className="text-red-400 text-sm mt-1">{ui.feedback(errors.description)}</p>
               )}
             </div>
 
@@ -284,7 +286,7 @@ export default function DeleteBusinessRequest() {
                 className="mt-1"
               />
               <span>
-                I confirm that I am authorized to request deletion of this business and that the information above is accurate. I understand that, if approved, this business listing will no longer be publicly available on IranConnect.
+                {ui("I confirm that I am authorized to request deletion of this business and that the information above is accurate. I understand that, if approved, this business listing will no longer be publicly available on IranConnect.")}
               </span>
             </label>
 
@@ -295,15 +297,15 @@ export default function DeleteBusinessRequest() {
               className="w-full bg-turquoise py-3 rounded-lg font-medium hover:bg-turquoise/90 transition-all mt-4"
               style={{ color: "#0b2149" }}
             >
-              {loading ? "Submitting..." : "Submit Delete Request"}
+              {loading ? ui("Submitting...") : ui("Submit Delete Request")}
             </button>
 
             {msg && (
               <p className="text-center text-sm mt-3 text-[var(--text)]">
-                {msg}
+                {ui.feedback(msg)}
                 {ticket && (
                   <span className="block font-semibold text-turquoise mt-1">
-                    Ticket: {ticket}
+                    {ui("Ticket:")} <bdi dir="ltr">{ticket}</bdi>
                   </span>
                 )}
               </p>

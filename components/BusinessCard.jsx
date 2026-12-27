@@ -1,3 +1,6 @@
+import { catalogLabel } from "../locales/catalog";
+import { useLanguage } from "../contexts/LanguageContext";
+import { shared } from "../locales/shared";
 import { formatPublicRating } from "../utils/formatPublicRating.js";
 // frontend/components/BusinessCard.jsx
 import Link from "next/link";
@@ -19,6 +22,7 @@ function ClampedText({
   overflowKey,
   onOverflowChange,
 }) {
+  const { lang } = useLanguage();
   const ref = useRef(null);
 
   useEffect(() => {
@@ -70,6 +74,7 @@ function ClampedText({
     };
   }, [
     expanded,
+    lang,
     lines,
     onOverflowChange,
     overflowKey,
@@ -91,6 +96,7 @@ function ClampedText({
 
   return (
     <Tag
+      dir="auto"
       ref={ref}
       className={className}
       style={clampStyle}
@@ -105,6 +111,8 @@ export default function BusinessCard({
   variant = "default",
   onProfileNavigate,
 }) {
+  const { lang, dir } = useLanguage();
+  const t = shared[lang];
 
   const isSearchVariant =
     variant === "search";
@@ -228,10 +236,10 @@ export default function BusinessCard({
   );
 
   const serviceModeLabels = {
-    on_site: "On-site",
-    at_home: "At home",
-    hybrid: "Hybrid",
-    online: "Online",
+    on_site: t.onSite,
+    at_home: t.atHome,
+    hybrid: t.hybrid,
+    online: t.online,
   };
 
   const serviceMode =
@@ -239,8 +247,8 @@ export default function BusinessCard({
     safeText(b?.service_mode, 40);
 
   const categoryLabel = [
-    safeText(b?.category),
-    safeText(b?.sub_category),
+    safeText(catalogLabel(lang, "category", b?.category, b?.category_id)),
+    safeText(catalogLabel(lang, "subcategory", b?.sub_category, b?.subcategory_id)),
   ]
     .filter(Boolean)
     .join(" • ");
@@ -271,14 +279,11 @@ export default function BusinessCard({
       `/business/${b.slug || b.id}`;
 
     const reviewLabel =
-      reviewCount === 0
-        ? "No reviews yet"
-        : reviewCount === 1
-        ? "1 review"
-        : `${reviewCount} reviews`;
+      reviewCount === 0 ? t.noReviews : t.reviews(reviewCount);
 
     return (
       <article
+        dir={dir} lang={lang}
         className={`
           admin-card
           group
@@ -327,7 +332,7 @@ export default function BusinessCard({
               src={imageSrc}
               cropConfig={b?.logo_crop_config ?? null}
               fallbackSrc="/logo-light.png"
-              alt={`${safeText(b?.name)} logo`}
+              alt={t.logo(safeText(b?.name))}
               loading="lazy"
               decoding="async"
               className="w-20 h-20 md:w-28 md:h-28 shrink-0"
@@ -396,9 +401,9 @@ export default function BusinessCard({
                       text-emerald-400
                       whitespace-nowrap
                     "
-                    title="Verified business owner"
+                    title={t.verifiedTitle}
                   >
-                    ✓ Verified
+                    {t.verified}
                   </span>
                 )}
               </div>
@@ -518,9 +523,9 @@ export default function BusinessCard({
                           text-emerald-400
                           whitespace-nowrap
                         "
-                        title="Verified business owner"
+                        title={t.verifiedTitle}
                       >
-                        ✓ Verified
+                        {t.verified}
                       </span>
                     )}
                   </div>
@@ -622,8 +627,8 @@ export default function BusinessCard({
                   "
                 >
                   {expanded
-                    ? "Less info ↑"
-                    : "More info ↓"}
+                    ? t.less
+                    : t.more}
                 </button>
               )}
 
@@ -691,7 +696,7 @@ export default function BusinessCard({
                     onClick={handleProfileNavigate}
                   prefetch={false}
                   className="
-                    ml-auto
+                    ms-auto
                     shrink-0
                     font-semibold
                     text-[var(--text)]
@@ -699,7 +704,7 @@ export default function BusinessCard({
                     hover:text-turquoise
                   "
                 >
-                  View profile →
+                  {t.profile}
                 </Link>
               </div>
             </div>
@@ -712,6 +717,7 @@ export default function BusinessCard({
   return (
     <Link
       href={`/business/${b.slug || b.id}`}
+      dir={dir} lang={lang}
       className="block group w-full h-full"
       prefetch={false}
     >
@@ -741,7 +747,7 @@ export default function BusinessCard({
             src={imageSrc}
             cropConfig={b?.logo_crop_config ?? null}
             fallbackSrc="/logo-light.png"
-            alt={`${safeText(b?.name)} logo`}
+            alt={t.logo(safeText(b?.name))}
             loading="lazy"
             decoding="async"
             className="w-20 h-20 shrink-0"
@@ -764,7 +770,7 @@ export default function BusinessCard({
               flex-wrap
             "
           >
-            <span>{safeText(b?.name)}</span>
+            <bdi>{safeText(b?.name)}</bdi>
 
             {b?.owner_verified === true && (
               <span
@@ -783,19 +789,19 @@ export default function BusinessCard({
                   text-emerald-400
                   whitespace-nowrap
                 "
-                title="Verified business owner"
+                title={t.verifiedTitle}
               >
-                ✓ Verified
+                {t.verified}
               </span>
             )}
           </h3>
 
           <p className="mt-3 text-sm text-muted leading-6">
-            {categoryLabel}
+            <bdi>{categoryLabel}</bdi>
           </p>
 
           <p className="mt-1 text-sm text-muted">
-            {locationLabel}
+            <bdi>{locationLabel}</bdi>
           </p>
         </div>
 
@@ -807,9 +813,7 @@ export default function BusinessCard({
             dark:text-slate-400
           "
         >
-          {reviewCount === 1
-            ? "1 review"
-            : `${reviewCount} reviews`}
+          {t.reviews(reviewCount)}
         </div>
 
         {hasApprovedRating && (
@@ -817,7 +821,7 @@ export default function BusinessCard({
             className="
               absolute
               top-4
-              right-4
+              end-4
               flex
               items-center
               gap-1

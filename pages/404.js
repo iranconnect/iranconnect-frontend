@@ -1,23 +1,27 @@
+import { useLanguage } from "../contexts/LanguageContext";
+import { publicPages } from "../locales/publicPages";
 import Head from "next/head";
 import Link from "next/link";
 
 export default function Custom404() {
+  const { lang, dir } = useLanguage();
+  const t = publicPages[lang];
   return (
     <>
       <Head>
-        <title>Page Not Found — IranConnect</title>
+        <title>{t.notFoundTitle}</title>
         <meta name="robots" content="noindex,nofollow" />
       </Head>
 
-      <main className="not-found-page">
+      <main lang={lang} dir={dir} className="not-found-page">
         <section className="not-found-card">
           <p className="error-code">404</p>
-          <h1>Page Not Found</h1>
+          <h1>{t.notFound}</h1>
           <p className="description">
-            The page you are looking for could not be found.
+            {t.notFoundText}
           </p>
           <Link href="/" className="home-link">
-            Back to Homepage
+            {t.backHome}
           </Link>
         </section>
       </main>

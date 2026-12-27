@@ -1,3 +1,4 @@
+import { usePageCopy } from "../../locales/pageCopy";
 import { useEffect, useRef, useState } from "react";
 import {
   Phone,
@@ -12,6 +13,7 @@ export default function BusinessStickyCTA({
   isVisible,
   isLoggedIn,
 }) {
+  const { ui, lang, dir } = usePageCopy();
 
   const ctaRef = useRef(null);
   const [focusObstructed, setFocusObstructed] =
@@ -220,7 +222,7 @@ export default function BusinessStickyCTA({
   if (!isLoggedIn) {
     return (
       <div
-        data-cta
+        data-cta data-ic-content="" lang={lang} dir={dir}
         ref={attachCTA}
         aria-hidden={!shouldShow ? true : undefined}
         className={`
@@ -239,7 +241,7 @@ export default function BusinessStickyCTA({
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-500 py-3 font-medium text-navy transition hover:bg-teal-400"
           >
             <Lock size={18} />
-            Sign in to view contact details
+            {ui("Sign in to view contact details")}
           </a>
         </div>
       </div>
@@ -252,7 +254,7 @@ export default function BusinessStickyCTA({
 
   return (
     <div
-      data-cta
+      data-cta data-ic-content="" lang={lang} dir={dir}
         ref={attachCTA}
         aria-hidden={!shouldShow ? true : undefined}
       className={`
@@ -272,7 +274,7 @@ export default function BusinessStickyCTA({
             className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-teal-500 py-3 font-medium text-navy transition hover:bg-teal-400"
           >
             <Phone size={18} />
-            Call
+            {ui("Call")}
           </a>
         )}
 
@@ -287,7 +289,7 @@ export default function BusinessStickyCTA({
               platform="whatsapp"
               size={18}
             />
-            WhatsApp
+            {ui("WhatsApp")}
           </a>
         )}
       </div>

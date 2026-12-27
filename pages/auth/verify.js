@@ -1,4 +1,5 @@
 //frontend/pages/auth/verify.js
+import { usePageCopy } from "../../locales/pageCopy";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import ReCAPTCHA from "react-google-recaptcha";
@@ -27,6 +28,7 @@ function normalizeEmail(value) {
 }
 
 export default function Verify() {
+  const { ui, lang, dir } = usePageCopy();
   const router = useRouter();
   const captchaRef = useRef(null);
   const initializedRef = useRef(false);
@@ -309,12 +311,12 @@ export default function Verify() {
       }}
     >
       <Head>
-        <title>Verify Email — IranConnect</title>
+        <title>{ui("Verify Email — IranConnect")}</title>
         <meta name="robots" content="noindex,nofollow" />
       </Head>
       <Header />
 
-      <main
+      <main lang={lang} dir={dir}
         style={{
           flex: 1,
           display: "flex",
@@ -345,20 +347,20 @@ export default function Verify() {
           }}
         >
           <h2 className="text-2xl font-semibold text-center mb-2">
-            Verify Your Email 📩
+            {ui("Verify Your Email 📩")}
           </h2>
 
           <p className="text-center mb-6 opacity-70">
             {codeSent
-              ? "Enter the verification code sent to your email."
-              : "Check or enter your email to receive a verification code."}
+              ? ui("Enter the verification code sent to your email.")
+              : ui("Check or enter your email to receive a verification code.")}
           </p>
 
           <div className="space-y-4">
             <input
-              type="email"
+              dir="ltr" type="email"
               required
-              placeholder="Email address"
+              placeholder={ui("Email address")}
               value={email}
               onChange={handleEmailChange}
               disabled={codeSent}
@@ -371,11 +373,11 @@ export default function Verify() {
                 className="space-y-4"
               >
                 <input
-                  type="text"
+                  dir="ltr" type="text"
                   required
                   inputMode="numeric"
                   maxLength={6}
-                  placeholder="Enter verification code"
+                  placeholder={ui("Enter verification code")}
                   value={code}
                   onChange={(event) => {
                     const digitsOnly = event.target.value
@@ -393,8 +395,8 @@ export default function Verify() {
                   className="w-full bg-turquoise text-navy py-2 rounded-lg font-medium shadow-md hover:bg-turquoise/90 transition-all duration-200 disabled:opacity-60"
                 >
                   {loading
-                    ? "Verifying..."
-                    : "Verify Email"}
+                    ? ui("Verifying...")
+                    : ui("Verify Email")}
                 </button>
               </form>
             )}
@@ -404,7 +406,7 @@ export default function Verify() {
             {!codeSent ? (
               <>
                 <p className="mb-3 opacity-80">
-                  We will send a verification code to this email.
+                  {ui("We will send a verification code to this email.")}
                 </p>
           
                 <div className="flex justify-center my-3">
@@ -435,21 +437,21 @@ export default function Verify() {
                   className="rounded-lg bg-turquoise px-5 py-2.5 text-sm font-semibold text-navy shadow-md transition hover:bg-turquoise/90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {resending
-                    ? "Sending..."
-                    : "Send verification code"}
+                    ? ui("Sending...")
+                    : ui("Send verification code")}
                 </button>
               </>
             ) : timerActive && secondsLeft > 0 ? (
               <p className="opacity-80">
-                You can request a new code in{" "}
+                {ui("You can request a new code in")}{" "}
                 <span className="font-semibold text-turquoise">
-                  {formatTime(secondsLeft)}
+                  <bdi dir="ltr">{formatTime(secondsLeft)}</bdi>
                 </span>
               </p>
             ) : (
               <>
                 <p className="mb-3 opacity-80">
-                  Need a new verification code?
+                  {ui("Need a new verification code?")}
                 </p>
           
                 <div className="flex justify-center my-3">
@@ -480,8 +482,8 @@ export default function Verify() {
                   className="rounded-lg bg-turquoise px-5 py-2.5 text-sm font-semibold text-navy shadow-md transition hover:bg-turquoise/90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {resending
-                    ? "Sending..."
-                    : "Send a new code"}
+                    ? ui("Sending...")
+                    : ui("Send a new code")}
                 </button>
               </>
             )}
@@ -491,28 +493,28 @@ export default function Verify() {
             <p
               className={`text-sm text-center mt-4 ${messageColor}`}
             >
-              {message}
+              {ui.feedback(message)}
             </p>
           )}
 
           <div className="mt-6 text-center text-sm opacity-90">
             <p>
-              Didn’t register yet?{" "}
+              {ui("Didn’t register yet?")}{" "}
               <a
                 href="/auth/register"
                 className="text-turquoise font-medium hover:underline"
               >
-                Sign up
+                {ui("Sign up")}
               </a>
             </p>
 
             <p className="mt-2">
-              Back to{" "}
+              {ui("Back to")}{" "}
               <a
                 href="/auth/login"
                 className="text-turquoise font-medium hover:underline"
               >
-                Login
+                {ui("Login")}
               </a>
             </p>
           </div>

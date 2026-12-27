@@ -1,3 +1,4 @@
+import { usePageCopy } from "../../locales/pageCopy";
 import { formatPublicRating } from "../../utils/formatPublicRating.js";
 //frontend/components/business/BusinessReviews.jsx
 import {
@@ -69,6 +70,7 @@ function getReviewStatusMeta(status) {
 }
 
 function ReviewStars({ rating }) {
+  const { ui } = usePageCopy();
   const safeRating = Math.max(
     0,
     Math.min(5, Number(rating) || 0)
@@ -77,7 +79,7 @@ function ReviewStars({ rating }) {
   return (
     <span
       className="tracking-wide text-[var(--turquoise)]"
-      aria-label={`${safeRating} out of 5 stars`}
+      aria-label={ui("{0} out of 5 stars", safeRating)}
     >
       {"★".repeat(safeRating)}
 
@@ -95,6 +97,7 @@ export default function BusinessReviews({
   canSubmitReview = true,
   canUseOwnerReply = false,
 }) {
+  const { ui } = usePageCopy();
   const [reviews, setReviews] = useState([]);
   const [userReview, setUserReview] = useState(null);
 
@@ -835,11 +838,11 @@ export default function BusinessReviews({
     return (
       <section className="card mt-6">
         <h2 className="mb-4 text-xl font-semibold">
-          Reviews
+          {ui("Reviews")}
         </h2>
 
         <p className="text-sm text-justify-pro">
-          Loading reviews...
+          {ui("Loading reviews...")}
         </p>
       </section>
     );
@@ -850,14 +853,14 @@ export default function BusinessReviews({
       <ReviewRestrictionAcknowledgementModal
         notice={restrictionNotice}
         loading={acknowledgingRestriction}
-        error={acknowledgementError}
+        error={ui.feedback(acknowledgementError)}
         onAcknowledge={
           acknowledgeRestrictionNotice
         }
       />
 
       <h2 className="mb-5 text-xl font-semibold">
-        Reviews
+        {ui("Reviews")}
       </h2>
 
       {hasApprovedReviews && (
@@ -876,8 +879,8 @@ export default function BusinessReviews({
 
           <div className="text-sm text-justify-pro">
             {summary.approved_review_count === 1
-              ? "(1 approved review)"
-              : `(${summary.approved_review_count} approved reviews)`}
+              ? ui("(1 approved review)")
+              : ui("({0} approved reviews)", summary.approved_review_count)}
           </div>
         </div>
       )}
@@ -888,8 +891,8 @@ export default function BusinessReviews({
         <div className="mb-8 rounded-xl border border-[var(--border)] p-4">
           <h3 className="mb-3 font-semibold">
             {userReview
-              ? "Update your review"
-              : "Share your experience"}
+              ? ui("Update your review")
+              : ui("Share your experience")}
           </h3>
 
           {statusMeta && (
@@ -897,11 +900,11 @@ export default function BusinessReviews({
               <p
                 className={`font-medium ${statusMeta.className}`}
               >
-                {statusMeta.label}
+                {ui(statusMeta.label)}
               </p>
 
               <p className="mt-1 text-justify-pro opacity-75">
-                {statusMeta.message}
+                {ui(statusMeta.message)}
               </p>
 
               {userReview?.moderation_note && (
@@ -916,7 +919,7 @@ export default function BusinessReviews({
                   "
                 >
                   <p className="text-sm font-medium">
-                    Moderator message
+                    {ui("Moderator message")}
                   </p>
 
                   <p
@@ -928,7 +931,7 @@ export default function BusinessReviews({
                       opacity-80
                     "
                   >
-                    {userReview.moderation_note}
+                    <bdi dir="auto">{userReview.moderation_note}</bdi>
                   </p>
                 </div>
               )}
@@ -937,7 +940,7 @@ export default function BusinessReviews({
 
           <div className="mb-4">
             <p className="mb-2 text-sm font-medium">
-              Your rating
+              {ui("Your rating")}
             </p>
 
             <RatingStars
@@ -951,14 +954,14 @@ export default function BusinessReviews({
               htmlFor={`review-comment-${businessId}`}
               className="mb-2 block text-sm font-medium"
             >
-              Your review{" "}
+              {ui("Your review")}{" "}
               <span className="font-normal opacity-60">
-                (optional)
+                {ui("(optional)")}
               </span>
             </label>
 
             <textarea
-              id={`review-comment-${businessId}`}
+              dir="auto" id={`review-comment-${businessId}`}
               value={comment}
               onChange={(event) =>
                 setComment(
@@ -967,7 +970,7 @@ export default function BusinessReviews({
               }
               maxLength={3000}
               rows={5}
-              placeholder="Tell others about your experience with this business."
+              placeholder={ui("Tell others about your experience with this business.")}
               className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-3 text-sm outline-none transition focus:border-turquoise"
             />
 
@@ -979,24 +982,22 @@ export default function BusinessReviews({
           {needsDisplayName ? (
             <div className="mb-4 rounded-xl border border-turquoise/40 bg-[var(--surface)] p-4">
               <h4 className="mb-2 text-sm font-semibold">
-                Choose your public review name
+                {ui("Choose your public review name")}
               </h4>
 
               <p className="mb-3 text-sm text-justify-pro opacity-75">
-                This name will be shown publicly next to your
-                review. You can use a shortened name such as
-                “Sara M.”
+                {ui("This name will be shown publicly next to your review. You can use a shortened name such as “Sara M.”")}
               </p>
 
               <label
                 htmlFor={`review-display-name-${businessId}`}
                 className="mb-2 block text-sm font-medium"
               >
-                Review display name
+                {ui("Review display name")}
               </label>
 
               <input
-                id={`review-display-name-${businessId}`}
+                dir="auto" id={`review-display-name-${businessId}`}
                 type="text"
                 value={reviewDisplayName}
                 onChange={(event) =>
@@ -1005,7 +1006,7 @@ export default function BusinessReviews({
                   )
                 }
                 maxLength={80}
-                placeholder="Example: Sara M."
+                placeholder={ui("Example: Sara M.")}
                 className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-3 text-sm outline-none transition focus:border-turquoise"
               />
 
@@ -1023,10 +1024,10 @@ export default function BusinessReviews({
                 className="btn-primary mt-3 px-4 py-2 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {savingDisplayName
-                  ? "Saving..."
+                  ? ui("Saving...")
                   : reviewSubmissionDisabled
-                    ? "Review submissions temporarily disabled"
-                    : "Save name and submit review"}
+                    ? ui("Review submissions temporarily disabled")
+                    : ui("Save name and submit review")}
               </button>
             </div>
           ) : (
@@ -1041,12 +1042,12 @@ export default function BusinessReviews({
               className="btn-primary px-4 py-2 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting
-                ? "Submitting..."
+                ? ui("Submitting...")
                 : reviewSubmissionDisabled
-                  ? "Review submissions temporarily disabled"
+                  ? ui("Review submissions temporarily disabled")
                   : userReview
-                    ? "Update review"
-                    : "Submit review"}
+                    ? ui("Update review")
+                    : ui("Submit review")}
             </button>
           )}
 
@@ -1064,13 +1065,13 @@ export default function BusinessReviews({
               "
             >
               <p className="font-medium">
-                Review submissions are temporarily disabled.
+                {ui("Review submissions are temporarily disabled.")}
               </p>
 
               {restrictionUntilLabel && (
                 <p className="mt-1 opacity-75">
-                  You can submit or update reviews again after{" "}
-                  {restrictionUntilLabel}.
+                  {ui("You can submit or update reviews again after")}{" "}
+                  <bdi dir="auto">{restrictionUntilLabel}</bdi>.
                 </p>
               )}
             </div>
@@ -1078,7 +1079,7 @@ export default function BusinessReviews({
 
           {message && (
             <p className="mt-3 text-sm text-justify-pro">
-              {message}
+              {ui.feedback(message)}
             </p>
           )}
         </div>
@@ -1086,13 +1087,13 @@ export default function BusinessReviews({
 
       {!allowReviews && (
         <p className="mb-8 text-sm text-justify-pro opacity-70">
-          Reviews are currently unavailable for this business.
+          {ui("Reviews are currently unavailable for this business.")}
         </p>
       )}
 
       {allowReviews && !isLoggedIn && (
         <p className="mb-8 text-sm text-justify-pro opacity-70">
-          Sign in to leave a rating and review.
+          {ui("Sign in to leave a rating and review.")}
         </p>
       )}
 
@@ -1100,13 +1101,13 @@ export default function BusinessReviews({
         <div className="border-b border-[var(--border)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-semibold">
-              Customer reviews
+              {ui("Customer reviews")}
             </h3>
 
             <span className="text-xs opacity-65">
               {selectedRatingFilter
-                ? `${selectedRatingFilter}-star reviews`
-                : "All approved reviews"}
+                ? ui("{0}-star reviews", selectedRatingFilter)
+                : ui("All approved reviews")}
             </span>
           </div>
 
@@ -1141,7 +1142,7 @@ export default function BusinessReviews({
                       : "rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold transition hover:border-turquoise disabled:cursor-not-allowed disabled:opacity-50"
                   }
                 >
-                  {filterOption.label} ({filterOption.count})
+                  {ui(filterOption.label)} ({filterOption.count})
                 </button>
               );
             })}
@@ -1151,7 +1152,7 @@ export default function BusinessReviews({
         <div className="relative max-h-[560px] overflow-y-auto p-4 pr-2">
           {loadingReviewList && (
             <div className="sticky top-0 z-10 mb-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-center text-sm font-medium shadow-sm">
-              Loading reviews...
+              {ui("Loading reviews...")}
             </div>
           )}
         
@@ -1165,8 +1166,8 @@ export default function BusinessReviews({
             {reviews.length === 0 && (
               <p className="text-sm text-justify-pro opacity-70">
                 {selectedRatingFilter
-                  ? `No ${selectedRatingFilter}-star reviews have been published yet.`
-                  : "No approved reviews have been published yet."}
+                  ? ui("No {0}-star reviews have been published yet.", selectedRatingFilter)
+                  : ui("No approved reviews have been published yet.")}
               </p>
             )}
 
@@ -1178,8 +1179,8 @@ export default function BusinessReviews({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="mb-1 text-sm font-semibold">
-                      {review.reviewer_display_name ||
-                        "IranConnect member"}
+                      <bdi dir="auto">{review.reviewer_display_name ||
+                        ui("IranConnect member")}</bdi>
                     </p>
 
                     <div className="flex items-center gap-3">
@@ -1202,7 +1203,7 @@ export default function BusinessReviews({
 
                 {review.comment && (
                   <p className="mt-3 whitespace-pre-line text-sm leading-6 text-justify-pro">
-                    {review.comment}
+                    <bdi dir="auto">{review.comment}</bdi>
                   </p>
                 )}
 
@@ -1210,7 +1211,7 @@ export default function BusinessReviews({
                   <div className="mt-4 rounded-xl border-l-4 border-turquoise bg-[var(--surface)] px-4 py-3">
                     <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
                       <p className="text-sm font-semibold">
-                        Response from the business
+                        {ui("Response from the business")}
                       </p>
 
                       <div className="flex items-center gap-3">
@@ -1241,7 +1242,7 @@ export default function BusinessReviews({
                                 setOwnerReplyEditMessage("");
                               }}
                             >
-                              Edit reply
+                              {ui("Edit reply")}
                             </button>
                           )}
                       </div>
@@ -1250,7 +1251,7 @@ export default function BusinessReviews({
                     {editingOwnerReplyReviewId !==
                     review.id ? (
                       <p className="whitespace-pre-line text-sm leading-6 text-justify-pro">
-                        {review.reply.reply_text}
+                        <bdi dir="auto">{review.reply.reply_text}</bdi>
                       </p>
                     ) : (
                       <div className="mt-3 space-y-3">
@@ -1258,11 +1259,11 @@ export default function BusinessReviews({
                           htmlFor={`owner-reply-edit-${review.id}`}
                           className="block text-sm font-semibold"
                         >
-                          Edit business response
+                          {ui("Edit business response")}
                         </label>
 
                         <textarea
-                          id={`owner-reply-edit-${review.id}`}
+                          dir="auto" id={`owner-reply-edit-${review.id}`}
                           value={ownerReplyEditText}
                           maxLength={3000}
                           rows={4}
@@ -1289,8 +1290,8 @@ export default function BusinessReviews({
                           >
                             {updatingOwnerReplyId ===
                             review.id
-                              ? "Saving..."
-                              : "Save changes"}
+                              ? ui("Saving...")
+                              : ui("Save changes")}
                           </button>
 
                           <button
@@ -1308,13 +1309,13 @@ export default function BusinessReviews({
                               setOwnerReplyEditMessage("");
                             }}
                           >
-                            Cancel
+                            {ui("Cancel")}
                           </button>
                         </div>
 
                         {ownerReplyEditMessage && (
                           <p className="text-sm text-red-600">
-                            {ownerReplyEditMessage}
+                            {ui.feedback(ownerReplyEditMessage)}
                           </p>
                         )}
                       </div>
@@ -1340,7 +1341,7 @@ export default function BusinessReviews({
                             setOwnerReplyMessage("");
                           }}
                         >
-                          Reply as business
+                          {ui("Reply as business")}
                         </button>
                       ) : (
                         <div className="space-y-3 rounded-xl border border-[var(--border)] p-4">
@@ -1348,11 +1349,11 @@ export default function BusinessReviews({
                             htmlFor={`owner-reply-${review.id}`}
                             className="block text-sm font-semibold"
                           >
-                            Response from the business
+                            {ui("Response from the business")}
                           </label>
 
                           <textarea
-                            id={`owner-reply-${review.id}`}
+                            dir="auto" id={`owner-reply-${review.id}`}
                             value={ownerReplyText}
                             maxLength={3000}
                             rows={4}
@@ -1362,7 +1363,7 @@ export default function BusinessReviews({
                               )
                             }
                             className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3 text-sm"
-                            placeholder="Write your official business response..."
+                            placeholder={ui("Write your official business response...")}
                           />
 
                           <div className="flex flex-wrap items-center gap-2">
@@ -1382,8 +1383,8 @@ export default function BusinessReviews({
                             >
                               {submittingOwnerReplyId ===
                               review.id
-                                ? "Publishing..."
-                                : "Publish reply"}
+                                ? ui("Publishing...")
+                                : ui("Publish reply")}
                             </button>
 
                             <button
@@ -1401,13 +1402,13 @@ export default function BusinessReviews({
                                 setOwnerReplyMessage("");
                               }}
                             >
-                              Cancel
+                              {ui("Cancel")}
                             </button>
                           </div>
 
                           {ownerReplyMessage && (
                             <p className="text-sm text-red-600">
-                              {ownerReplyMessage}
+                              {ui.feedback(ownerReplyMessage)}
                             </p>
                           )}
                         </div>
@@ -1426,8 +1427,8 @@ export default function BusinessReviews({
                   className="btn-primary min-w-[160px] px-4 py-2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {loadingMore
-                    ? "Loading..."
-                    : "Load more"}
+                    ? ui("Loading...")
+                    : ui("Load more")}
                 </button>
               </div>
             )}

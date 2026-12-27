@@ -106,20 +106,20 @@ function hasRealHoursData(hours) {
   });
 }
 
-function formatDayHours(dayValue) {
+function formatDayHours(dayValue, ui) {
   if (!dayValue) {
-    return "Not specified";
+    return ui("Not specified");
   }
 
   if (Array.isArray(dayValue)) {
     return dayValue.length
       ? dayValue.join(" | ")
-      : "Not specified";
+      : ui("Not specified");
   }
 
   if (typeof dayValue === "object") {
     if (dayValue.closed === true) {
-      return "Closed";
+      return ui("Closed");
     }
 
     if (dayValue.open && dayValue.close) {
@@ -127,14 +127,15 @@ function formatDayHours(dayValue) {
     }
   }
 
-  return "Not specified";
+  return ui("Not specified");
 }
 
 function DayRow({ dayKey, value }) {
+  const { ui } = usePageCopy();
   const isToday = getTodayKey() === dayKey;
 
   return (
-    <div className="grid grid-cols-[70px_1fr] items-start gap-2">
+    <div className="grid grid-cols-[minmax(4.5rem,auto)_1fr] items-start gap-2">
       <span
         className={`font-medium ${
           isToday
@@ -142,17 +143,17 @@ function DayRow({ dayKey, value }) {
             : ""
         }`}
       >
-        {DAY_LABELS[dayKey]}
+        {ui(DAY_LABELS[dayKey])}
       </span>
 
       <span className="text-sm text-justify-pro">
-        {value}
+        <bdi dir="auto">{value}</bdi>
       </span>
     </div>
   );
 }
 
-function TagList({ items }) {
+function TagList({ items, kind, lang }) {
   if (!Array.isArray(items) || items.length === 0) {
     return null;
   }
@@ -164,14 +165,17 @@ function TagList({ items }) {
           key={item.slug || item.id || item.name}
           className="tag"
         >
-          {item.name}
+          <bdi dir="auto">{catalogLabel(lang, kind, item)}</bdi>
         </span>
       ))}
     </div>
   );
 }
 
+import { catalogLabel } from "../../locales/catalog";
+import { usePageCopy } from "../../locales/pageCopy";
 export default function BusinessServices({ biz }) {
+  const { ui, lang } = usePageCopy();
   const subcategories = Array.isArray(biz.subcategories)
     ? biz.subcategories.filter((item) => item?.name)
     : [];
@@ -233,52 +237,52 @@ export default function BusinessServices({ biz }) {
   return (
     <section className="card">
       <h2 className="text-xl font-semibold mb-5">
-        Services & Availability
+        {ui("Services & Availability")}
       </h2>
 
       <div className="space-y-6 text-sm text-justify-pro">
         {subcategories.length > 0 && (
           <div>
             <h3 className="mb-3 font-semibold">
-              Specialties
+              {ui("Specialties")}
             </h3>
 
-            <TagList items={subcategories} />
+            <TagList items={subcategories} kind="subcategory" lang={lang} />
           </div>
         )}
 
         {services.length > 0 && (
           <div>
             <h3 className="mb-3 font-semibold">
-              Services
+              {ui("Services")}
             </h3>
 
-            <TagList items={services} />
+            <TagList items={services} kind="service" lang={lang} />
           </div>
         )}
 
         {tags.length > 0 && (
           <div>
             <h3 className="mb-3 font-semibold">
-              Additional details
+              {ui("Additional details")}
             </h3>
 
-            <TagList items={tags} />
+            <TagList items={tags} kind="tag" lang={lang} />
           </div>
         )}
 
         {serviceMode && (
           <div>
             <h3 className="mb-1 font-semibold">
-              Service mode
+              {ui("Service mode")}
             </h3>
 
             <p>
-              {serviceMode.icon} {serviceMode.label}
+              {serviceMode.icon} {ui(serviceMode.label)}
             </p>
 
             <p className="mt-1 opacity-75">
-              {serviceMode.description}
+              {ui(serviceMode.description)}
             </p>
           </div>
         )}
@@ -286,7 +290,7 @@ export default function BusinessServices({ biz }) {
         {availabilityLabel && (
           <div>
             <h3 className="mb-1 font-semibold">
-              Availability
+              {ui("Availability")}
             </h3>
 
             <p>
@@ -296,7 +300,7 @@ export default function BusinessServices({ biz }) {
                     "appointment_only"
                   ? "📅"
                   : "🕒"}{" "}
-              {availabilityLabel}
+              {ui(availabilityLabel)}
             </p>
           </div>
         )}
@@ -305,8 +309,8 @@ export default function BusinessServices({ biz }) {
           <div>
             <h3 className="mb-3 font-semibold">
               {biz.availability_type === "appointment_only"
-                ? "Suggested appointment hours"
-                : "Opening hours"}
+                ? ui("Suggested appointment hours")
+                : ui("Opening hours")}
             </h3>
 
             <div className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
@@ -315,7 +319,8 @@ export default function BusinessServices({ biz }) {
                   key={dayKey}
                   dayKey={dayKey}
                   value={formatDayHours(
-                    biz.availability_hours?.[dayKey]
+                    biz.availability_hours?.[dayKey],
+                    ui
                   )}
                 />
               ))}
@@ -326,11 +331,11 @@ export default function BusinessServices({ biz }) {
         {availabilityNote && (
           <div>
             <h3 className="mb-1 font-semibold">
-              Additional availability information
+              {ui("Additional availability information")}
             </h3>
 
             <p className="whitespace-pre-line">
-              📝 {availabilityNote}
+              📝 <bdi dir="auto">{availabilityNote}</bdi>
             </p>
           </div>
         )}
@@ -338,12 +343,12 @@ export default function BusinessServices({ biz }) {
         {hasServiceRadius && (
           <div>
             <h3 className="mb-1 font-semibold">
-              Service radius
+              {ui("Service radius")}
             </h3>
 
             <p>
-              📍 This business serves customers within{" "}
-              {serviceRadius} km of its service base.
+              {ui("📍 This business serves customers within")}{" "}
+              {serviceRadius} {ui("km of its service base.")}
             </p>
           </div>
         )}

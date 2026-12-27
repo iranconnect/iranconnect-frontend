@@ -8,7 +8,9 @@ function toPlainText(value) {
     .trim();
 }
 
+import { usePageCopy } from "../../locales/pageCopy";
 export default function BusinessAbout({ biz }) {
+  const { ui } = usePageCopy();
   const description = toPlainText(
     biz.full_description
   );
@@ -20,11 +22,11 @@ export default function BusinessAbout({ biz }) {
   return (
     <section className="card">
       <h2 className="text-xl font-semibold mb-4">
-        About
+        {ui("About")}
       </h2>
 
       <p className="text-sm text-justify-pro whitespace-pre-line">
-        {description}
+        <bdi dir="auto">{description}</bdi>
       </p>
     </section>
   );

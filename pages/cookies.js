@@ -1,3 +1,5 @@
+import { useLanguage } from "../contexts/LanguageContext";
+import { legal } from "../locales/legal";
 // frontend/pages/cookies.js
 import { useEffect, useState } from "react";
 import DOMPurify from "isomorphic-dompurify";
@@ -8,10 +10,11 @@ import apiClient from "../utils/apiClient";
 const MAX_POLICY_LENGTH = 20000; // hard safety cap
 
 export default function CookiesPolicy() {
+  const { lang } = useLanguage();
   const [texts, setTexts] = useState({
-    en: "",
+    en: null,
     fr: "",
-    fa: "",
+    fa: null,
   });
 
   useEffect(() => {
@@ -62,8 +65,8 @@ export default function CookiesPolicy() {
 
   return (
     <>
-      <SiteHead title="Cookie Policy — IranConnect" />
-      <LegalLayout texts={texts} editorial normalizePolicy />
+      <SiteHead title={legal[lang].cookies} />
+      <LegalLayout texts={texts} editorial normalizePolicy contentLanguage={lang} />
     </>
   );
 }

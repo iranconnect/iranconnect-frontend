@@ -137,9 +137,6 @@ export default function BootstrapSetup() {
     setShowConsentReview,
   ] = useState(false);
 
-  const [language, setLanguage] =
-    useState("en");
-
   const selectedKey =
     `${selectedType}:${selectedLang}`;
 
@@ -175,19 +172,6 @@ export default function BootstrapSetup() {
       : "account";
 
   useEffect(() => {
-    const htmlLanguage =
-      document.documentElement.getAttribute(
-        "lang"
-      ) || "en";
-
-    setLanguage(
-      ["en", "fr", "fa"].includes(
-        htmlLanguage
-      )
-        ? htmlLanguage
-        : "en"
-    );
-
     const hash =
       window.location.hash || "";
 
@@ -845,6 +829,8 @@ export default function BootstrapSetup() {
 
   return (
     <div
+      lang="en"
+      dir="ltr"
       className="
         flex
         min-h-screen
@@ -861,6 +847,8 @@ export default function BootstrapSetup() {
       <Header />
 
       <main
+        lang="en"
+        dir="ltr"
         className="flex-1 px-4 py-8 md:py-10"
         style={{
           background: "#ffffff",
@@ -1569,7 +1557,7 @@ export default function BootstrapSetup() {
 
       {showConsentReview && (
         <ConsentReviewModal
-          initialLanguage={language}
+          initialLanguage="en"
           onClose={() => {
             setShowConsentReview(
               false

@@ -1,4 +1,6 @@
 //iranconnect-frontend/pages/index.js
+import { useLanguage } from "../contexts/LanguageContext";
+import { home } from "../locales/home";
 import { useEffect, useState } from "react";
 import apiClient from "../utils/apiClient";
 import popularCities from "../data/popularCities";
@@ -113,12 +115,14 @@ function useHomepageStats() {
 }
 
 export default function HomePage() {
+  const { lang } = useLanguage();
+  const t = home[lang];
   const { stats, cityCounts } = useHomepageStats();
   return (
     <Layout>
       <SiteHead
-        title="IranConnect — Find Iranian Businesses & Professionals"
-        socialTitle="IranConnect — Iranian Businesses & Professionals"
+        title={t.homeTitle}
+        socialTitle={t.homeSocial}
       />
       <HeroSection stats={stats} />
 

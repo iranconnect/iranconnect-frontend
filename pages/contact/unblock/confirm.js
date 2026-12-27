@@ -1,3 +1,5 @@
+import { useLanguage } from "../../../contexts/LanguageContext";
+import { publicPages } from "../../../locales/publicPages";
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
@@ -6,6 +8,8 @@ import Footer from '../../../components/Footer';
 import apiClient from '../../../utils/apiClient';
 
 export default function UnblockConfirmationPage() {
+  const { lang, dir } = useLanguage();
+  const t = publicPages[lang];
   const router = useRouter();
   const tokenRef = useRef(null);
 
@@ -116,7 +120,7 @@ export default function UnblockConfirmationPage() {
         setStatus('invalid');
       } else {
         setError(
-          'Confirmation is temporarily unavailable. Please try again.'
+          'unavailableConfirm'
         );
         setStatus('valid');
       }
@@ -126,7 +130,7 @@ export default function UnblockConfirmationPage() {
   return (
     <>
       <Head>
-        <title>Confirm Support Request — IranConnect</title>
+        <title>{t.confirmTitle}</title>
         <meta name="robots" content="noindex, nofollow" />
         <meta name="referrer" content="no-referrer" />
       </Head>
@@ -134,7 +138,7 @@ export default function UnblockConfirmationPage() {
       <div className="min-h-screen flex flex-col bg-pagebg text-text">
         <Header />
 
-        <main className="flex-1 flex items-center justify-center px-4 py-12">
+        <main lang={lang} dir={dir} className="flex-1 flex items-center justify-center px-4 py-12">
           <section
             className="rounded-2xl p-8 w-full max-w-md border transition-all duration-300"
             style={{
@@ -151,37 +155,34 @@ export default function UnblockConfirmationPage() {
             }}
           >
             <h1 className="text-2xl font-semibold mb-4">
-              Confirm Account Unblock Request
+              {t.confirmRequest}
             </h1>
 
             {status === 'checking' && (
-              <p role="status">Checking your verification link...</p>
+              <p role="status">{t.checking}</p>
             )}
 
             {status === 'invalid' && (
               <p role="alert">
-                This verification link is invalid or has expired.
+                {t.invalid}
               </p>
             )}
 
             {status === 'unavailable' && (
               <p role="alert">
-                Verification is temporarily unavailable.
-                Please reopen your link later.
+                {t.unavailableLink}
               </p>
             )}
 
             {status === 'valid' && (
               <>
                 <p className="mb-4">
-                  Your verification link is valid.
-                  Confirm to submit your account unblock request
-                  for manual review.
+                  {t.valid}
                 </p>
 
                 {error && (
                   <p role="alert" className="mb-3 text-red-500">
-                    {error}
+                    {t[error]}
                   </p>
                 )}
 
@@ -190,19 +191,18 @@ export default function UnblockConfirmationPage() {
                   onClick={handleConfirm}
                   className="btn-primary w-full"
                 >
-                  Confirm Support Request
+                  {t.confirm}
                 </button>
               </>
             )}
 
             {status === 'submitting' && (
-              <p role="status">Submitting your request...</p>
+              <p role="status">{t.submitting}</p>
             )}
 
             {status === 'success' && (
               <p role="status">
-                Your support request has been submitted.
-                Our team will review it.
+                {t.submitted}
               </p>
             )}
           </section>

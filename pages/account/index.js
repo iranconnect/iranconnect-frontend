@@ -1,10 +1,12 @@
 /*frontend/pages/account/index.js*/
+import { usePageCopy } from "../../locales/pageCopy";
 import { useEffect, useState } from "react";
 import { logoutAndRedirect } from "../../utils/logoutAndRedirect";
 import { useAuthSession } from "../../hooks/useAuthSession";
 import AccountLayout from "../../components/account/AccountLayout";
 
 export default function AccountPage() {
+  const { ui } = usePageCopy();
   const { status, user, role } = useAuthSession();
 
   const loading =
@@ -41,7 +43,7 @@ export default function AccountPage() {
     return (
       <AccountLayout>
         <div className="flex justify-center items-center py-20">
-          <p className="text-gray-500 text-sm">Loading account info...</p>
+          <p className="text-gray-500 text-sm">{ui("Loading account info...")}</p>
         </div>
       </AccountLayout>
     );
@@ -72,16 +74,16 @@ export default function AccountPage() {
           }}
         >
           <h2 className="text-2xl font-semibold text-center mb-6">
-            My Account 👤
+            {ui("My Account 👤")}
           </h2>
 
           <div className="space-y-3 mb-6 text-sm">
-            <p><strong>Email:</strong> {user?.email || "—"}</p>
-            <p><strong>Role:</strong> {role}</p>
+            <p><strong>{ui("Email:")}</strong> <bdi dir="ltr">{user?.email || "—"}</bdi></p>
+            <p><strong>{ui("Role:")}</strong> {ui.code(role)}</p>
           
             {memberSince && (
               <p>
-                <strong>Member since:</strong> {memberSince}
+                <strong>{ui("Member since:")}</strong> <bdi dir="ltr">{memberSince}</bdi>
               </p>
             )}
           </div>
@@ -91,7 +93,7 @@ export default function AccountPage() {
             onClick={logout}
             className="w-full bg-turquoise text-navy py-2 rounded-lg font-medium shadow-md hover:bg-turquoise/90 transition-all duration-200"
           >
-            Log Out
+            {ui("Log Out")}
           </button>
         </div>
       </div>

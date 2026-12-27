@@ -1,10 +1,10 @@
-import { ACTIVE_LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_SWITCHING_ENABLED, resolveLaunchLanguage } from "../utils/launchLanguage";
 // frontend/components/ClaimBusinessWidget.jsx
+import { usePageCopy } from "../locales/pageCopy";
 import { useState } from "react";
 import apiClient from "../utils/apiClient";
 
 export default function ClaimBusinessWidget({ businessId }) {
-  const [lang, setLang] = useState(DEFAULT_LANGUAGE);
+  const { ui, lang, dir } = usePageCopy();
   const [step, setStep] = useState(1);
 
   const [email, setEmail] = useState("");
@@ -19,67 +19,7 @@ export default function ClaimBusinessWidget({ businessId }) {
   const [msg, setMsg] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const texts = {
-    en: {
-      title: "Claim this business",
-      desc: "If you are the owner of this business, please complete the form below.",
-      name: "Full name *",
-      email: "Business email *",
-      phone: "Business phone (with country code) *",
-      role: "Your role *",
-      descLabel: "Additional information",
-      requiredLegend: "* Required fields",
-      file: "Proof of ownership * (PDF, JPG, PNG, max 2 MB)",
-      fileHelp: `Please upload an official document proving that you are the legal owner of this business.
-      Accepted formats: PDF, JPG, PNG. Maximum file size: 2 MB.`,
-      confirm: "I confirm that the information above is accurate. *",
-      submit: "Submit claim",
-      success: "✅ Your claim was successfully submitted.",
-      review: "Your request is under review. We will contact you soon.",
-      tokenNote: "Please keep this verification code safe:",
-      error: "❌ Something went wrong. Please try again.",
-    },
-    fr: {
-      title: "Revendiquer cette entreprise",
-      desc: "Si vous êtes le propriétaire de cette entreprise, veuillez compléter le formulaire.",
-      name: "Nom complet *",
-      email: "Email professionnel *",
-      phone: "Téléphone professionnel *",
-      role: "Votre rôle *",
-      descLabel: "Informations complémentaires",
-      requiredLegend: "* Champs obligatoires",
-      file: "Justificatif de propriété * (PDF, JPG, PNG, max. 2 Mo)",
-      fileHelp: `Veuillez télécharger un document officiel prouvant que vous êtes le propriétaire légal de cette entreprise.
-      Formats acceptés : PDF, JPG, PNG. Taille maximale : 2 Mo.`,
-      confirm: "Je confirme que les informations ci-dessus sont exactes. *",
-      submit: "Soumettre la demande",
-      success: "✅ Votre demande a été envoyée avec succès.",
-      review: "Votre demande est en cours d'examen.",
-      tokenNote: "Veuillez conserver ce code de vérification :",
-      error: "❌ Une erreur s’est produite.",
-    },
-    fa: {
-      title: "درخواست مالکیت کسب‌وکار",
-      desc: "اگر مالک این کسب‌وکار هستید، لطفاً فرم زیر را تکمیل کنید.",
-      name: "نام و نام خانوادگی *",
-      email: "ایمیل کسب‌وکار *",
-      phone: "شماره تماس *",
-      role: "نقش شما *",
-      descLabel: "توضیحات تکمیلی",
-      requiredLegend: "* فیلدهای اجباری",
-      file: "مدرک مالکیت * (PDF، JPG، PNG، حداکثر ۲ مگابایت)",
-      fileHelp: `لطفاً یک مدرک رسمی بارگذاری کنید که نشان دهد مالک قانونی این کسب‌وکار هستید.
-      فرمت‌های قابل قبول: PDF، JPG، PNG. حداکثر حجم فایل: ۲ مگابایت.`,
-      confirm: "اینجانب تأیید می‌کنم اطلاعات وارد شده صحیح است. *",
-      submit: "ارسال درخواست",
-      success: "✅ درخواست شما با موفقیت ثبت شد.",
-      review: "درخواست شما در حال بررسی است.",
-      tokenNote: "این کد را در جای امن نگه دارید:",
-      error: "❌ خطایی رخ داد.",
-    },
-  };
-
-  const t = texts[lang];
+  const t = ui.claim;
 
   async function handleSubmit() {
     const maxFileSizeBytes = 2 * 1024 * 1024;
@@ -152,44 +92,21 @@ export default function ClaimBusinessWidget({ businessId }) {
       );
         
       setClaimToken(res.data.claim_token);
-      setMsg(t.success);
+      setMsg(ui.claimEnglish.success);
       setStep(2);
     
     } catch (err) {
     
-      setMsg(err.response?.data?.error || t.error);
+      setMsg(err.response?.data?.error || ui.claimEnglish.error);
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="card mt-8">
+    <div lang={lang} dir={dir} className="card mt-8">
       <div className="flex justify-between items-center mb-3">
         <h3 className="font-semibold text-lg">{t.title}</h3>
-        <div
-          className="flex gap-2"
-          style={{
-            display: LANGUAGE_SWITCHING_ENABLED
-              ? undefined
-              : "none",
-          }}
-        >
-          {ACTIVE_LANGUAGES.map((l) => (
-            <button
-              key={l}
-              type="button"
-              onClick={() => setLang(resolveLaunchLanguage(l))}
-              className={`text-xs px-2 py-1 rounded ${
-                lang === l
-                  ? "bg-[var(--text)] text-[var(--bg)]"
-                  : "bg-[var(--card-bg)] text-[var(--text)] border border-[var(--border)]"
-              }`}
-            >
-              {l.toUpperCase()}
-            </button>
-          ))}
-        </div>
       </div>
 
       {step === 1 && (
@@ -199,14 +116,14 @@ export default function ClaimBusinessWidget({ businessId }) {
 
           <div className="flex flex-col gap-3">
             <input
-              placeholder={t.name}
+              placeholder={t.name} dir="auto"
               className="input-default"
               value={fullName}
               required
               onChange={(e) => setFullName(e.target.value)}
             />
             <input
-              type="email"
+              type="email" dir="ltr"
               placeholder={t.email}
               className="input-default"
               value={email}
@@ -214,7 +131,7 @@ export default function ClaimBusinessWidget({ businessId }) {
               onChange={(e) => setEmail(e.target.value)}
             />
             <input
-              placeholder={t.phone}
+              placeholder={t.phone} dir="ltr"
               className="input-default"
               value={phone}
               required
@@ -229,11 +146,11 @@ export default function ClaimBusinessWidget({ businessId }) {
               onChange={(e) => setRole(e.target.value)}
             >
               <option value="">-- {t.role} --</option>
-              <option value="owner">Owner (Business Owner)</option>
+              <option value="owner">{ui("Owner (Business Owner)")}</option>
             </select>
 
             <textarea
-              placeholder={t.descLabel}
+              placeholder={t.descLabel} dir="auto"
               rows="3"
               className="input-default"
               value={description}
@@ -291,17 +208,17 @@ export default function ClaimBusinessWidget({ businessId }) {
               {loading ? "..." : t.submit}
             </button>
 
-            {msg && <p className="text-xs mt-2">{msg}</p>}
+            {msg && <p className="text-xs mt-2">{ui.feedback(msg)}</p>}
           </div>
         </>
       )}
 
       {step === 2 && (
         <div className="text-center space-y-3">
-          <p className="text-turquoise font-medium">{msg}</p>
+          <p className="text-turquoise font-medium">{ui.feedback(msg)}</p>
           <p className="text-sm">{t.tokenNote}</p>
           <div className="text-xl font-bold text-turquoise tracking-widest">
-            {claimToken}
+            <bdi dir="ltr">{claimToken}</bdi>
           </div>
         </div>
       )}

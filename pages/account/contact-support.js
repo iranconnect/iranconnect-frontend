@@ -1,3 +1,4 @@
+import { usePageCopy } from "../../locales/pageCopy";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import AccountLayout from "../../components/account/AccountLayout";
@@ -20,6 +21,7 @@ const SUBJECTS = [
 ];
 
 export default function AccountContactSupport() {
+  const { ui } = usePageCopy();
   const [subjectType, setSubjectType] = useState("");
   const [message, setMessage] = useState("");
   const [captchaToken, setCaptchaToken] = useState(null);
@@ -240,7 +242,7 @@ export default function AccountContactSupport() {
             href="/account/requests"
             className="text-sm text-turquoise hover:underline"
           >
-            Back to Requests / History
+            {ui("Back to Requests / History")}
           </Link>
         </div>
 
@@ -249,63 +251,62 @@ export default function AccountContactSupport() {
           style={cardStyle}
         >
           <h1 className="text-2xl font-semibold mb-3">
-            Contact Support
+            {ui("Contact Support")}
           </h1>
 
           <p className="text-sm mb-6">
-            Submit a support request associated with your account.
+            {ui("Submit a support request associated with your account.")}
           </p>
 
           {error &&
             !(cooldownActive &&
               error === "Contact submissions are temporarily limited.") && (
               <p role="alert" className="text-red-500 mb-4">
-              {error}
+              {ui.feedback(error)}
             </p>
           )}
 
           {success && (
             <div role="status" className="mb-4">
-              <p className="text-green-600">{success}</p>
+              <p className="text-green-600">{ui.feedback(success)}</p>
               <Link
                 href="/account/requests"
                 className="text-turquoise underline"
               >
-                View Requests / History
+                {ui("View Requests / History")}
               </Link>
             </div>
           )}
 
           {cooldownStatus === "checking" && (
             <p role="status" className="mb-4">
-              Checking contact availability...
+              {ui("Checking contact availability...")}
             </p>
           )}
 
           {cooldownStatus === "unavailable" && (
             <div role="alert" className="mb-4">
-              <p>Contact availability is temporarily unavailable.</p>
+              <p>{ui("Contact availability is temporarily unavailable.")}</p>
               <button
                 type="button"
                 onClick={refreshCooldown}
                 className="underline"
               >
-                Check again
+                {ui("Check again")}
               </button>
             </div>
           )}
 
           {cooldownActive && (
             <p role="status" className="mb-4 font-medium" style={{ color: dark ? "#fca5a5" : "#dc2626" }}>
-              Contact submissions are temporarily limited.
-              Try again in {formatRemaining(remainingSeconds)}.
+              {ui("Contact submissions are temporarily limited. Try again in")} {formatRemaining(remainingSeconds)}.
             </p>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label htmlFor="contact-subject" className="block mb-2">
-                Subject
+                {ui("Subject")}
               </label>
               <select
                 id="contact-subject"
@@ -315,10 +316,10 @@ export default function AccountContactSupport() {
                 style={fieldStyle}
                 required
               >
-                <option value="">Select a subject</option>
+                <option value="">{ui("Select a subject")}</option>
                 {SUBJECTS.map((subject) => (
                   <option key={subject.value} value={subject.value}>
-                    {subject.label}
+                    {ui(subject.label)}
                   </option>
                 ))}
               </select>
@@ -326,13 +327,13 @@ export default function AccountContactSupport() {
 
             <div>
               <label htmlFor="contact-message" className="block mb-2">
-                Message
+                {ui("Message")}
               </label>
               <textarea
                 id="contact-message"
                 rows={6}
                 maxLength={3000}
-                value={message}
+                dir="auto" value={message}
                 onChange={(event) => setMessage(event.target.value)}
                 className="input-default w-full"
                 style={fieldStyle}
@@ -353,7 +354,7 @@ export default function AccountContactSupport() {
               disabled={submissionBlocked}
               className="btn-primary w-full"
             >
-              {loading ? "Submitting..." : "Submit Support Request"}
+              {loading ? ui("Submitting...") : ui("Submit Support Request")}
             </button>
           </form>
         </section>

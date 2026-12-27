@@ -1,3 +1,5 @@
+import { useLanguage } from "../../contexts/LanguageContext";
+import { shared } from "../../locales/shared";
 import {
   useEffect,
   useState,
@@ -6,6 +8,8 @@ export default function ScrollToTopButton({
   showAfter = 360,
   avoidMobileStickyCTA = false,
 }) {
+  const { lang } = useLanguage();
+  const t = shared[lang];
   const [scrolledEnough, setScrolledEnough] =
     useState(false);
 
@@ -87,8 +91,8 @@ export default function ScrollToTopButton({
       <button
         type="button"
         onClick={handleClick}
-        aria-label="Scroll to top"
-        title="Scroll to top"
+        aria-label={t.scroll}
+        title={t.scroll}
         data-avoid-mobile-cta={
           avoidMobileStickyCTA
             ? "true"

@@ -1,9 +1,14 @@
 //frontend/components/home/SearchFilters.jsx
+import { catalogLabel } from "../../locales/catalog";
+import { useLanguage } from "../../contexts/LanguageContext";
+import { search } from "../../locales/search";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import apiClient from "../../utils/apiClient";
 
 export default function SearchFilters() {
+  const { lang } = useLanguage();
+  const t = search[lang];
   const router = useRouter();
 
   const [q, setQ] = useState("");
@@ -156,10 +161,11 @@ export default function SearchFilters() {
     >
       <select
         className={selectClass}
+        aria-label={t.country}
         value={country}
         onChange={handleCountryChange}
       >
-        <option value="">Country</option>
+        <option value="">{t.country}</option>
 
         {countries.map((c, idx) => (
           <option key={idx} value={c.country}>
@@ -170,12 +176,13 @@ export default function SearchFilters() {
 
       <select
         className={selectClass}
+        aria-label={t.city}
         value={city}
         onChange={handleCityChange}
         disabled={!country || loadingCities}
       >
         <option value="">
-          {loadingCities ? "Loading..." : "City"}
+          {loadingCities ? t.loading : t.city}
         </option>
 
         {cities.map((ct, idx) => (
@@ -187,30 +194,32 @@ export default function SearchFilters() {
 
       <select
         className={selectClass}
+        aria-label={t.category}
         value={category}
         onChange={handleCategoryChange}
         disabled={!city}
       >
-        <option value="">Category</option>
+        <option value="">{t.category}</option>
 
         {categories.map((cat, idx) => (
           <option key={idx} value={cat.category}>
-            {cat.category}
+            {catalogLabel(lang, "category", cat.category, cat.category_id)}
           </option>
         ))}
       </select>
 
       <select
         className={selectClass}
+        aria-label={t.subcategory}
         value={subcategory}
         onChange={(e) => setSubcategory(e.target.value)}
         disabled={!category}
       >
-        <option value="">Subcategory</option>
+        <option value="">{t.subcategory}</option>
 
         {subcategories.map((sub, idx) => (
           <option key={idx} value={sub.sub_category}>
-            {sub.sub_category}
+            {catalogLabel(lang, "subcategory", sub.sub_category, sub.subcategory_id)}
           </option>
         ))}
       </select>
@@ -221,7 +230,8 @@ export default function SearchFilters() {
           w-full h-11
           sm:col-span-3
         "
-        placeholder="Search by name or address"
+        aria-label={t.byName} dir="auto"
+        placeholder={t.byName}
         value={q}
         onChange={(e) => setQ(e.target.value)}
       />
@@ -234,7 +244,7 @@ export default function SearchFilters() {
           sm:col-span-1
         "
       >
-        Search
+        {t.search}
       </button>
     </form>
   );

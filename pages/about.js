@@ -1,4 +1,6 @@
 //pages/about.js
+import { useLanguage } from "../contexts/LanguageContext";
+import { publicPages } from "../locales/publicPages";
 import LegalLayout from "../components/LegalLayout";
 import SiteHead from "../components/SiteHead";
 import { useSentryPageTags } from "../hooks/useSentryPageTags";
@@ -100,14 +102,16 @@ const texts = {
 }
 
 export default function AboutPage() {
+  const { lang } = useLanguage();
+  const t = publicPages[lang];
   useSentryPageTags({
     feature: "public-about",
   });
 
   return (
     <>
-      <SiteHead title="About IranConnect" />
-      <LegalLayout texts={texts} editorial />
+      <SiteHead title={t.about} />
+      <LegalLayout texts={texts} editorial contentLanguage={lang} />
     </>
   );
 }

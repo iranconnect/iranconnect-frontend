@@ -37,11 +37,15 @@ function buildPageItems(currentPage, totalPages) {
   return items;
 }
 
+import { useLanguage } from "../../contexts/LanguageContext";
+import { shared } from "../../locales/shared";
 export default function Pagination({
   pagination,
   onPageChange,
   disabled = false,
 }) {
+  const { lang, dir } = useLanguage();
+  const t = shared[lang];
   if (
     !pagination ||
     pagination.totalPages <= 1
@@ -81,14 +85,14 @@ export default function Pagination({
     "min-w-9 rounded-lg border px-3 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45";
 
   return (
-    <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t pt-5 sm:flex-row">
+    <div dir={dir} lang={lang} data-ic-content="" className="mt-6 flex flex-col items-center justify-between gap-4 border-t pt-5 sm:flex-row">
       <p className="text-sm text-[var(--text)] opacity-70">
-        Showing {from}–{to} of {total}
+        {t.showing} <bdi dir="ltr">{from}–{to}</bdi> {t.of} <bdi>{total}</bdi>
       </p>
 
       <nav
         className="flex flex-wrap items-center justify-center gap-2"
-        aria-label="Pagination"
+        aria-label={t.pagination}
       >
         <button
           type="button"
@@ -101,7 +105,7 @@ export default function Pagination({
             background: "var(--card-bg)",
           }}
         >
-          Previous
+          {t.previous}
         </button>
 
         {pageItems.map((item) => {
@@ -163,7 +167,7 @@ export default function Pagination({
             background: "var(--card-bg)",
           }}
         >
-          Next
+          {t.next}
         </button>
       </nav>
     </div>

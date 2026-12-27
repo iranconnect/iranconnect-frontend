@@ -1,5 +1,6 @@
 // components/admin/BusinessWizard/StepMediaReview.jsx
 
+import { useWizardCopy } from "../../../locales/wizardCopy";
 import {
   useCallback,
   useMemo,
@@ -86,6 +87,7 @@ export default function StepMediaReview({
   ticketMediaReview = null,
   sharedTicketPreview = null,
 }) {
+  const wc = useWizardCopy();
 
   const isExistingBusinessMode =
     mode === "user-update" ||
@@ -1077,11 +1079,11 @@ export default function StepMediaReview({
    
       <div className="mb-8">
         <h2 className="admin-title">
-          {stepCopy.title}
+          {wc(stepCopy.title)}
         </h2>
       
         <p className="admin-hint">
-          {mode === "admin-create-ticket" || mode === "admin-edit-request" ? "Step 4 of 5 — Review submitted details and media" : stepCopy.subtitle}
+          {mode === "admin-create-ticket" || mode === "admin-edit-request" ? "Step 4 of 5 — Review submitted details and media" : wc(stepCopy.subtitle)}
         </p>
       </div>
   <div
@@ -1096,7 +1098,7 @@ export default function StepMediaReview({
   {/* LOGO */}
   <div className="mb-8">
     <label className="admin-label">
-      {stepCopy.logoLabel}
+      {wc(stepCopy.logoLabel)}
     </label>
      {ticketHasLogo && (
        <div className="mb-4">
@@ -1208,7 +1210,7 @@ export default function StepMediaReview({
               opacity: .9,
             }}
           >
-            Current logo
+            {wc("Current logo")}
           </p>
       
           <div
@@ -1220,7 +1222,7 @@ export default function StepMediaReview({
           >
             <button
               type="button"
-              aria-label="View current logo"
+              aria-label={wc("View current logo")}
               onClick={() => setZoomImage(data.logo_url)}
               style={{
                 display: "block",
@@ -1247,7 +1249,7 @@ export default function StepMediaReview({
             >
               <LogoFrame
                 src={data.logo_url}
-                alt="Current logo"
+                alt={wc("Current logo")}
                 style={{
                   width: "100%",
                   height: "100%",
@@ -1285,8 +1287,8 @@ export default function StepMediaReview({
                 "logo",
                 { url: data.logo_url }
               )
-                ? "Undo"
-                : "Remove"}
+                ? wc("Undo")
+                : wc("Remove")}
             </button>
           </div>
         </div>
@@ -1302,7 +1304,7 @@ export default function StepMediaReview({
             opacity: .9,
           }}
         >
-          {stepCopy.logoUploadLabel}
+          {wc(stepCopy.logoUploadLabel)}
         </p>
       
         <label
@@ -1334,7 +1336,7 @@ export default function StepMediaReview({
               opacity: 0.85,
             }}
           >
-            Upload image
+            {wc("Upload image")}
           </span>
       
           <input
@@ -1373,7 +1375,7 @@ export default function StepMediaReview({
                   margin: 0,
                 }}
               >
-                Please upload a new logo.
+                {wc("Please upload a new logo.")}
               </p>
             )}
         </div>
@@ -1389,7 +1391,7 @@ export default function StepMediaReview({
               opacity: .9,
             }}
           >
-            New logo
+            {wc("New logo")}
           </p>
       
           <div
@@ -1401,7 +1403,7 @@ export default function StepMediaReview({
           >
             <button
               type="button"
-              aria-label="View new logo"
+              aria-label={wc("View new logo")}
               onClick={() => setZoomImage(logoPreview)}
               style={{
                 display: "block",
@@ -1422,7 +1424,7 @@ export default function StepMediaReview({
                     ? data.logo_crop_config
                     : null
                 }
-                alt="New logo"
+                alt={wc("New logo")}
                 style={{
                   width: "100%",
                   height: "100%",
@@ -1435,8 +1437,8 @@ export default function StepMediaReview({
               logoPreview && (
               <button
                 type="button"
-                aria-label="Edit logo crop"
-                title="Adjust logo image"
+                aria-label={wc("Edit logo crop")}
+                title={wc("Adjust logo image")}
                 className="absolute bottom-2 left-2 z-20 rounded-full bg-white/95 p-2 text-navy shadow-md hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-500"
                 disabled={!canEditLogo}
                 onClick={() => {
@@ -1478,7 +1480,7 @@ export default function StepMediaReview({
                 bumpInputKey("logo");
               }}
             >
-              Remove
+              {wc("Remove")}
             </button>
       
             <label
@@ -1496,7 +1498,7 @@ export default function StepMediaReview({
                 cursor: "pointer",
               }}
             >
-              Change
+              {wc("Change")}
       
               <input
                 className="admin-input"
@@ -1533,7 +1535,7 @@ export default function StepMediaReview({
   {/* COVER */}
   <div className="mb-8">
     <label className="admin-label">
-      Cover image
+      {wc("Cover image")}
     </label>
      {ticketHasCover && (
        <div className="mb-4">
@@ -1655,7 +1657,7 @@ export default function StepMediaReview({
               opacity: .9,
             }}
           >
-            Current cover
+            {wc("Current cover")}
           </p>
   
           <div
@@ -1734,8 +1736,8 @@ export default function StepMediaReview({
                   url: data.cover_image_url,
                 }
               )
-                ? "Undo"
-                : "Remove"}
+                ? wc("Undo")
+                : wc("Remove")}
             </button>
           </div>
         </div>
@@ -1751,7 +1753,7 @@ export default function StepMediaReview({
             opacity: .9,
           }}
         >
-          {stepCopy.coverUploadLabel}
+          {wc(stepCopy.coverUploadLabel)}
         </p>
 
         
@@ -1782,7 +1784,7 @@ export default function StepMediaReview({
               opacity: 0.85,
             }}
           >
-            Upload image
+            {wc("Upload image")}
           </span>
         
           <input
@@ -1823,7 +1825,7 @@ export default function StepMediaReview({
                   margin: 0,
                 }}
               >
-                Please upload a new cover image.
+                {wc("Please upload a new cover image.")}
               </p>
             )}
         </div>  
@@ -1833,7 +1835,7 @@ export default function StepMediaReview({
       {coverPreview && (
         <div>
           <p className="admin-hint mb-2">
-            New cover
+            {wc("New cover")}
           </p>
   
           <div
@@ -1872,8 +1874,8 @@ export default function StepMediaReview({
               coverPreview && (
               <button
                 type="button"
-                aria-label="Edit cover crop"
-                title="Adjust cover image"
+                aria-label={wc("Edit cover crop")}
+                title={wc("Adjust cover image")}
                 className="absolute bottom-2 left-2 z-20 rounded-full bg-white/95 p-2 text-navy shadow-md hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-500"
                 disabled={!canEditCover}
                 onClick={() => {
@@ -1921,7 +1923,7 @@ export default function StepMediaReview({
   
               }}
             >
-              Remove
+              {wc("Remove")}
             </button>
   
             <label
@@ -1940,7 +1942,7 @@ export default function StepMediaReview({
                 cursor: "pointer",
               }}
             >
-              Change
+              {wc("Change")}
   
               <input
                 className="admin-input"
@@ -1979,7 +1981,7 @@ export default function StepMediaReview({
   {/* GALLERY */}
   <div className="mb-8">
     <label className="admin-label">
-      Gallery images (max {MAX_GALLERY_IMAGES})
+      {wc("Gallery images (max")} {MAX_GALLERY_IMAGES})
     </label>
      {galleryRemovalRequested && (
        <p className="mb-4 text-sm font-semibold text-red-600">
@@ -2110,7 +2112,7 @@ export default function StepMediaReview({
       <div className="mb-5">
   
         <p className="admin-hint mb-3">
-          Current gallery images
+          {wc("Current gallery images")}
         </p>
   
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -2183,8 +2185,8 @@ export default function StepMediaReview({
                   "gallery",
                   img
                 )
-                  ? "Undo"
-                  : "Remove"}
+                  ? wc("Undo")
+                  : wc("Remove")}
               </button>
   
             </div>
@@ -2198,9 +2200,9 @@ export default function StepMediaReview({
 
     {!isTicketReview && (
     <p className="admin-hint mb-3">
-      {stepCopy.galleryUploadLabel} (
+      {wc(stepCopy.galleryUploadLabel)} (
       {remainingGallerySlots}{" "}
-      slots remaining)
+      {wc("slots remaining)")}
     </p>
     )}
 
@@ -2211,8 +2213,7 @@ export default function StepMediaReview({
           color: "#ef4444",
         }}
       >
-        Maximum of {MAX_GALLERY_IMAGES} gallery images allowed.
-        Please remove some images before continuing.
+        {wc("Maximum of")} {MAX_GALLERY_IMAGES} {wc("gallery images allowed. Please remove some images before continuing.")}
       </p>
     )}
     
@@ -2243,7 +2244,7 @@ export default function StepMediaReview({
             opacity: 0.85,
           }}
         >
-          Upload image
+          {wc("Upload image")}
         </span>
       
         <input
@@ -2267,7 +2268,7 @@ export default function StepMediaReview({
     {galleryPreview.length > 0 && (
       <>
         <p className="admin-hint mb-3">
-          New gallery images
+          {wc("New gallery images")}
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
           {galleryPreview.map((item, index) => (
@@ -2308,7 +2309,7 @@ export default function StepMediaReview({
                 }}
                 disabled={busy || !canEditGallery}
               >
-                Remove
+                {wc("Remove")}
               </button>
           
               {/* CHANGE */}
@@ -2327,7 +2328,7 @@ export default function StepMediaReview({
                   cursor: "pointer",
                 }}
               >
-                Change
+                {wc("Change")}
                 <input
                   type="file"
                   accept={ACCEPT_ATTR}
@@ -2365,7 +2366,7 @@ export default function StepMediaReview({
 
   {/* VISIBILITY */}
   <div className="mb-8">
-    <label className="admin-label">Profile visibility</label>
+    <label className="admin-label">{wc("Profile visibility")}</label>
 
     <label className="flex items-center gap-2">
       <input
@@ -2381,7 +2382,7 @@ export default function StepMediaReview({
           );
         }}
       />
-      Public profile
+      {wc("Public profile")}
     {mode === "admin-edit-request" && isRequestedField("is_public") && (<span className="ml-2 text-xs font-semibold text-red-600">Changed</span>)}
     </label>
     <label className="flex items-center gap-2 cursor-pointer">
@@ -2398,7 +2399,7 @@ export default function StepMediaReview({
           );
         }}
       />
-      Allow reviews
+      {wc("Allow reviews")}
     {mode === "admin-edit-request" && isRequestedField("allow_reviews") && (<span className="ml-2 text-xs font-semibold text-red-600">Changed</span>)}
     </label>
 
@@ -2420,12 +2421,12 @@ export default function StepMediaReview({
             )
           }
         />
-        {stepCopy.confirmationLabel}
+        {wc(stepCopy.confirmationLabel)}
       </label>
     </div>
   )}
   </div>
-  {error && <p className="admin-error mb-3">{error}</p>}    
+  {error && <p className="admin-error mb-3">{wc.validation(error)}</p>}
 
   {zoomImage && (
   
@@ -2488,7 +2489,7 @@ export default function StepMediaReview({
       onClick={onBack}
       disabled={busy}
     >
-      Back
+      {wc("Back")}
     </button>
 
     <button
@@ -2500,7 +2501,7 @@ export default function StepMediaReview({
         hasGalleryOverflow
       }
     >
-      {stepCopy.nextLabel}
+      {wc(stepCopy.nextLabel)}
     </button>
   </div>
   </div>
@@ -2510,7 +2511,7 @@ export default function StepMediaReview({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Adjust new business image"
+            aria-label={wc("Adjust new business image")}
             className="mx-auto my-6 w-full max-w-2xl"
           >
             <BusinessMediaCropEditor

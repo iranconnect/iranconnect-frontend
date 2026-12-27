@@ -1,4 +1,5 @@
 //components/admin/BusinessWizard/StepLocationContact.jsx
+import { useWizardCopy } from "../../../locales/wizardCopy";
 import {
   useEffect,
   useMemo,
@@ -223,6 +224,7 @@ export default function StepLocationContact({
   canEditField = () => true,
   isRequestedField = () => false,
 }) {
+  const wc = useWizardCopy();
   function setField(key, value) {
     if (!canEditField(key)) return;
 
@@ -1354,11 +1356,11 @@ export default function StepLocationContact({
   return (
     <div className="admin-section">
       <h2 className="admin-title mb-1">
-        {stepCopy.title}
+        {wc(stepCopy.title)}
       </h2>
       
       <p className="admin-muted mb-6">
-        {mode === "admin-create-ticket" || mode === "admin-edit-request" ? "Step 3 of 5 — Review submitted details and media" : stepCopy.subtitle}
+        {mode === "admin-create-ticket" || mode === "admin-edit-request" ? "Step 3 of 5 — Review submitted details and media" : wc(stepCopy.subtitle)}
       </p>
 
       {/* ─────────────────────────────
@@ -1366,7 +1368,7 @@ export default function StepLocationContact({
       ───────────────────────────── */}
       <div className="mb-6">
         <label className="admin-label">
-          Service mode *
+          {wc("Service mode *")}
           {mode === "admin-edit-request" && isRequestedField("service_mode") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
@@ -1380,23 +1382,23 @@ export default function StepLocationContact({
           }
           required
         >
-          <option value="">Select service mode</option>
+          <option value="">{wc("Select service mode")}</option>
           <option value="on_site">
-            On-site (customers visit)
+            {wc("On-site (customers visit)")}
           </option>
           <option value="at_home">
-            At customer location
+            {wc("At customer location")}
           </option>
           <option value="remote">
-            Remote / Online
+            {wc("Remote / Online")}
           </option>
           <option value="hybrid">
-            Hybrid
+            {wc("Hybrid")}
           </option>
         </select>
         {getFieldWarning("service_mode") && (
           <p className="text-red-500 text-sm mt-1">
-            {getFieldWarning("service_mode")}
+            {wc.validation(getFieldWarning("service_mode"))}
           </p>
         )}
       </div>
@@ -1407,13 +1409,14 @@ export default function StepLocationContact({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         <div>
           <label className="admin-label">
-            Country *
+            {wc("Country *")}
           {mode === "admin-edit-request" && isRequestedField("country") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
           </label>
       
           <Select
+            {...(wc.fa ? wc.select : {})}
             styles={countrySelectStyles}
             options={businessCountryOptions}
             value={selectedBusinessCountry}
@@ -1421,25 +1424,26 @@ export default function StepLocationContact({
             isDisabled={!canEditCountry}
             isSearchable
             isClearable
-            placeholder="Select country"
+            placeholder={wc("Select country")}
           />
       
           {(errors.country || getFieldWarning("country")) && (
             <p className="text-red-500 text-sm mt-1">
-              {errors.country || getFieldWarning("country")}
+              {wc.validation(errors.country || getFieldWarning("country"))}
             </p>
           )}
         </div>
       
         <div>
           <label className="admin-label">
-            City *
+            {wc("City *")}
           {mode === "admin-edit-request" && isRequestedField("city") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
           </label>
       
           <Select
+            {...(wc.fa ? wc.select : {})}
             styles={countrySelectStyles}
             options={businessCityOptions}
             value={selectedBusinessCity}
@@ -1452,14 +1456,14 @@ export default function StepLocationContact({
             }
             placeholder={
               data.country_code
-                ? "Select city"
-                : "Select country first"
+                ? wc("Select city")
+                : wc("Select country first")
             }
           />
       
           {(errors.city || getFieldWarning("city")) && (
             <p className="text-red-500 text-sm mt-1">
-              {errors.city || getFieldWarning("city")}
+              {wc.validation(errors.city || getFieldWarning("city"))}
             </p>
           )}
         </div>
@@ -1470,7 +1474,7 @@ export default function StepLocationContact({
       ───────────────────────────── */}
       <div className="mb-6">
         <label className="admin-label">
-          Availability type *
+          {wc("Availability type *")}
           {mode === "admin-edit-request" && isRequestedField("availability_type") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
@@ -1483,37 +1487,37 @@ export default function StepLocationContact({
             setField("availability_type", e.target.value)
           }
         >
-          <option value="">Select availability</option>
-          <option value="always_open">Always open</option>
-          <option value="business_hours">Business hours</option>
-          <option value="appointment_only">Appointment only</option>
+          <option value="">{wc("Select availability")}</option>
+          <option value="always_open">{wc("Always open")}</option>
+          <option value="business_hours">{wc("Business hours")}</option>
+          <option value="appointment_only">{wc("Appointment only")}</option>
         </select>
         {errors.availability_type && (
           <p className="admin-error">
-            {errors.availability_type}
+            {wc.validation(errors.availability_type)}
           </p>
         )}
         
         {getFieldWarning("availability_type") && (
           <p className="text-red-500 text-sm mt-1">
-            {getFieldWarning("availability_type")}
+            {wc.validation(getFieldWarning("availability_type"))}
           </p>
         )}
         {validationErrors.has("availability_type") && (
           <p className="text-red-500 text-sm mt-1">
-            You removed an existing value from this field.
+            {wc("You removed an existing value from this field.")}
           </p>
         )}
       </div>
 
       <div className="mb-6">
         <label className="admin-label">
-          Availability note
+          {wc("Availability note")}
           {mode === "admin-edit-request" && isRequestedField("availability_note") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
         </label>
-        <textarea
+        <textarea dir={wc.fa ? "auto" : undefined}
           className="admin-input"
           rows={2}
           value={data.availability_note || ""}
@@ -1521,16 +1525,15 @@ export default function StepLocationContact({
           onChange={(e) =>
             setField("availability_note", e.target.value)
           }
-          placeholder="e.g. Available weekends, emergency calls accepted"
+          placeholder={wc("e.g. Available weekends, emergency calls accepted")}
         />
 
         <p className="admin-hint">
-          This note is shown publicly on your business profile.
-          Do not include private, sensitive, or personal information.
+          {wc("This note is shown publicly on your business profile. Do not include private, sensitive, or personal information.")}
         </p>
         {validationErrors.has("availability_note") && (
           <p className="text-red-500 text-sm mt-1">
-            You removed an existing value from this field.
+            {wc("You removed an existing value from this field.")}
           </p>
         )}
       </div>
@@ -1538,7 +1541,7 @@ export default function StepLocationContact({
       {data.availability_type === "business_hours" && data.availability_hours && (
         <div className="mb-8">
           <label className="admin-label mb-3 block">
-            Business hours *
+            {wc("Business hours *")}
           {mode === "admin-edit-request" && isRequestedField("availability_hours") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
@@ -1567,7 +1570,7 @@ export default function StepLocationContact({
                   className="flex flex-wrap items-center gap-4"
                 >
                   <div style={{ width: 110, textTransform: "capitalize" }}>
-                    {day}
+                    {wc(day)}
                   </div>
       
                   <label className="flex items-center gap-2">
@@ -1586,12 +1589,12 @@ export default function StepLocationContact({
                         setField("availability_hours", updated);
                       }}
                     />
-                    Closed
+                    {wc("Closed")}
                   </label>
       
                   {!dayData.closed && (
                     <>
-                      <input
+                      <input dir={wc.fa ? "ltr" : undefined}
                         type="time"
                         className="admin-input"
                         style={{ width: 130 }}
@@ -1609,9 +1612,9 @@ export default function StepLocationContact({
                         }}
                       />
       
-                      <span>to</span>
-      
-                      <input
+                      <span>{wc("to")}</span>
+
+                      <input dir={wc.fa ? "ltr" : undefined}
                         type="time"
                         className="admin-input"
                         style={{ width: 130 }}
@@ -1636,7 +1639,7 @@ export default function StepLocationContact({
           </div>
         {errors.availability_hours && (
           <p className="admin-error mt-2">
-            {errors.availability_hours}
+            {wc.validation(errors.availability_hours)}
           </p>
         )}
         
@@ -1651,10 +1654,10 @@ export default function StepLocationContact({
       {needsPhysicalAddress && (
         <div className="mb-6">
           <label className="admin-label">
-            Business location (Google Maps link) *
+            {wc("Business location (Google Maps link) *")}
             {mode === "admin-edit-request" && isRequestedField("location_map_url") && (<span className="ml-2 text-xs font-semibold text-red-600">Changed</span>)}
           </label>
-          <input
+          <input dir={wc.fa ? "ltr" : undefined}
             type="url"
             className="admin-input"
             value={data.location_map_url || ""}
@@ -1664,23 +1667,22 @@ export default function StepLocationContact({
               setField("location_map_url", v);
               validateLocationMapUrl(v, true);
             }}
-            placeholder="Paste Google Maps link (e.g. https://www.google.com/maps/place/...)"
+            placeholder={wc("Paste Google Maps link (e.g. https://www.google.com/maps/place/...)")}
           />
 
           {!errors.location_map_url && (
             <p className="admin-hint">
-              Use the Google Maps location of the physical business address.
-              This is required for businesses that receive customers at their location.
+              {wc("Use the Google Maps location of the physical business address. This is required for businesses that receive customers at their location.")}
             </p>
           )}
           {errors.location_map_url && (
             <p className="text-red-500 text-sm mt-1">
-              {errors.location_map_url}
+              {wc.validation(errors.location_map_url)}
             </p>
           )}
           {getFieldWarning("location_map_url") && (
             <p className="text-red-500 text-sm mt-1">
-              {getFieldWarning("location_map_url")}
+              {wc.validation(getFieldWarning("location_map_url"))}
             </p>
           )}
           
@@ -1693,11 +1695,11 @@ export default function StepLocationContact({
       {(serviceMode === "at_home" || serviceMode === "hybrid") && (
         <div className="mb-6">
           <label className="admin-label">
-            Service base location (Google Maps link) *
+            {wc("Service base location (Google Maps link) *")}
             {mode === "admin-edit-request" && isRequestedField("base_location_map_url") && (<span className="ml-2 text-xs font-semibold text-red-600">Changed</span>)}
           </label>
       
-          <input
+          <input dir={wc.fa ? "ltr" : undefined}
             type="url"
             className="admin-input"
             value={data.base_location_map_url || ""}
@@ -1707,24 +1709,22 @@ export default function StepLocationContact({
               setField("base_location_map_url", v);
               validateBaseLocationMapUrl(v, true);  
             }}
-            placeholder="Paste Google Maps link (you may choose an approximate location)"
+            placeholder={wc("Paste Google Maps link (you may choose an approximate location)")}
           />
       
           <p className="admin-hint">
-            Choose the approximate starting area you use to provide services.
-            The exact Google Maps link is used for business management and is
-            not shown directly on your public profile.
+            {wc("Choose the approximate starting area you use to provide services. The exact Google Maps link is used for business management and is not shown directly on your public profile.")}
           </p>
       
           {errors.base_location_map_url && (
             <p className="text-red-500 text-sm mt-1">
-              {errors.base_location_map_url}
+              {wc.validation(errors.base_location_map_url)}
             </p>
           )}
 
           {getFieldWarning("base_location_map_url") && (
             <p className="text-red-500 text-sm mt-1">
-              {getFieldWarning("base_location_map_url")}
+              {wc.validation(getFieldWarning("base_location_map_url"))}
             </p>
           )}
           
@@ -1741,12 +1741,12 @@ export default function StepLocationContact({
 
           <div className="mb-5">
             <label className="admin-label">
-              Address *
+              {wc("Address *")}
           {mode === "admin-edit-request" && isRequestedField("address") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
             </label>
-            <textarea
+            <textarea dir={wc.fa ? "auto" : undefined}
               className="admin-input"
               rows={2}
               value={data.address || ""}
@@ -1754,34 +1754,33 @@ export default function StepLocationContact({
               onChange={(e) => {
                 setField("address", e.target.value);
               }}
-              placeholder="Street name and number (e.g. 10 Rue Masséna)"
+              placeholder={wc("Street name and number (e.g. 10 Rue Masséna)")}
             />
 
             {errors.address && (
-              <p className="admin-error">{errors.address}</p>
+              <p className="admin-error">{wc.validation(errors.address)}</p>
             )}
 
             {getFieldWarning("address") && (
               <p className="text-red-500 text-sm mt-1">
-                {getFieldWarning("address")}
+                {wc.validation(getFieldWarning("address"))}
               </p>
             )}
             
             <p className="admin-hint mt-1">
-              Enter the street address only.
-              Country, city and postal code are selected separately.
+              {wc("Enter the street address only. Country, city and postal code are selected separately.")}
             </p>
           </div>
           
           <div className="mb-6">
             <label className="admin-label">
-              Postal code *
+              {wc("Postal code *")}
           {mode === "admin-edit-request" && isRequestedField("postal_code") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
             </label>
           
-            <input
+            <input dir={wc.fa ? "ltr" : undefined}
               className="admin-input"
               value={data.postal_code || ""}
               disabled={!canEditField("postal_code")}
@@ -1792,13 +1791,13 @@ export default function StepLocationContact({
           
             {errors.postal_code && (
               <p className="admin-error">
-                {errors.postal_code}
+                {wc.validation(errors.postal_code)}
               </p>
             )}
           
             {getFieldWarning("postal_code") && (
               <p className="text-red-500 text-sm mt-1">
-                {getFieldWarning("postal_code")}
+                {wc.validation(getFieldWarning("postal_code"))}
               </p>
             )}
           </div>
@@ -1811,12 +1810,12 @@ export default function StepLocationContact({
       {needsServiceRadius && (
         <div className="mb-6">
           <label className="admin-label">
-            Service radius (km) *
+            {wc("Service radius (km) *")}
           {mode === "admin-edit-request" && isRequestedField("service_radius_km") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
           </label>
-          <input
+          <input dir={wc.fa ? "ltr" : undefined}
             ref={serviceRadiusInputRef}
             type="number"
             className="admin-input"
@@ -1840,22 +1839,21 @@ export default function StepLocationContact({
                 openLargeRadiusConfirmation();
               }
             }}
-            placeholder="e.g. 10"
+            placeholder={wc("e.g. 10")}
           />
           <p className="admin-hint">
-            Enter the approximate distance you serve from your service area.
-            This radius is shown publicly on your business profile.
+            {wc("Enter the approximate distance you serve from your service area. This radius is shown publicly on your business profile.")}
           </p>
 
           {errors.service_radius_km && (
             <p className="admin-error">
-              {errors.service_radius_km}
+              {wc.validation(errors.service_radius_km)}
             </p>
           )}
 
           {getFieldWarning("service_radius_km") && (
             <p className="text-red-500 text-sm mt-1">
-              {getFieldWarning("service_radius_km")}
+              {wc.validation(getFieldWarning("service_radius_km"))}
             </p>
           )}
           
@@ -1871,7 +1869,7 @@ export default function StepLocationContact({
           {/* Phone */}
           <div className="mb-6">
             <label className="admin-label">
-              Phone
+              {wc("Phone")}
           {mode === "admin-edit-request" && isRequestedField("phone") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
@@ -1880,6 +1878,7 @@ export default function StepLocationContact({
             <div className="flex flex-col md:flex-row gap-3">
               <div style={{ minWidth: 260 }}>
                 <Select
+                  {...(wc.fa ? wc.select : {})}
                   styles={countrySelectStyles}
                   options={phoneCountryOptions}
                   value={phoneCountryOptions.find(
@@ -1894,25 +1893,25 @@ export default function StepLocationContact({
                   }}
                   isDisabled={!canEditPhone}
                   isSearchable
-                  placeholder="Country code"
+                  placeholder={wc("Country code")}
                 />
               </div>
 
-              <input
+              <input dir={wc.fa ? "ltr" : undefined}
                 className="admin-input"
                 value={phoneNational}
                 disabled={!canEditPhone}
                 onChange={(e) =>
                   updatePhone(phoneCountry, e.target.value)
                 }
-                placeholder="National number (no leading 0)"
+                placeholder={wc("National number (no leading 0)")}
                 inputMode="numeric"
               />
             </div>
 
             {errors.phone && (
               <p className="admin-error">
-                {errors.phone}
+                {wc.validation(errors.phone)}
               </p>
             )}
             
@@ -1921,12 +1920,12 @@ export default function StepLocationContact({
           {/* Email */}
           <div className="mb-6">
             <label className="admin-label">
-              Email
+              {wc("Email")}
           {mode === "admin-edit-request" && isRequestedField("email") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
             </label>
-            <input
+            <input dir={wc.fa ? "ltr" : undefined}
               type="email"
               className="admin-input"
               value={data.email || ""}
@@ -1939,12 +1938,12 @@ export default function StepLocationContact({
             />
             {errors.email && (
               <p className="admin-error">
-                {errors.email}
+                {wc.validation(errors.email)}
               </p>
             )}
             {validationErrors.has("email") && (
               <p className="text-red-500 text-sm mt-1">
-                You removed an existing value from this field.
+                {wc("You removed an existing value from this field.")}
               </p>
             )}
           </div>
@@ -1952,12 +1951,12 @@ export default function StepLocationContact({
           {/* Website */}
           <div className="mb-6">
             <label className="admin-label">
-              Website
+              {wc("Website")}
           {mode === "admin-edit-request" && isRequestedField("website") && (
             <span className="ml-2 text-xs font-semibold text-red-600">Changed</span>
           )}
             </label>
-            <input
+            <input dir={wc.fa ? "ltr" : undefined}
               type="url"
               className="admin-input"
               value={data.website || ""}
@@ -1970,12 +1969,12 @@ export default function StepLocationContact({
             />
             {errors.website && (
               <p className="admin-error">
-                {errors.website}
+                {wc.validation(errors.website)}
               </p>
             )}
             {validationErrors.has("website") && (
               <p className="text-red-500 text-sm mt-1">
-                You removed an existing value from this field.
+                {wc("You removed an existing value from this field.")}
               </p>
             )}
           </div>
@@ -1998,13 +1997,13 @@ export default function StepLocationContact({
                   setField("show_phone", e.target.checked)
                 }
               />
-              Show phone number
+              {wc("Show phone number")}
               {mode === "admin-edit-request" && isRequestedField("show_phone") && (<span className="ml-2 text-xs font-semibold text-red-600">Changed</span>)}
             </label>
         
             {validationErrors.has("show_phone") && (
               <p className="text-red-500 text-sm mt-1 ml-6">
-                You changed the visibility setting for this field.
+                {wc("You changed the visibility setting for this field.")}
               </p>
             )}
           </div>
@@ -2020,13 +2019,13 @@ export default function StepLocationContact({
                   setField("show_email", e.target.checked)
                 }
               />
-              Show email
+              {wc("Show email")}
               {mode === "admin-edit-request" && isRequestedField("show_email") && (<span className="ml-2 text-xs font-semibold text-red-600">Changed</span>)}
             </label>
         
             {validationErrors.has("show_email") && (
               <p className="text-red-500 text-sm mt-1 ml-6">
-                You changed the visibility setting for this field.
+                {wc("You changed the visibility setting for this field.")}
               </p>
             )}
           </div>
@@ -2042,9 +2041,9 @@ export default function StepLocationContact({
           {/* Instagram */}
           <div>
             {mode === "admin-edit-request" && isRequestedField("instagram_url") && (<span className="mb-1 block text-xs font-semibold text-red-600">Changed — Instagram</span>)}
-            <input
+            <input dir={wc.fa ? "ltr" : undefined}
               className="admin-input"
-              placeholder="Instagram URL (https://instagram.com/username)"
+              placeholder={wc("Instagram URL (https://instagram.com/username)")}
               value={data.instagram_url || ""}
               disabled={!canEditField("instagram_url")}
               onChange={(e) => {
@@ -2053,11 +2052,11 @@ export default function StepLocationContact({
               }}
             />
             {errors.instagram_url && (
-              <p className="admin-error">{errors.instagram_url}</p>
+              <p className="admin-error">{wc.validation(errors.instagram_url)}</p>
             )}
             {validationErrors.has("instagram_url") && (
               <p className="text-red-500 text-sm mt-1">
-                You removed an existing value from this field.
+                {wc("You removed an existing value from this field.")}
               </p>
             )}
           </div>
@@ -2065,9 +2064,9 @@ export default function StepLocationContact({
           {/* Facebook (NEW) */}
           <div>
             {mode === "admin-edit-request" && isRequestedField("facebook_url") && (<span className="mb-1 block text-xs font-semibold text-red-600">Changed — Facebook</span>)}
-            <input
+            <input dir={wc.fa ? "ltr" : undefined}
               className="admin-input"
-              placeholder="Facebook URL (https://facebook.com/page)"
+              placeholder={wc("Facebook URL (https://facebook.com/page)")}
               value={data.facebook_url || ""}
               disabled={!canEditField("facebook_url")}
               onChange={(e) => {
@@ -2076,11 +2075,11 @@ export default function StepLocationContact({
               }}
             />
             {errors.facebook_url && (
-              <p className="admin-error">{errors.facebook_url}</p>
+              <p className="admin-error">{wc.validation(errors.facebook_url)}</p>
             )}
             {validationErrors.has("facebook_url") && (
               <p className="text-red-500 text-sm mt-1">
-                You removed an existing value from this field.
+                {wc("You removed an existing value from this field.")}
               </p>
             )}
           </div>
@@ -2089,9 +2088,9 @@ export default function StepLocationContact({
           {/* LinkedIn */}
           <div>
             {mode === "admin-edit-request" && isRequestedField("linkedin_url") && (<span className="mb-1 block text-xs font-semibold text-red-600">Changed — LinkedIn</span>)}
-            <input
+            <input dir={wc.fa ? "ltr" : undefined}
               className="admin-input"
-              placeholder="LinkedIn URL (https://linkedin.com/in/username)"
+              placeholder={wc("LinkedIn URL (https://linkedin.com/in/username)")}
               value={data.linkedin_url || ""}
               disabled={!canEditField("linkedin_url")}
               onChange={(e) => {
@@ -2101,12 +2100,12 @@ export default function StepLocationContact({
             />
             {errors.linkedin_url && (
               <p className="admin-error">
-                {errors.linkedin_url}
+                {wc.validation(errors.linkedin_url)}
               </p>
             )}
             {validationErrors.has("linkedin_url") && (
               <p className="text-red-500 text-sm mt-1">
-                You removed an existing value from this field.
+                {wc("You removed an existing value from this field.")}
               </p>
             )}
           </div>
@@ -2114,9 +2113,9 @@ export default function StepLocationContact({
           {/* Twitter / X */}
           <div>
             {mode === "admin-edit-request" && isRequestedField("twitter_url") && (<span className="mb-1 block text-xs font-semibold text-red-600">Changed — Twitter / X</span>)}
-            <input
+            <input dir={wc.fa ? "ltr" : undefined}
               className="admin-input"
-              placeholder="Twitter / X URL (https://x.com/username)"
+              placeholder={wc("Twitter / X URL (https://x.com/username)")}
               value={data.twitter_url || ""}
               disabled={!canEditField("twitter_url")}
               onChange={(e) => {
@@ -2126,12 +2125,12 @@ export default function StepLocationContact({
             />
             {errors.twitter_url && (
               <p className="admin-error">
-                {errors.twitter_url}
+                {wc.validation(errors.twitter_url)}
               </p>
             )}
             {validationErrors.has("twitter_url") && (
               <p className="text-red-500 text-sm mt-1">
-                You removed an existing value from this field.
+                {wc("You removed an existing value from this field.")}
               </p>
             )}
           </div>
@@ -2139,9 +2138,9 @@ export default function StepLocationContact({
           {/* Telegram */}
           <div>
             {mode === "admin-edit-request" && isRequestedField("telegram_url") && (<span className="mb-1 block text-xs font-semibold text-red-600">Changed — Telegram</span>)}
-            <input
+            <input dir={wc.fa ? "ltr" : undefined}
               className="admin-input"
-              placeholder="Telegram URL (https://t.me/username)"
+              placeholder={wc("Telegram URL (https://t.me/username)")}
               value={data.telegram_url || ""}
               disabled={!canEditField("telegram_url")}
               onChange={(e) => {
@@ -2151,12 +2150,12 @@ export default function StepLocationContact({
             />
             {errors.telegram_url && (
               <p className="admin-error">
-                {errors.telegram_url}
+                {wc.validation(errors.telegram_url)}
               </p>
             )}
             {validationErrors.has("telegram_url") && (
               <p className="text-red-500 text-sm mt-1">
-                You removed an existing value from this field.
+                {wc("You removed an existing value from this field.")}
               </p>
             )}
           </div>
@@ -2165,13 +2164,14 @@ export default function StepLocationContact({
           <div className="md:col-span-2">
           
             <label className="admin-label">
-              WhatsApp number
+              {wc("WhatsApp number")}
             </label>
           
             <div className="flex flex-col md:flex-row gap-3">
           
               <div style={{ minWidth: 260 }}>
                 <Select
+                  {...(wc.fa ? wc.select : {})}
                   styles={countrySelectStyles}
                   options={phoneCountryOptions}
                   value={phoneCountryOptions.find(
@@ -2195,11 +2195,11 @@ export default function StepLocationContact({
                   }}
                   isDisabled={!canEditWhatsApp}
                   isSearchable
-                  placeholder="Country code"
+                  placeholder={wc("Country code")}
                 />
               </div>
           
-              <input
+              <input dir={wc.fa ? "ltr" : undefined}
                 className="admin-input"
                 value={whatsAppNational}
                 disabled={!canEditWhatsApp}
@@ -2209,7 +2209,7 @@ export default function StepLocationContact({
                     e.target.value
                   )
                 }
-                placeholder="WhatsApp number (no leading 0)"
+                placeholder={wc("WhatsApp number (no leading 0)")}
                 inputMode="numeric"
               />
           
@@ -2217,13 +2217,13 @@ export default function StepLocationContact({
           
             {errors.whatsapp_number && (
               <p className="admin-error">
-                {errors.whatsapp_number}
+                {wc.validation(errors.whatsapp_number)}
               </p>
             )}
           
             {validationErrors.has("whatsapp_number") && (
               <p className="text-red-500 text-sm mt-1">
-                You removed the existing WhatsApp number.
+                {wc("You removed the existing WhatsApp number.")}
               </p>
             )}
           
@@ -2236,7 +2236,7 @@ export default function StepLocationContact({
       ───────────────────────────── */}
       {!canProceed && (
         <p className="text-red-500 text-sm mb-3">
-          Please complete all required fields and correct any invalid values before continuing.
+          {wc("Please complete all required fields and correct any invalid values before continuing.")}
         </p>
       )}
 
@@ -2256,7 +2256,7 @@ export default function StepLocationContact({
             <button
               type="button"
               className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-xl leading-none transition hover:bg-[var(--primary-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-              aria-label="Close service radius dialog"
+              aria-label={wc("Close service radius dialog")}
               onClick={closeLargeRadiusConfirmation}
             >
               ×
@@ -2266,22 +2266,19 @@ export default function StepLocationContact({
               id="large-radius-confirmation-title"
               className="pr-10 text-lg font-semibold"
             >
-              Review service radius
+              {wc("Review service radius")}
             </h3>
 
             <p
               id="large-radius-confirmation-description"
               className="mt-3 text-sm"
             >
-              You entered a service radius of{" "}
+              {wc("You entered a service radius of")}{" "}
               <strong>
-                {data.service_radius_km} km
+                {data.service_radius_km} {wc("km")}
               </strong>
-              . Service radii above{" "}
-              {LARGE_SERVICE_RADIUS_THRESHOLD_KM} km
-              can cover a very large area. Please confirm
-              that this value is intentional before
-              continuing.
+              {wc(". Service radii above")}{" "}
+              {LARGE_SERVICE_RADIUS_THRESHOLD_KM} {wc("km can cover a very large area. Please confirm that this value is intentional before continuing.")}
             </p>
 
             {isEditingLargeRadius && (
@@ -2290,10 +2287,10 @@ export default function StepLocationContact({
                   className="admin-label"
                   htmlFor="large-radius-draft"
                 >
-                  Service radius (km)
+                  {wc("Service radius (km)")}
                 </label>
 
-                <input
+                <input dir={wc.fa ? "ltr" : undefined}
                   ref={largeRadiusDraftInputRef}
                   id="large-radius-draft"
                   type="number"
@@ -2320,7 +2317,7 @@ export default function StepLocationContact({
                     className="admin-error"
                     role="alert"
                   >
-                    {largeRadiusDraftError}
+                    {wc(largeRadiusDraftError)}
                   </p>
                 )}
               </div>
@@ -2336,7 +2333,7 @@ export default function StepLocationContact({
                   setIsEditingLargeRadius(true);
                 }}
               >
-                Review radius
+                {wc("Review radius")}
               </button>
 
               <button
@@ -2345,8 +2342,8 @@ export default function StepLocationContact({
                 onClick={handleLargeRadiusContinue}
               >
                 {largeRadiusDraft
-                  ? `Continue with ${largeRadiusDraft} km`
-                  : "Continue"}
+                  ? wc("Continue with {0} km", largeRadiusDraft)
+                  : wc("Continue")}
               </button>
             </div>
           </div>
@@ -2359,7 +2356,7 @@ export default function StepLocationContact({
           className="admin-btn admin-btn-secondary"
           onClick={onBack}
         >
-          Back
+          {wc("Back")}
         </button>
 
         <button
@@ -2390,7 +2387,7 @@ export default function StepLocationContact({
             onNext();
           }}
         >
-          {stepCopy.nextLabel}
+          {wc(stepCopy.nextLabel)}
         </button>
       </div>
     </div>

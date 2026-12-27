@@ -33,7 +33,9 @@ function formatBusinessType(value) {
   return labels[value] || null;
 }
 
+import { usePageCopy } from "../../locales/pageCopy";
 export default function BusinessInformation({ biz }) {
+  const { ui } = usePageCopy();
   const businessType = formatBusinessType(
     biz.business_type
   );
@@ -59,17 +61,17 @@ export default function BusinessInformation({ biz }) {
   return (
     <section className="card">
       <h2 className="text-xl font-semibold mb-4">
-        Business Information
+        {ui("Business Information")}
       </h2>
 
       <dl className="space-y-3 text-sm">
         {biz.legal_name && (
           <div>
             <dt className="inline font-semibold">
-              Legal business name:
+              {ui("Legal business name:")}
             </dt>{" "}
             <dd className="inline">
-              {biz.legal_name}
+              <bdi dir="auto">{biz.legal_name}</bdi>
             </dd>
           </div>
         )}
@@ -77,10 +79,10 @@ export default function BusinessInformation({ biz }) {
         {businessType && (
           <div>
             <dt className="inline font-semibold">
-              Business type:
+              {ui("Business type:")}
             </dt>{" "}
             <dd className="inline">
-              {businessType}
+              {ui(businessType)}
             </dd>
           </div>
         )}
@@ -88,7 +90,7 @@ export default function BusinessInformation({ biz }) {
         {hasValidYear && (
           <div>
             <dt className="inline font-semibold">
-              Established:
+              {ui("Established:")}
             </dt>{" "}
             <dd className="inline">
               {yearEstablished}

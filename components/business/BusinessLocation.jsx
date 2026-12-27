@@ -1,4 +1,5 @@
 //frontend/components/business/BusinessLocation.jsx
+import { usePageCopy } from "../../locales/pageCopy";
 import { Lock } from "lucide-react";
 
 function normalizeExternalUrl(value) {
@@ -29,6 +30,7 @@ export default function BusinessLocation({
   biz,
   isLoggedIn,
 }) {
+  const { ui } = usePageCopy();
   if (!biz) {
     return null;
   }
@@ -119,7 +121,7 @@ export default function BusinessLocation({
   return (
     <section className="card mt-6">
       <h2 className="text-xl font-semibold mb-5">
-        Location
+        {ui("Location")}
       </h2>
 
       <div className="space-y-6">
@@ -134,24 +136,24 @@ export default function BusinessLocation({
             </div>
 
             <h3 className="font-semibold">
-              Business address
+              {ui("Business address")}
             </h3>
 
             <p className="mt-2 text-sm text-muted">
               {biz.city && biz.country
                 ? `${biz.city}, ${biz.country}`
-                : "Exact location available after sign in."}
+                : ui("Exact location available after sign in.")}
             </p>
 
             <p className="mt-2 text-sm text-muted">
-              Sign in to view the exact address and map.
+              {ui("Sign in to view the exact address and map.")}
             </p>
 
             <a
               href={`/auth/login?redirect=/business/${biz.slug}`}
               className="btn-primary mt-4 inline-flex !w-auto px-6 py-2.5"
             >
-              Sign in to view exact location
+              {ui("Sign in to view exact location")}
             </a>
           </div>
         )}
@@ -159,13 +161,13 @@ export default function BusinessLocation({
         {hasBusinessLocation && (
           <div>
             <h3 className="mb-2 text-sm font-semibold">
-              Business address
+              {ui("Business address")}
             </h3>
 
             {fullAddress && (
               <p className="flex items-start gap-2 text-sm text-justify-pro">
                 <span aria-hidden="true">📍</span>
-                <span>{fullAddress}</span>
+                <span><bdi dir="auto">{fullAddress}</bdi></span>
               </p>
             )}
 
@@ -177,7 +179,7 @@ export default function BusinessLocation({
                 className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-turquoise hover:underline"
               >
                 <span aria-hidden="true">🗺</span>
-                Open business location in Google Maps
+                {ui("Open business location in Google Maps")}
               </a>
             )}
 
@@ -185,7 +187,7 @@ export default function BusinessLocation({
               <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border)]">
                 <iframe
                   src={addressEmbedUrl}
-                  title={`${biz.name} business location map`}
+                  title={ui("{0} business location map", biz.name)}
                   width="100%"
                   height="300"
                   style={{ border: 0 }}
@@ -199,16 +201,16 @@ export default function BusinessLocation({
         {hasBaseLocation && (
           <div>
             <h3 className="mb-2 text-sm font-semibold">
-              Service base location
+              {ui("Service base location")}
             </h3>
 
             <p className="text-sm text-justify-pro">
-              📍 Service coverage begins from this city.
+              {ui("📍 Service coverage begins from this city.")}
             </p>
 
             {baseLocationLabel && (
               <p className="mt-2 text-sm text-muted">
-                {baseLocationLabel}
+                <bdi dir="auto">{baseLocationLabel}</bdi>
               </p>
             )}
 
@@ -220,7 +222,7 @@ export default function BusinessLocation({
                 className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-turquoise hover:underline"
               >
                 <span aria-hidden="true">🗺</span>
-                Open service base location in Google Maps
+                {ui("Open service base location in Google Maps")}
               </a>
             )}
 
@@ -228,7 +230,7 @@ export default function BusinessLocation({
               <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border)]">
                 <iframe
                   src={baseLocationEmbedUrl}
-                  title={`${biz.name} service base location map`}
+                  title={ui("{0} service base location map", biz.name)}
                   width="100%"
                   height="300"
                   style={{ border: 0 }}

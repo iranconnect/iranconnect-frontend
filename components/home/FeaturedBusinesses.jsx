@@ -1,4 +1,6 @@
 //frontend/components/home/FeaturedBusinesses.jsx
+import { useLanguage } from "../../contexts/LanguageContext";
+import { home } from "../../locales/home";
 import { useEffect, useState } from "react";
 import { Country } from "country-state-city";
 
@@ -110,6 +112,8 @@ async function resolveFeaturedLocation() {
 }
 
 export default function FeaturedBusinesses() {
+  const { lang } = useLanguage();
+  const t = home[lang];
   const [businesses, setBusinesses] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -207,8 +211,8 @@ export default function FeaturedBusinesses() {
       >
         <RevealOnScroll>
           <SectionTitle
-            title="Featured Businesses"
-            subtitle="Explore featured Iranian-owned businesses and professionals on IranConnect."
+            title={t.featured}
+            subtitle={t.featuredIntro}
             center
           />
         </RevealOnScroll>

@@ -1,4 +1,5 @@
 //frontend/pages/auth/change-password.js
+import { usePageCopy } from "../../locales/pageCopy";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import Head from "next/head";
@@ -10,6 +11,7 @@ import apiClient from "../../utils/apiClient"; // ✅ جایگزین axios
 import PageLoadingOverlay from "../../components/ui/PageLoadingOverlay";
 
 export default function ChangePassword() {
+  const { ui, lang, dir } = usePageCopy();
   const router = useRouter();
   const { token } = router.query;
 
@@ -210,12 +212,12 @@ useEffect(() => {
       style={{ background: "#ffffff", color: "var(--text)" }}
     >
       <Head>
-        <title>Change Password — IranConnect</title>
+        <title>{ui("Change Password — IranConnect")}</title>
         <meta name="robots" content="noindex,nofollow" />
       </Head>
       <Header />
 
-      <main className="flex flex-1 items-center justify-center p-6">
+      <main lang={lang} dir={dir} className="flex flex-1 items-center justify-center p-6">
         <div
           className="rounded-2xl p-8 w-full max-w-md border transition-all duration-300"
           style={{
@@ -232,22 +234,22 @@ useEffect(() => {
           }}
         >
           <h2 className="text-2xl font-semibold text-center mb-6">
-            Set a New Password
+            {ui("Set a New Password")}
           </h2>
 
           {msgType === "validating" ? (
             <PageLoadingOverlay
               visible
-              label="Validating reset link"
+              label={ui("Validating reset link")}
             />
           ) : msgType === "link-error" ? (
             <div className="text-center">
-              <p className="text-lg mb-4">{msg}</p>
+              <p className="text-lg mb-4">{ui.feedback(msg)}</p>
               <button
                 onClick={() => router.push("/auth/forgot")}
                 className="bg-turquoise text-navy px-4 py-2 rounded-lg font-medium hover:bg-turquoise/90 transition duration-200"
               >
-                Request a new reset link
+                {ui("Request a new reset link")}
               </button>
             </div>
           ) : (
@@ -256,14 +258,15 @@ useEffect(() => {
               {/* New Password */}
               <div className="relative">
                 <input
-                  type={showPassword ? "text" : "password"}
-                  placeholder="New password"
+                  dir="ltr" type={showPassword ? "text" : "password"}
+                  placeholder={ui("New password")}
                   className="w-full p-3 rounded-lg border border-gray-300 bg-[#f5f7fa] text-gray-900 shadow-inner focus:outline-none focus:ring-2 focus:ring-turquoise"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
                 <button
                   type="button"
+                  aria-label={showPassword ? ui("Hide password") : ui("Show password")}
                   className="absolute right-3 top-3 text-turquoise"
                   onClick={() => setShowPassword(!showPassword)}
                 >
@@ -283,32 +286,32 @@ useEffect(() => {
                 aria-live="polite"
               >
                 <p className="font-medium mb-3">
-                  Password requirements
+                  {ui("Password requirements")}
                 </p>
 
                 <div className="space-y-1.5">
                   <p>
                     {passwordChecks.length ? "✓" : "○"}{" "}
-                    At least 8 characters
+                    {ui("At least 8 characters")}
                   </p>
 
                   <p>
                     {passwordChecks.letter ? "✓" : "○"}{" "}
-                    At least one letter
+                    {ui("At least one letter")}
                   </p>
 
                   <p>
                     {passwordChecks.number ? "✓" : "○"}{" "}
-                    At least one number
+                    {ui("At least one number")}
                   </p>
                 </div>
 
                 {password && (
                   <div className="mt-4">
                     <div className="mb-1 flex items-center justify-between">
-                      <span>Password strength</span>
+                      <span>{ui("Password strength")}</span>
                       <span className="font-medium">
-                        {strengthLabel}
+                        {ui(strengthLabel)}
                       </span>
                     </div>
 
@@ -330,14 +333,15 @@ useEffect(() => {
               {/* Confirm Password */}
               <div className="relative">
                 <input
-                  type={showConfirmPassword ? "text" : "password"}
-                  placeholder="Confirm password"
+                  dir="ltr" type={showConfirmPassword ? "text" : "password"}
+                  placeholder={ui("Confirm password")}
                   className="w-full p-3 rounded-lg border border-gray-300 bg-[#f5f7fa] text-gray-900 shadow-inner focus:outline-none focus:ring-2 focus:ring-turquoise"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                 />
                 <button
                   type="button"
+                  aria-label={showConfirmPassword ? ui("Hide password") : ui("Show password")}
                   className="absolute right-3 top-3 text-turquoise"
                   onClick={() =>
                     setShowConfirmPassword(!showConfirmPassword)
@@ -357,8 +361,8 @@ useEffect(() => {
                   aria-live="polite"
                 >
                   {passwordsMatch
-                    ? "✓ Passwords match"
-                    : "○ Passwords do not match yet"}
+                    ? ui("✓ Passwords match")
+                    : ui("○ Passwords do not match yet")}
                 </p>
               )}
 
@@ -395,11 +399,11 @@ useEffect(() => {
                 }
                 className="w-full bg-turquoise text-navy py-2 rounded-lg font-medium shadow-md hover:bg-turquoise/90 transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {loading ? "Processing..." : "Change Password"}
+                {loading ? ui("Processing...") : ui("Change Password")}
               </button>
 
               {msg && (
-                <p className="text-center text-sm mt-3">{msg}</p>
+                <p className="text-center text-sm mt-3">{ui.feedback(msg)}</p>
               )}
             </form>
           )}

@@ -1,5 +1,7 @@
 // components/admin/BusinessWizard/StepPreviewSubmit.jsx
 
+import { catalogLabel } from "../../../locales/catalog";
+import { useWizardCopy } from "../../../locales/wizardCopy";
 import { useEffect, useState } from "react";
 import apiClient from "../../../utils/apiClient";
 import LogoFrame from "../../business/LogoFrame";
@@ -49,7 +51,7 @@ const AVAILABILITY_LABELS = {
   appointment_only: "Appointment only",
 };
 
-function formatBusinessHours(hours) {
+function formatBusinessHours(hours, wc) {
   if (!hours || typeof hours !== "object") {
     return null;
   }
@@ -73,10 +75,10 @@ function formatBusinessHours(hours) {
       day.charAt(0).toUpperCase() + day.slice(1);
 
     if (value.closed) {
-      return `${label}: Closed`;
+      return `${wc.day(label)}: ${wc("Closed")}`;
     }
 
-    return `${label}: ${value.open} - ${value.close}`;
+    return `${wc.day(label)}: ${wc.range(value.open, value.close)}`;
   })
     .filter(Boolean)
     .join("\n");
@@ -144,14 +146,16 @@ export default function StepPreviewSubmit({
   ticketCode,
   submitSuccess,
 }) {
+  const wc = useWizardCopy();
+  const catalogLang = wc.fa ? "fa" : "en";
 
-  const [categoryName, setCategoryName] = useState("");
+  const [previewCategory, setPreviewCategory] = useState(null);
 
-  const [subcategoryNames, setSubcategoryNames] = useState([]);
-  
-  const [serviceNames, setServiceNames] = useState([]);
-  
-  const [tagNames, setTagNames] = useState([]);
+  const [previewSubcategories, setPreviewSubcategories] = useState([]);
+
+  const [previewServices, setPreviewServices] = useState([]);
+
+  const [previewTags, setPreviewTags] = useState([]);
 
   const isAdminCreate = mode === "admin-create";
   const isAdminTicketCreate =
@@ -555,9 +559,7 @@ export default function StepPreviewSubmit({
                 Number(data.category_id)
             );
   
-          setCategoryName(
-            foundCategory?.name || ""
-          );
+          setPreviewCategory(foundCategory || null);
         }
   
         /* SUBCATEGORIES */
@@ -584,10 +586,9 @@ export default function StepPreviewSubmit({
             allSubs
               .filter((s) =>
                 data.subcategory_ids.includes(s.id)
-              )
-              .map((s) => s.name);
-  
-          setSubcategoryNames(matchedSubs);
+              );
+
+          setPreviewSubcategories(matchedSubs);
         }
   
         /* SERVICES */
@@ -614,10 +615,9 @@ export default function StepPreviewSubmit({
             allServices
               .filter((s) =>
                 data.services.includes(s.id)
-              )
-              .map((s) => s.name);
-  
-          setServiceNames(matchedServices);
+              );
+
+          setPreviewServices(matchedServices);
         }
   
         /* TAGS */
@@ -643,10 +643,9 @@ export default function StepPreviewSubmit({
             allTags
               .filter((t) =>
                 data.tags.includes(t.id)
-              )
-              .map((t) => t.name);
-  
-          setTagNames(matchedTags);
+              );
+
+          setPreviewTags(matchedTags);
         }
   
       } catch (err) {
@@ -714,7 +713,7 @@ export default function StepPreviewSubmit({
 
   const ReviewItem = ({ label, ...props }) => (
     <Item
-      label={label}
+      label={wc(label)}
       changed={
         isAdminRequestEdit &&
         requestedFields.has(changedFieldByLabel[label])
@@ -726,17 +725,17 @@ export default function StepPreviewSubmit({
   return (
     <div className="admin-section">
       <h2 className="admin-title mb-1">
-        {previewCopy.title}
+        {wc(previewCopy.title)}
       </h2>
       
       <p className="admin-muted mb-6">
-        {mode === "admin-create-ticket" ? "Step 5 of 5 — Review all business details before creation" : mode === "admin-edit-request" ? "Step 5 of 5 — Review all business details before updating" : previewCopy.subtitle}
+        {mode === "admin-create-ticket" ? "Step 5 of 5 — Review all business details before creation" : mode === "admin-edit-request" ? "Step 5 of 5 — Review all business details before updating" : wc(previewCopy.subtitle)}
       </p>
 
       {/* ─────────────────────────
          BASIC BUSINESS INFORMATION
       ───────────────────────── */}
-      <Section title="Basic Business Information">
+      <Section title={wc("Basic Business Information")}>
       
         <ReviewItem
           label="Business name"
@@ -745,14 +744,16 @@ export default function StepPreviewSubmit({
       
         <ReviewItem
           label="Business category"
-          value={categoryName}
+          value={catalogLabel(catalogLang, "category", previewCategory) || ""}
         />
       
         <ReviewItem
           label="Subcategories"
           value={
-            subcategoryNames.length > 0
-              ? subcategoryNames.join(", ")
+            previewSubcategories.length > 0
+              ? previewSubcategories
+                  .map((item) => catalogLabel(catalogLang, "subcategory", item))
+                  .join(", ")
               : null
           }
           multiline
@@ -766,7 +767,7 @@ export default function StepPreviewSubmit({
         <ReviewItem
           label="Business type"
           value={
-            BUSINESS_TYPE_LABELS[data.business_type] ||
+            wc(BUSINESS_TYPE_LABELS[data.business_type]) ||
             data.business_type
           }
         />
@@ -794,13 +795,15 @@ export default function StepPreviewSubmit({
       {/* ─────────────────────────
          SERVICES & TAGS
       ───────────────────────── */}
-      <Section title="Services & Tags">
+      <Section title={wc("Services & Tags")}>
       
         <ReviewItem
           label="Services offered"
           value={
-            serviceNames.length > 0
-              ? serviceNames.join(", ")
+            previewServices.length > 0
+              ? previewServices
+                  .map((item) => catalogLabel(catalogLang, "service", item))
+                  .join(", ")
               : null
           }
           multiline
@@ -809,8 +812,10 @@ export default function StepPreviewSubmit({
         <ReviewItem
           label="Tags"
           value={
-            tagNames.length > 0
-              ? tagNames.join(", ")
+            previewTags.length > 0
+              ? previewTags
+                  .map((item) => catalogLabel(catalogLang, "tag", item))
+                  .join(", ")
               : null
           }
           multiline
@@ -820,13 +825,13 @@ export default function StepPreviewSubmit({
       {/* ─────────────────────────
          LOCATION, AVAILABILITY & CONTACT
       ───────────────────────── */}
-      <Section title="Location, Availability & Contact">
+      <Section title={wc("Location, Availability & Contact")}>
       
         {/* Service mode */}
         <ReviewItem
           label="Service mode"
           value={
-            SERVICE_MODE_LABELS[data.service_mode] ||
+            wc(SERVICE_MODE_LABELS[data.service_mode]) ||
             data.service_mode
           }
         />
@@ -835,7 +840,7 @@ export default function StepPreviewSubmit({
         <ReviewItem
           label="Availability type"
           value={
-            AVAILABILITY_LABELS[data.availability_type] ||
+            wc(AVAILABILITY_LABELS[data.availability_type]) ||
             data.availability_type
           }
         />
@@ -850,7 +855,7 @@ export default function StepPreviewSubmit({
         {/* Business hours */}
         <ReviewItem
           label="Business hours"
-          value={formatBusinessHours(data.availability_hours)}
+          value={formatBusinessHours(data.availability_hours, wc)}
           multiline
         />
       
@@ -920,9 +925,9 @@ export default function StepPreviewSubmit({
           label="Show phone number"
           value={
             data.show_phone === true
-              ? "Yes"
+              ? wc("Yes")
               : data.show_phone === false
-                ? "No"
+                ? wc("No")
                 : null
           }
         />
@@ -932,9 +937,9 @@ export default function StepPreviewSubmit({
           label="Show email"
           value={
             data.show_email === true
-              ? "Yes"
+              ? wc("Yes")
               : data.show_email === false
-                ? "No"
+                ? wc("No")
                 : null
           }
         />
@@ -979,7 +984,7 @@ export default function StepPreviewSubmit({
       {/* ─────────────────────────
          MEDIA, VISIBILITY & COMPLIANCE
       ───────────────────────── */}
-      <Section title={previewCopy.mediaTitle}>
+      <Section title={wc(previewCopy.mediaTitle)}>
         {isTicketReview && (
           <TicketMediaReview
             mode={mode}
@@ -998,7 +1003,7 @@ export default function StepPreviewSubmit({
         {(data.logo_url || data.logo_file) && (
           <div style={{ marginBottom: 24 }}>
       
-            <strong>Business logo:</strong>
+            <strong>{wc("Business logo:")}</strong>
       
             <div
               style={{
@@ -1051,8 +1056,8 @@ export default function StepPreviewSubmit({
                           data.logo_url,
                           data.removed_media
                         )
-                        ? "Marked for removal"
-                        : "Current image"}
+                        ? wc("Marked for removal")
+                        : wc("Current image")}
                   </div>
               
                   <div
@@ -1080,7 +1085,7 @@ export default function StepPreviewSubmit({
                   >
                     <LogoFrame
                       src={data.logo_url}
-                      alt="Current logo"
+                      alt={wc("Current logo")}
                       style={{ width: "100%", height: "100%" }}
                     />
                   </div>
@@ -1099,8 +1104,8 @@ export default function StepPreviewSubmit({
                     }}
                   >
                     {isAdminTicketCreate
-                      ? "Replacement logo"
-                      : "New logo"}
+                      ? wc("Replacement logo")
+                      : wc("New logo")}
                   </div>
       
                   <div
@@ -1120,7 +1125,7 @@ export default function StepPreviewSubmit({
                           ? data.logo_crop_config ?? null
                           : null
                       }
-                      alt="New logo"
+                      alt={wc("New logo")}
                       style={{ width: "100%", height: "100%" }}
                     />
                   </div>
@@ -1135,7 +1140,7 @@ export default function StepPreviewSubmit({
         {(data.cover_image_url || data.cover_file) && (
           <div style={{ marginBottom: 24 }}>
       
-            <strong>Cover image:</strong>
+            <strong>{wc("Cover image:")}</strong>
       
             <div
               style={{
@@ -1188,13 +1193,13 @@ export default function StepPreviewSubmit({
                           data.cover_image_url,
                           data.removed_media
                         )
-                        ? "Marked for removal"
-                        : "Current image"}
+                        ? wc("Marked for removal")
+                        : wc("Current image")}
                   </div>
               
                   <img
                     src={data.cover_image_url}
-                    alt="Current cover"
+                    alt={wc("Current cover")}
                     style={{
                       width: 180,
                       height: 60,
@@ -1232,8 +1237,8 @@ export default function StepPreviewSubmit({
                     }}
                   >
                     {isAdminTicketCreate
-                      ? "Replacement cover"
-                      : "New cover"}
+                      ? wc("Replacement cover")
+                      : wc("New cover")}
                   </div>
       
                   <div
@@ -1248,7 +1253,7 @@ export default function StepPreviewSubmit({
                   >
                     <PreviewFileImage
                       file={data.cover_file}
-                      alt="New cover"
+                      alt={wc("New cover")}
                       style={{
                         width: "100%",
                         height: "100%",
@@ -1276,7 +1281,7 @@ export default function StepPreviewSubmit({
         ) && (
           <div style={{ marginBottom: 24 }}>
       
-            <strong>Gallery images:</strong>
+            <strong>{wc("Gallery images:")}</strong>
       
             <div
               style={{
@@ -1322,8 +1327,8 @@ export default function StepPreviewSubmit({
                                 : "Requested image — will be preserved"
                             )
                           : removed
-                            ? "Marked for removal"
-                            : "Current image"}
+                            ? wc("Marked for removal")
+                            : wc("Current image")}
                       </div>
                       <img
                         src={img.url}
@@ -1359,8 +1364,8 @@ export default function StepPreviewSubmit({
                         }}
                       >
                         {isAdminTicketCreate
-                          ? "Replacement image"
-                          : "New image"}
+                          ? wc("Replacement image")
+                          : wc("New image")}
                       </div>
       
                       <PreviewFileImage
@@ -1386,20 +1391,20 @@ export default function StepPreviewSubmit({
         {/* VISIBILITY */}
         <div style={{ marginBottom: 18 }}>
       
-          <strong>Visibility settings:</strong>
+          <strong>{wc("Visibility settings:")}</strong>
       
           <div style={{ marginTop: 8 }}>
       
             <div>
               {data.is_public
-                ? "✓ Public profile enabled"
-                : "✗ Public profile disabled"}
+                ? wc("✓ Public profile enabled")
+                : wc("✗ Public profile disabled")}
             </div>
       
             <div>
               {data.allow_reviews
-                ? "✓ Reviews allowed"
-                : "✗ Reviews disabled"}
+                ? wc("✓ Reviews allowed")
+                : wc("✗ Reviews disabled")}
             </div>
       
           </div>
@@ -1410,8 +1415,8 @@ export default function StepPreviewSubmit({
           <div>
             <strong>
               {isUserUpdate || isAdminRequestEdit
-                ? "Update request confirmation:"
-                : "Business ownership confirmation:"}
+                ? wc("Update request confirmation:")
+                : wc("Business ownership confirmation:")}
             </strong>
         
             <div style={{ marginTop: 8 }}>
@@ -1419,8 +1424,8 @@ export default function StepPreviewSubmit({
                 {(isAdminRequestEdit
                   ? data.request_authorization_confirmed
                   : data.owner_confirmed)
-                  ? "✓ Confirmation completed"
-                  : "✗ Confirmation not completed"}
+                  ? wc("✓ Confirmation completed")
+                  : wc("✗ Confirmation not completed")}
               </div>
             </div>
           </div>
@@ -1798,10 +1803,10 @@ export default function StepPreviewSubmit({
             lineHeight: 1.7,
           }}
         >
-          <strong>{previewCopy.loadingTitle}</strong>
+          <strong>{wc(previewCopy.loadingTitle)}</strong>
 
           <div style={{ marginTop: 4 }}>
-            {previewCopy.loadingText}
+            {wc(previewCopy.loadingText)}
           </div>
         </div>
       )}
@@ -1833,7 +1838,7 @@ export default function StepPreviewSubmit({
       
           <div>
             {submitError ? "❌ " : "✅ "}
-            {submitMessage}
+            {wc.feedback(submitMessage)}
           </div>
       
           {!submitError && ticketCode && (
@@ -1844,7 +1849,7 @@ export default function StepPreviewSubmit({
                 fontWeight: 700,
               }}
             >
-              Ticket Code: {ticketCode}
+              {wc("Ticket Code:")} {wc.fa ? <bdi dir="ltr">{ticketCode}</bdi> : ticketCode}
             </div>
           )}
       
@@ -1860,7 +1865,7 @@ export default function StepPreviewSubmit({
           className="admin-btn admin-btn-secondary"
           onClick={onBack}
         >
-          Back
+          {wc("Back")}
         </button>
 
         <button
@@ -1878,8 +1883,8 @@ export default function StepPreviewSubmit({
           }
         >
           {loading
-            ? previewCopy.loadingLabel
-            : previewCopy.submitLabel}
+            ? wc(previewCopy.loadingLabel)
+            : wc(previewCopy.submitLabel)}
         </button>
       </div>
     </div>
@@ -1923,6 +1928,7 @@ function Section({ title, children }) {
 }
 
 function Item({ label, value, multiline, changed = false }) {
+  const wc = useWizardCopy();
 
   if (
     !changed &&
@@ -1941,6 +1947,10 @@ function Item({ label, value, multiline, changed = false }) {
     value === ""
       ? "—"
       : value;
+
+  const wizardDisplay = wc.fa && typeof displayValue === "string"
+    ? <bdi dir="auto">{displayValue}</bdi>
+    : displayValue;
 
   return (
     <div>
@@ -1962,10 +1972,10 @@ function Item({ label, value, multiline, changed = false }) {
             marginTop: 4,
           }}
         >
-          {displayValue}
+          {wizardDisplay}
         </div>
       ) : (
-        <span>{displayValue}</span>
+        <span>{wizardDisplay}</span>
       )}
     </div>
   );

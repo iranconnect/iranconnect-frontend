@@ -1,6 +1,7 @@
 //frontend/pages/account/new-business.js
 'use client';
 
+import { usePageCopy } from "../../locales/pageCopy";
 import { useRouter } from "next/router";
 
 import AccountLayout from "../../components/account/AccountLayout";
@@ -86,6 +87,7 @@ function buildNewBusinessRequestFormData(wizardData) {
 }
 
 export default function NewBusinessRequestPage() {
+  const { ui } = usePageCopy();
   const router = useRouter();
 
   async function submitNewBusinessRequest(wizardData) {
@@ -118,12 +120,11 @@ export default function NewBusinessRequestPage() {
               className="text-2xl font-semibold"
               style={{ color: "#0A1D37" }}
             >
-              Add New Business Request
+              {ui("Add New Business Request")}
             </h1>
 
             <p className="mt-2 text-sm text-muted">
-              Submit your business details for review. Approved listings
-              will be published on IranConnect.
+              {ui("Submit your business details for review. Approved listings will be published on IranConnect.")}
             </p>
           </div>
 

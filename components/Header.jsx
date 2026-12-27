@@ -3,6 +3,9 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import ProfileMenu from './ProfileMenu';
+import LanguageToggle from './LanguageToggle';
+import { useLanguage } from '../contexts/LanguageContext';
+import { navigation } from '../locales/navigation';
 import apiClient from '../utils/apiClient.js';
 import { logoutAndRedirect } from '../utils/logoutAndRedirect';
 import { useAuthSession } from '../hooks/useAuthSession';
@@ -24,6 +27,8 @@ import {
 import { useRouter } from 'next/router';
 
 export default function Header() {
+  const { lang, dir, isolated } = useLanguage();
+  const t = navigation[lang];
   const [theme, setTheme] = useState('light');
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef(null);
@@ -157,8 +162,8 @@ export default function Header() {
     await logoutAndRedirect();
   };
   return (
-    <header ref={headerRef} className="site-header shadow-sm border-b border-[var(--border)] bg-[var(--bg)] transition">
-      <div className="mx-auto w-full max-w-5xl flex flex-wrap items-center justify-between py-3 px-4 md:px-2 gap-3">
+    <header ref={headerRef} lang={lang} dir="ltr" className="site-header shadow-sm border-b border-[var(--border)] bg-[var(--bg)] transition">
+      <div className="ic-header-row mx-auto w-full max-w-5xl flex flex-wrap items-center justify-between py-3 px-4 md:px-2 gap-3">
 
         {/* Logo */}
         <Link
@@ -174,13 +179,13 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex gap-5 items-center">
+        <nav className="ic-header-links hidden md:flex gap-5 items-center">
           {isLoggedIn && (
             <Link
               href="/search"
               prefetch={false}
-              aria-label="Search"
-              title="Search"
+              aria-label={t.search}
+              title={t.search}
               className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--text)] hover:text-turquoise focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 transition"
             >
               <Search size={24} strokeWidth={2} aria-hidden="true" />
@@ -190,25 +195,25 @@ export default function Header() {
           {status === "unauthenticated" && (
             <Link
               href="/contact"
-              className="text-sm text-[var(--text)] hover:text-turquoise transition"
+              className="ic-nav-label text-sm text-[var(--text)] hover:text-turquoise transition"
             >
-              Contact
+              {t.contact}
             </Link>
           )}
 
           <Link
             href="/about"
-            className="text-sm text-[var(--text)] hover:text-turquoise transition"
+            className="ic-nav-label text-sm text-[var(--text)] hover:text-turquoise transition"
           >
-            About
+            {t.about}
           </Link>
 
           {status === "unauthenticated" && (
             <Link
               href="/auth/login"
-              className="text-sm text-[var(--text)] hover:text-turquoise transition"
+              className="ic-nav-label text-sm text-[var(--text)] hover:text-turquoise transition"
             >
-              Login
+              {t.login}
             </Link>
           )}
 
@@ -224,22 +229,27 @@ export default function Header() {
 
           {/* Theme switch */}
           <button
+            type="button"
+            aria-label={theme === "light" ? t.switchDark : t.switchLight}
             onClick={toggleTheme}
-            className="px-4 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--card-bg)] text-[var(--text)] shadow-[4px_4px_10px_var(--shadow-dark),-4px_-4px_10px_var(--shadow-light)] hover:scale-[1.03] transition"
+            className="ic-theme-button px-4 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--card-bg)] text-[var(--text)] shadow-[4px_4px_10px_var(--shadow-dark),-4px_-4px_10px_var(--shadow-light)] hover:scale-[1.03] transition"
           >
-            {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+            <span aria-hidden="true">{theme === "light" ? "🌙" : "☀️"}</span>{" "}
+            {theme === "light" ? t.dark : t.light}
           </button>
         </nav>
 
+        {!isolated && <LanguageToggle />}
+
         {/* Mobile Navigation Controls */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="ic-header-actions flex items-center gap-2 md:hidden">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={
               theme === "light"
-                ? "Switch to dark mode"
-                : "Switch to light mode"
+                ? t.switchDark
+                : t.switchLight
             }
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-sm rounded-lg border border-[var(--border)] bg-[var(--card-bg)] text-[var(--text)] shadow-[3px_3px_6px_var(--shadow-dark),-3px_-3px_6px_var(--shadow-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 transition"
           >
@@ -250,8 +260,8 @@ export default function Header() {
             <Link
               href="/search"
               prefetch={false}
-              aria-label="Search"
-              title="Search"
+              aria-label={t.search}
+              title={t.search}
               onClick={() => setMenuOpen(false)}
               className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--text)] hover:text-turquoise focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 transition"
             >
@@ -263,7 +273,7 @@ export default function Header() {
             ref={menuButtonRef}
             type="button"
             onClick={() => setMenuOpen((value) => !value)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? t.close : t.open}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[var(--text)] hover:text-turquoise focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 transition"
@@ -280,7 +290,8 @@ export default function Header() {
       {/* PLR-14: Animated mobile navigation */}
       <nav
         id="mobile-navigation"
-        aria-label="Mobile navigation"
+        dir={dir}
+        aria-label={t.mobile}
         aria-hidden={!menuOpen}
         ref={(node) => {
           node?.toggleAttribute("inert", !menuOpen);
@@ -307,17 +318,17 @@ export default function Header() {
                 />
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-semibold">
-                    My Account
+                    {t.account}
                   </div>
                   {email && (
-                    <div className="truncate text-xs text-turquoise">
+                    <div dir="ltr" className="truncate text-xs text-turquoise">
                       {email}
                     </div>
                   )}
                 </div>
                 <ChevronRight
                   size={18}
-                  className="shrink-0"
+                  className="ic-forward shrink-0"
                   aria-hidden="true"
                 />
               </Link>
@@ -335,7 +346,7 @@ export default function Header() {
                 className="flex min-h-[44px] items-center gap-3 rounded-lg px-1 text-[var(--text)] hover:text-turquoise focus-visible:outline focus-visible:outline-2"
               >
                 <Mail size={18} aria-hidden="true" />
-                <span>Contact</span>
+                <span>{t.contact}</span>
               </Link>
             )}
 
@@ -346,7 +357,7 @@ export default function Header() {
               className="flex min-h-[44px] items-center gap-3 rounded-lg px-1 text-[var(--text)] hover:text-turquoise focus-visible:outline focus-visible:outline-2"
             >
               <Info size={18} aria-hidden="true" />
-              <span>About</span>
+              <span>{t.about}</span>
             </Link>
 
             {status === "unauthenticated" && (
@@ -357,7 +368,7 @@ export default function Header() {
                 className="flex min-h-[44px] items-center gap-3 rounded-lg px-1 text-[var(--text)] hover:text-turquoise focus-visible:outline focus-visible:outline-2"
               >
                 <LogIn size={18} aria-hidden="true" />
-                <span>Login</span>
+                <span>{t.login}</span>
               </Link>
             )}
 
@@ -371,7 +382,7 @@ export default function Header() {
                     className="flex min-h-[44px] items-center gap-3 rounded-lg px-1 text-[var(--text)] hover:text-turquoise focus-visible:outline focus-visible:outline-2"
                   >
                     <History size={18} aria-hidden="true" />
-                    <span>Requests / History</span>
+                    <span>{t.requests}</span>
                   </Link>
                 )}
 
@@ -383,7 +394,7 @@ export default function Header() {
                     className="flex min-h-[44px] items-center gap-3 rounded-lg px-1 font-medium text-[var(--text)] hover:text-turquoise focus-visible:outline focus-visible:outline-2"
                   >
                     <Building2 size={18} aria-hidden="true" />
-                    <span>Business Management</span>
+                    <span>{t.businesses}</span>
                   </Link>
                 )}
 
@@ -397,7 +408,7 @@ export default function Header() {
                     className="flex min-h-[44px] items-center gap-3 rounded-lg px-1 text-[var(--text)] hover:text-turquoise focus-visible:outline focus-visible:outline-2"
                   >
                     <LayoutDashboard size={18} aria-hidden="true" />
-                    <span>Admin Dashboard</span>
+                    <span>{t.admin}</span>
                   </Link>
                 )}
 
@@ -408,7 +419,7 @@ export default function Header() {
                   className="flex min-h-[44px] items-center gap-3 rounded-lg px-1 text-[var(--text)] hover:text-turquoise focus-visible:outline focus-visible:outline-2"
                 >
                   <LockKeyhole size={18} aria-hidden="true" />
-                  <span>Change Password</span>
+                  <span>{t.password}</span>
                 </Link>
 
                 <button
@@ -417,7 +428,7 @@ export default function Header() {
                   className="flex min-h-[44px] items-center gap-3 rounded-lg px-1 text-red-500 hover:text-red-600 focus-visible:outline focus-visible:outline-2"
                 >
                   <LogOut size={18} aria-hidden="true" />
-                  <span>Logout</span>
+                  <span>{t.logout}</span>
                 </button>
               </>
             )}

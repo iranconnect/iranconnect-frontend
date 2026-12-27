@@ -1,3 +1,5 @@
+import { catalogLabel } from "../../locales/catalog";
+import { usePageCopy } from "../../locales/pageCopy";
 import { formatPublicRating } from "../../utils/formatPublicRating.js";
 //frontend/components/business/BusinessHero.jsx
 import { useEffect, useMemo, useState } from "react";
@@ -25,6 +27,7 @@ export default function BusinessHero({
   canCheckOwner = false,
   adminMediaEntry = false,
 }) {
+  const { ui, lang } = usePageCopy();
   const [ownedBusiness, setOwnedBusiness] = useState(null);
   const [adminCropBusiness, setAdminCropBusiness] = useState(null);
   const [cropTarget, setCropTarget] = useState(null);
@@ -272,7 +275,7 @@ export default function BusinessHero({
   const subcategoryLabel = useMemo(() => {
     const relationSubcategories = Array.isArray(biz.subcategories)
       ? biz.subcategories
-          .map((item) => item?.name)
+          .map((item) => catalogLabel(lang, "subcategory", item))
           .filter(Boolean)
           .slice(0, 2)
       : [];
@@ -281,8 +284,8 @@ export default function BusinessHero({
       return relationSubcategories.join(", ");
     }
 
-    return biz.sub_category || null;
-  }, [biz.subcategories, biz.sub_category]);
+    return catalogLabel(lang, "subcategory", biz.sub_category, biz.subcategory_id) || null;
+  }, [biz.subcategories, biz.sub_category, biz.subcategory_id, lang]);
 
   const shortDescription = toPlainText(
     biz.short_description
@@ -301,7 +304,7 @@ export default function BusinessHero({
       <div className="w-full aspect-[3/1] relative overflow-hidden rounded">
         <img
           src={coverImage}
-          alt={`Cover image for ${biz.name}`}
+          alt={ui("Cover image for {0}", biz.name)}
           className="w-full h-full object-cover"
           style={getMediaCropStyle(
             biz.cover_image_url && !coverFailed
@@ -318,8 +321,8 @@ export default function BusinessHero({
           <button
             type="button"
             onClick={() => openCrop("cover")}
-            aria-label="Adjust cover image"
-            title="Adjust cover image"
+            aria-label={ui("Adjust cover image")}
+            title={ui("Adjust cover image")}
             className="absolute right-3 top-3 z-10 rounded-full bg-white/95 p-2 text-navy shadow-md hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-500"
           >
             <Pencil size={17} />
@@ -329,7 +332,7 @@ export default function BusinessHero({
 
       {!cropTarget && cropError && (
         <p role="alert" className="px-4 pt-3 text-sm text-red-600">
-          {cropError}
+          {ui.feedback(cropError)}
         </p>
       )}
       {cropTarget && (
@@ -337,7 +340,7 @@ export default function BusinessHero({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Adjust business image"
+            aria-label={ui("Adjust business image")}
             className="mx-auto my-6 w-full max-w-2xl"
           >
             <BusinessMediaCropEditor
@@ -352,16 +355,16 @@ export default function BusinessHero({
                 cropQuota.remaining_saves <= 0 ||
                 cropSuccess
               }
-              statusNotice={cropSuccess ? cropNotice : ""}
-              errorNotice={cropQuota ? cropError : ""}
+              statusNotice={cropSuccess ? ui.feedback(cropNotice) : ""}
+              errorNotice={cropQuota ? ui.feedback(cropError) : ""}
               onRetryQuota={() => setCropQuotaRetry((value) => value + 1)}
               quotaNotice={
                 cropQuotaLoading
-                  ? "Checking your available image adjustments..."
+                  ? ui("Checking your available image adjustments...")
                   : cropQuota?.remaining_saves === 0
-                    ? "Your five image adjustments for this business have been used in the last 24 hours."
+                    ? ui("Your five image adjustments for this business have been used in the last 24 hours.")
                     : !cropQuota
-                      ? cropError || "Unable to confirm the remaining quota."
+                      ? ui(cropError) || ui("Unable to confirm the remaining quota.")
                       : ""
               }
               onSave={saveCrop}
@@ -388,11 +391,10 @@ export default function BusinessHero({
                   }}
                 >
                   <h2 id="crop-limit-title" className="text-lg font-semibold text-red-700">
-                    Crop adjustment limit reached
+                    {ui("Crop adjustment limit reached")}
                   </h2>
                   <p id="crop-limit-description" className="mt-3 text-sm text-slate-700">
-                    You have used all five image adjustments for this business
-                    in the last 24 hours. Please try again later.
+                    {ui("You have used all five image adjustments for this business in the last 24 hours. Please try again later.")}
                   </p>
                   <button
                     type="button"
@@ -405,7 +407,7 @@ export default function BusinessHero({
                       setCropSuccess(false);
                     }}
                   >
-                    OK
+                    {ui("OK")}
                   </button>
                 </div>
               </div>
@@ -420,8 +422,8 @@ export default function BusinessHero({
             <button
               type="button"
               onClick={() => openCrop("logo")}
-              aria-label="Adjust logo"
-              title="Adjust logo"
+              aria-label={ui("Adjust logo")}
+              title={ui("Adjust logo")}
               className="absolute -right-2 -top-2 z-20 rounded-full bg-white p-2 text-navy shadow-md hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-500"
             >
               <Pencil size={15} />
@@ -431,20 +433,20 @@ export default function BusinessHero({
             src={biz.logo_url || fallbackLogo}
             fallbackSrc={fallbackLogo}
             cropConfig={displayCrop.logo}
-            alt={`${biz.name} logo`}
+            alt={ui("{0} logo", biz.name)}
             className="w-20 h-20 md:w-28 md:h-28 shadow"
           />
         </div>
 
         <div className="space-y-2 max-w-full">
           <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
-            {biz.name}
+            <bdi dir="auto"><bdi dir="auto">{biz.name}</bdi></bdi>
 
             {biz.owner_verified && (
               <span
                 className="ml-2 text-turquoise text-xl md:text-2xl align-middle"
-                title="Verified business owner"
-                aria-label="Verified business owner"
+                title={ui("Verified business owner")}
+                aria-label={ui("Verified business owner")}
                 role="img"
               >
                 🎖️
@@ -454,7 +456,7 @@ export default function BusinessHero({
 
           <p className="text-sm text-justify-pro">
             {[
-              biz.category,
+              catalogLabel(lang, "category", biz.category, biz.category_id),
               subcategoryLabel,
               [biz.city, biz.country]
                 .filter(Boolean)
@@ -466,7 +468,7 @@ export default function BusinessHero({
 
           {shortDescription && (
             <p className="text-sm text-justify-pro">
-              {shortDescription}
+              <bdi dir="auto">{shortDescription}</bdi>
             </p>
           )}
 
@@ -476,7 +478,7 @@ export default function BusinessHero({
                 averageRating
               )}{" "}
               ({reviewCount}{" "}
-              {reviewCount === 1 ? "review" : "reviews"})
+              {reviewCount === 1 ? ui("review") : ui("reviews")})
             </p>
           )}
         </div>
@@ -499,7 +501,7 @@ export default function BusinessHero({
                     className="btn-primary !w-auto flex items-center gap-2 text-sm px-4 py-2"
                   >
                     <Phone size={16} />
-                    Call
+                    {ui("Call")}
                   </a>
                 )}
 
@@ -514,7 +516,7 @@ export default function BusinessHero({
                       platform="whatsapp"
                       size={16}
                     />
-                    WhatsApp
+                    {ui("WhatsApp")}
                   </a>
                 )}
               </div>
@@ -528,7 +530,7 @@ export default function BusinessHero({
                 className="btn-ghost !w-auto flex items-center gap-2 text-sm px-4 py-2"
               >
                 <Globe size={16} />
-                Website
+                {ui("Website")}
               </a>
             )}
           </div>

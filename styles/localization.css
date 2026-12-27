@@ -1,0 +1,151 @@
+/* FA01: Content direction is scoped; body, viewport and header remain LTR.
+   Same font as the upstream variable WOFF2. A distinct family name prevents
+   the existing global Vazirmatn fallback from altering EN/admin typography. */
+@font-face {
+  font-family: "IC Vazirmatn";
+  src: url("/fonts/vazirmatn/v33.003/Vazirmatn.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ic-font-fa: "IC Vazirmatn", Tahoma, system-ui, sans-serif;
+  --ic-leading-fa: 1.8;
+  --ic-focus-width: 2px;
+  --ic-focus-offset: 2px;
+  --ic-lang-size: 2.75rem;
+  --ic-lang-label: 0.875rem;
+  --ic-lang-label-fa: 1rem;
+  --ic-lang-pad: 0.1875rem;
+  --ic-lang-radius: 999px;
+  --ic-lang-time: 190ms;
+  --ic-lang-lag: 45ms;
+  --ic-lang-ease: cubic-bezier(.22, 1, .36, 1);
+  --ic-lang-focus: var(--text-accent-accessible);
+  --ic-lang-ink: var(--navy);
+  --ic-lang-fill: var(--turquoise);
+  --ic-lang-surface: var(--card-bg);
+  --ic-lang-shadow: 0 2px 6px var(--shadow-dark);
+  --ic-nav-label: 3.75rem;
+  --ic-theme-width: 6rem;
+  --ic-header-control-gap: 0.125rem;
+  --ic-header-compact-gap: 0.25rem;
+  --ic-header-compact-pad: 0.5rem;
+}
+
+html[lang="fa"] :where(main:not([dir]), [data-ic-content]:not([dir])) {
+  direction: rtl;
+}
+
+html[lang="fa"] :where(main, .site-header, .site-footer, [data-ic-content]):not([lang="en"]) {
+  font-family: var(--ic-font-fa);
+}
+
+html[lang="fa"] :where(main, [data-ic-content]):not([lang="en"]) {
+  line-height: var(--ic-leading-fa);
+}
+
+:where([dir="rtl"]) :where(input[type="email"], input[type="url"], input[type="tel"], .ic-ltr) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.site-header #mobile-navigation[dir="rtl"] .ic-forward {
+  transform: scaleX(-1);
+}
+
+.ic-header-row .ic-language { margin-inline-start: auto; }
+@media (min-width: 48rem) {
+  .ic-header-row .ic-header-links { margin-inline-start: auto; }
+  .ic-header-links > .ic-nav-label {
+    min-inline-size: var(--ic-nav-label);
+    text-align: center;
+  }
+  .ic-header-links > .ic-theme-button {
+    min-inline-size: var(--ic-theme-width);
+    white-space: nowrap;
+  }
+  .ic-header-row .ic-language { margin-inline-start: 0; }
+}
+@media (max-width: 22rem) {
+  .site-header .ic-header-row {
+    padding-inline: var(--ic-header-compact-pad);
+    column-gap: var(--ic-header-compact-gap);
+  }
+  .ic-header-row .ic-header-actions { gap: var(--ic-header-control-gap); }
+}
+
+.ic-language {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  flex: none;
+  grid-template-columns: repeat(2, var(--ic-lang-size));
+  padding: var(--ic-lang-pad);
+  color: var(--text);
+  background: var(--ic-lang-surface);
+  border-radius: var(--ic-lang-radius);
+  box-shadow: inset 0 0 0 1px var(--border), var(--ic-lang-shadow);
+  vertical-align: middle;
+}
+
+.ic-language::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--ic-lang-pad);
+  inset-inline-start: var(--ic-lang-pad);
+  inset-inline-end: calc(var(--ic-lang-size) + var(--ic-lang-pad));
+  background: var(--ic-lang-fill);
+  border-radius: inherit;
+  /* Lead with the edge facing the destination; the other edge catches up. */
+  transition-property: inset-inline-start, inset-inline-end;
+  transition-duration: var(--ic-lang-time);
+  transition-timing-function: var(--ic-lang-ease);
+  transition-delay: 0s, var(--ic-lang-lag);
+  pointer-events: none;
+}
+
+.ic-language[data-language="fa"]::before {
+  inset-inline-start: calc(var(--ic-lang-size) + var(--ic-lang-pad));
+  inset-inline-end: var(--ic-lang-pad);
+  transition-delay: var(--ic-lang-lag), 0s;
+}
+
+.ic-language__choice {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--ic-lang-size);
+  min-block-size: var(--ic-lang-size);
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  font-size: var(--ic-lang-label);
+  line-height: 1.25;
+  border-radius: var(--ic-lang-radius);
+}
+
+.ic-language__choice:lang(fa) {
+  font-family: var(--ic-font-fa);
+  font-size: var(--ic-lang-label-fa);
+}
+
+.ic-language__choice[aria-pressed="true"] { color: var(--ic-lang-ink); }
+.ic-language__choice[aria-pressed="false"]:hover { text-decoration: underline; }
+
+.ic-language__choice:focus-visible {
+  outline: var(--ic-focus-width) solid var(--ic-lang-focus);
+  outline-offset: var(--ic-focus-offset);
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-language::before { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .ic-language__choice[aria-pressed="true"] { outline: 2px solid ButtonText; outline-offset: -4px; }
+  .ic-language__choice:focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}

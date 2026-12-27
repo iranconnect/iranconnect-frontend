@@ -1,3 +1,4 @@
+import { usePageCopy } from "../../locales/pageCopy";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Pagination from "../ui/Pagination";
@@ -36,6 +37,7 @@ function formatDate(value) {
 }
 
 export default function ContactRequestsTab({ theme = "light" }) {
+  const { ui } = usePageCopy();
   const dark = theme === "dark";
 
   const cardStyle = {
@@ -130,7 +132,7 @@ export default function ContactRequestsTab({ theme = "light" }) {
           href="/account/contact-support"
           className="inline-flex items-center justify-center rounded-lg border border-turquoise px-4 py-2 text-sm font-semibold text-turquoise"
         >
-          Contact Support
+          {ui("Contact Support")}
         </Link>
       </div>
 
@@ -138,11 +140,11 @@ export default function ContactRequestsTab({ theme = "light" }) {
         className="text-2xl font-bold text-center mb-8"
         style={{ color: "#0A1D37" }}
       >
-        📩 My Contact Requests
+        {ui("📩 My Contact Requests")}
       </h2>
 
       <section
-        aria-label="Contact Requests"
+        aria-label={ui("Contact Requests")}
         className="rounded-2xl border p-4 sm:p-6"
         style={cardStyle}
       >
@@ -151,26 +153,26 @@ export default function ContactRequestsTab({ theme = "light" }) {
         rows={rows}
         theme={theme}
         loading={loading}
-        error={error}
-        emptyMessage="No contact requests found."
+        error={ui.feedback(error)}
+        emptyMessage={ui("No contact requests found.")}
         getRowKey={(request) => request.id}
         columns={[
           {
             key: "subject",
-            label: "Subject",
+            label: ui("Subject"),
             className: "px-4 py-3 font-semibold text-turquoise",
             render: (request) =>
-              SUBJECT_LABELS[request.subject_type] ||
+              ui(SUBJECT_LABELS[request.subject_type]) ||
               request.subject_type,
           },
           {
             key: "created",
-            label: "Created",
+            label: ui("Created"),
             render: (request) => formatDate(request.created_at),
           },
           {
             key: "status",
-            label: "Status",
+            label: ui("Status"),
             render: (request) => (
               <RequestStatusBadge
                 status={request.status}
@@ -180,14 +182,14 @@ export default function ContactRequestsTab({ theme = "light" }) {
           },
           {
             key: "view",
-            label: "View",
+            label: ui("View"),
             render: (request) => (
               <button
                 type="button"
                 onClick={() => setSelected(request)}
                 className="text-turquoise font-medium hover:underline"
               >
-                View
+                {ui("View")}
               </button>
             ),
           },
@@ -195,12 +197,12 @@ export default function ContactRequestsTab({ theme = "light" }) {
         renderMobileCard={(request) => (
           <>
             <h3 className="text-lg font-semibold text-turquoise mb-1">
-              {SUBJECT_LABELS[request.subject_type] ||
+              {ui(SUBJECT_LABELS[request.subject_type]) ||
                 request.subject_type}
             </h3>
 
             <p className="text-sm mb-2">
-              Created: {formatDate(request.created_at)}
+              {ui("Created:")} {formatDate(request.created_at)}
             </p>
 
             <div className="mb-2">
@@ -215,7 +217,7 @@ export default function ContactRequestsTab({ theme = "light" }) {
               onClick={() => setSelected(request)}
               className="text-turquoise font-medium mt-1 hover:underline"
             >
-              View
+              {ui("View")}
             </button>
           </>
         )}
@@ -245,28 +247,28 @@ export default function ContactRequestsTab({ theme = "light" }) {
               id="contact-request-details-title"
               className="text-xl font-semibold mb-4"
             >
-              Contact Request Details
+              {ui("Contact Request Details")}
             </h3>
 
             <p className="mb-2">
-              <strong>Subject:</strong>{" "}
-              {SUBJECT_LABELS[selected.subject_type] ||
+              <strong>{ui("Subject:")}</strong>{" "}
+              {ui(SUBJECT_LABELS[selected.subject_type]) ||
                 selected.subject_type}
             </p>
             <p className="mb-2">
-              <strong>Status:</strong>{" "}
-              {selected.status || "pending"}
+              <strong>{ui("Status:")}</strong>{" "}
+              {ui.code(selected.status || "pending")}
             </p>
             <p className="mb-2">
-              <strong>Submitted:</strong>{" "}
+              <strong>{ui("Submitted:")}</strong>{" "}
               {formatDate(selected.created_at)}
             </p>
 
             <p className="font-semibold mt-4 mb-2">
-              Your message
+              {ui("Your message")}
             </p>
             <p className="whitespace-pre-wrap break-words">
-              {selected.message}
+              <bdi dir="auto">{selected.message}</bdi>
             </p>
 
             <button
@@ -274,7 +276,7 @@ export default function ContactRequestsTab({ theme = "light" }) {
               onClick={() => setSelected(null)}
               className="btn-primary mt-6"
             >
-              Close
+              {ui("Close")}
             </button>
           </div>
         </div>

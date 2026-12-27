@@ -1,10 +1,12 @@
 /*frontend/pages/account/change-password.js*/
+import { usePageCopy } from "../../locales/pageCopy";
 import { useEffect, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import apiClient from "../../utils/apiClient";
 import AccountLayout from "../../components/account/AccountLayout";
 
 export default function ChangePasswordPage() {
+  const { ui } = usePageCopy();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -130,15 +132,15 @@ export default function ChangePasswordPage() {
           }}
         >
           <h2 className="text-2xl font-semibold text-center mb-6">
-            Change Password 🔐
+            {ui("Change Password 🔐")}
           </h2>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Current Password */}
             <div className="relative">
               <input
-                type={showCurrent ? "text" : "password"}
-                placeholder="Current password"
+                dir="ltr" type={showCurrent ? "text" : "password"}
+                placeholder={ui("Current password")}
                 className="w-full p-3 rounded-lg border bg-[#f5f7fa] shadow-inner focus:ring-2 focus:ring-turquoise"
                 style={{ color: inputTextColor }}
                 value={currentPassword}
@@ -147,6 +149,7 @@ export default function ChangePasswordPage() {
               />
               <button
                 type="button"
+                aria-label={showCurrent ? ui("Hide password") : ui("Show password")}
                 onClick={() => setShowCurrent(!showCurrent)}
                 className="absolute right-3 top-3 text-turquoise"
               >
@@ -157,8 +160,8 @@ export default function ChangePasswordPage() {
             {/* New Password */}
             <div className="relative">
               <input
-                type={showNew ? "text" : "password"}
-                placeholder="New password"
+                dir="ltr" type={showNew ? "text" : "password"}
+                placeholder={ui("New password")}
                 className="w-full p-3 rounded-lg border bg-[#f5f7fa] shadow-inner focus:ring-2 focus:ring-turquoise"
                 style={{ color: inputTextColor }}
                 value={newPassword}
@@ -170,6 +173,7 @@ export default function ChangePasswordPage() {
               />
               <button
                 type="button"
+                aria-label={showNew ? ui("Hide password") : ui("Show password")}
                 onClick={() => setShowNew(!showNew)}
                 className="absolute right-3 top-3 text-turquoise"
               >
@@ -179,15 +183,15 @@ export default function ChangePasswordPage() {
 
             {strength.label && (
               <p className="text-sm" style={{ color: strength.color }}>
-                Password strength: {strength.label}
+                {ui("Password strength:")} {ui(strength.label)}
               </p>
             )}
 
             {/* Confirm Password */}
             <div className="relative">
               <input
-                type={showConfirm ? "text" : "password"}
-                placeholder="Confirm new password"
+                dir="ltr" type={showConfirm ? "text" : "password"}
+                placeholder={ui("Confirm new password")}
                 className="w-full p-3 rounded-lg border bg-[#f5f7fa] shadow-inner focus:ring-2 focus:ring-turquoise"
                 style={{ color: inputTextColor }}
                 value={confirmPassword}
@@ -197,6 +201,7 @@ export default function ChangePasswordPage() {
               />
               <button
                 type="button"
+                aria-label={showConfirm ? ui("Hide password") : ui("Show password")}
                 onClick={() => setShowConfirm(!showConfirm)}
                 className="absolute right-3 top-3 text-turquoise"
               >
@@ -210,7 +215,7 @@ export default function ChangePasswordPage() {
               disabled={loading}
               className="w-full bg-turquoise text-navy py-2 rounded-lg font-medium shadow-md hover:bg-turquoise/90 transition-all duration-200"
             >
-              {loading ? "Processing..." : "Change Password"}
+              {loading ? ui("Processing...") : ui("Change Password")}
             </button>
           </form>
 
@@ -221,12 +226,12 @@ export default function ChangePasswordPage() {
                 color: msg.startsWith("✅") ? "#16a34a" : "#dc2626",
               }}
             >
-              {msg}
+              {ui.passwordFeedback(msg)}
             </p>
           )}
 
           <p className="text-xs text-white-500 text-center mt-3">
-            Password must be at least 8 characters and include both letters and numbers.
+            {ui("Password must be at least 8 characters and include both letters and numbers.")}
           </p>
         </div>
       </main>

@@ -1,3 +1,4 @@
+import { usePageCopy } from "../../locales/pageCopy";
 import { useEffect, useRef, useState } from "react";
 import {
   getMediaCropV2Geometry,
@@ -32,6 +33,7 @@ export default function BusinessMediaCropEditor({
   quotaNotice = "",
   onRetryQuota,
 }) {
+  const { ui } = usePageCopy();
   const [config, setConfig] = useState(
     () => initialV2(initialConfig)
   );
@@ -194,24 +196,21 @@ export default function BusinessMediaCropEditor({
     <section className="w-full max-w-2xl space-y-4 rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-sm sm:p-6">
       <div>
         <h2 className="text-lg font-semibold">
-          Adjust {isLogo ? "Logo" : "Cover"}
+          {ui("Adjust")} {isLogo ? ui("Logo") : ui("Cover")}
         </h2>
         <p className="mt-1 text-sm text-slate-600">
-          Move and zoom the original image within the crop frame.
-          The source file will not be changed.
+          {ui("Move and zoom the original image within the crop frame. The source file will not be changed.")}
         </p>
         {/* PLR03-T26-UX / RECOMMENDED IMAGE DIMENSIONS */}
         <p className="mt-2 text-xs text-slate-600">
-          <span className="font-semibold">Recommended image:</span>{" "}
+          <span className="font-semibold">{ui("Recommended image:")}</span>{" "}
           {isLogo
-            ? "1000 × 1000 px (1:1 square)"
-            : "1800 × 600 px (3:1 landscape)"}
+            ? ui("1000 × 1000 px (1:1 square)")
+            : ui("1800 × 600 px (3:1 landscape)")}
         </p>
         {legacy && (
           <p className="mt-2 text-xs text-amber-800">
-            This image has a previous crop setting. The new
-            editor starts with a centered V2 crop. Your saved
-            setting remains unchanged unless you save.
+            {ui("This image has a previous crop setting. The new editor starts with a centered V2 crop. Your saved setting remains unchanged unless you save.")}
           </p>
         )}
       </div>
@@ -230,8 +229,8 @@ export default function BusinessMediaCropEditor({
         onLostPointerCapture={stopDrag}
         tabIndex={saving ? -1 : 0}
         onKeyDown={handleWorkspaceKeyDown}
-        aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
-        aria-label="Drag image within the crop workspace"
+        dir="ltr" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
+        aria-label={ui("Drag image within the crop workspace")}
       >
         <img
           src={src}
@@ -251,7 +250,7 @@ export default function BusinessMediaCropEditor({
         {geometry && frameOffset && (
           <img
             src={src}
-            alt="Image being cropped"
+            alt={ui("Image being cropped")}
             draggable={false}
             className="pointer-events-none absolute max-w-none select-none"
             style={{
@@ -279,14 +278,14 @@ export default function BusinessMediaCropEditor({
             }}
           >
             <span className="sr-only">
-              Visible crop area
+              {ui("Visible crop area")}
             </span>
           </div>
         </div>
 
         {!geometry && (
           <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-sm text-slate-700">
-            Loading crop preview...
+            {ui("Loading crop preview...")}
           </div>
         )}
       </div>
@@ -296,12 +295,12 @@ export default function BusinessMediaCropEditor({
           htmlFor={`crop-zoom-${mediaRole}`}
           className="flex justify-between text-sm font-medium"
         >
-          <span>Zoom</span>
+          <span>{ui("Zoom")}</span>
           <span>{config.zoom.toFixed(2)}×</span>
         </label>
         <input
           id={`crop-zoom-${mediaRole}`}
-          type="range"
+          dir="ltr" type="range"
           min="1"
           max="3"
           step="0.05"
@@ -316,24 +315,23 @@ export default function BusinessMediaCropEditor({
           className="w-full accent-teal-600"
         />
         <p className="text-xs text-slate-500">
-          Drag to position the image. The crop frame
-          always remains covered.
+          {ui("Drag to position the image. The crop frame always remains covered.")}
         </p>
       </div>
 
       {statusNotice && (
         <p role="status" className="rounded-lg border border-green-200 bg-green-50 p-3 text-sm font-medium text-green-800">
-          {statusNotice}
+          {ui.feedback(statusNotice)}
         </p>
       )}
       {errorNotice && !statusNotice && (
         <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
-          {errorNotice}
+          {ui.feedback(errorNotice)}
         </p>
       )}
       {quotaNotice && !statusNotice && (
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-          <p role="status">{quotaNotice}</p>
+          <p role="status">{ui(quotaNotice)}</p>
           {!errorNotice &&
             quotaNotice.startsWith("Unable to") &&
             typeof onRetryQuota === "function" && (
@@ -342,7 +340,7 @@ export default function BusinessMediaCropEditor({
                 onClick={onRetryQuota}
                 className="mt-2 rounded border border-amber-400 px-3 py-1 font-medium"
               >
-                Retry quota check
+                {ui("Retry quota check")}
               </button>
             )}
         </div>
@@ -354,7 +352,7 @@ export default function BusinessMediaCropEditor({
           onClick={() => setConfig({ ...DEFAULT_CROP })}
           className="rounded-lg border px-4 py-2 text-sm"
         >
-          Reset
+          {ui("Reset")}
         </button>
         <button
           type="button"
@@ -362,7 +360,7 @@ export default function BusinessMediaCropEditor({
           onClick={onCancel}
           className="rounded-lg border px-4 py-2 text-sm"
         >
-          Cancel
+          {ui("Cancel")}
         </button>
         <button
           type="button"
@@ -375,7 +373,7 @@ export default function BusinessMediaCropEditor({
           onClick={() => onSave({ ...config })}
           className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
         >
-          {saving ? "Saving..." : "Save display settings"}
+          {saving ? ui("Saving...") : ui("Save display settings")}
         </button>
       </div>
     </section>

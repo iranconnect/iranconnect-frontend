@@ -1,3 +1,4 @@
+import { usePageCopy } from "../../locales/pageCopy";
 import RequestHistoryTable, { RequestStatusBadge } from "../../components/account/RequestHistoryTable";
 // frontend/pages/account/requests.js
 
@@ -42,6 +43,7 @@ function getStatusClass(status) {
 }
 
 export default function RequestHistory() {
+  const { ui } = usePageCopy();
   const [activeTab, setActiveTab] = useState("business");
   const [requests, setRequests] = useState([]);
   const [pagination, setPagination] = useState(
@@ -270,12 +272,12 @@ export default function RequestHistory() {
             className="text-2xl font-bold text-center mb-6"
             style={{ color: "#0A1D37" }}
           >
-            Requests / History
+            {ui("Requests / History")}
           </h1>
 
           <div
             role="tablist"
-            aria-label="Request categories"
+            aria-label={ui("Request categories")}
             className="flex flex-wrap gap-2 mb-6 border-b border-gray-300"
           >
             <button
@@ -291,7 +293,7 @@ export default function RequestHistory() {
                   : "border-transparent text-gray-500"
               }`}
             >
-              Business Requests
+              {ui("Business Requests")}
             </button>
 
             <button
@@ -310,7 +312,7 @@ export default function RequestHistory() {
                   : "border-transparent text-gray-500"
               }`}
             >
-              Contact Requests
+              {ui("Contact Requests")}
             </button>
           </div>
 
@@ -325,7 +327,7 @@ export default function RequestHistory() {
                   href="/account/new-business"
                   className="inline-flex items-center justify-center rounded-lg bg-turquoise px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
                 >
-                  New Business
+                  {ui("New Business")}
                 </Link>
               </div>
           <div className="w-full max-w-5xl mx-auto">
@@ -333,7 +335,7 @@ export default function RequestHistory() {
               className="text-2xl font-bold text-center mb-8"
               style={{ color: "#0A1D37" }}
             >
-              📋 My Business Requests
+              {ui("📋 My Business Requests")}
             </h1>
 
             <div
@@ -346,12 +348,12 @@ export default function RequestHistory() {
               >
                 <div className="w-full">
                   <label className="block text-sm font-medium mb-1">
-                    Business
+                    {ui("Business")}
                   </label>
 
                   <input
                     type="text"
-                    value={draftFilters.business}
+                    dir="auto" value={draftFilters.business}
                     onChange={(event) =>
                       setDraftFilters((current) => ({
                         ...current,
@@ -361,21 +363,21 @@ export default function RequestHistory() {
                     className={
                       inputClass + " w-full"
                     }
-                    placeholder="Enter business name"
+                    placeholder={ui("Enter business name")}
                   />
                 </div>
 
                 <div className="w-full">
                   <label className="block text-sm font-medium mb-1">
-                    Ticket{" "}
+                    {ui("Ticket")}{" "}
                     <span className="text-xs text-gray-400">
-                      (e.g. IC-BU0000002)
+                      {ui("(e.g. IC-BU0000002)")}
                     </span>
                   </label>
 
                   <input
                     type="text"
-                    value={draftFilters.ticket}
+                    dir="ltr" value={draftFilters.ticket}
                     onChange={(event) =>
                       setDraftFilters((current) => ({
                         ...current,
@@ -385,21 +387,21 @@ export default function RequestHistory() {
                     className={
                       inputClass + " w-full"
                     }
-                    placeholder="Ticket code"
+                    placeholder={ui("Ticket code")}
                   />
                 </div>
 
                 <div className="w-full">
                   <label className="block text-sm font-medium mb-1">
-                    Created{" "}
+                    {ui("Created")}{" "}
                     <span className="text-xs text-gray-400">
-                      (DD/MM/YYYY)
+                      {ui("(DD/MM/YYYY)")}
                     </span>
                   </label>
 
                   <input
                     type="text"
-                    value={draftFilters.created}
+                    dir="ltr" value={draftFilters.created}
                     onChange={(event) =>
                       setDraftFilters((current) => ({
                         ...current,
@@ -409,7 +411,7 @@ export default function RequestHistory() {
                     className={
                       inputClass + " w-full"
                     }
-                    placeholder="e.g. 27/10/2025"
+                    placeholder={ui("e.g. 27/10/2025")}
                   />
                 </div>
 
@@ -419,7 +421,7 @@ export default function RequestHistory() {
                     disabled={loading}
                     className="flex-1 bg-turquoise text-[#0b2149] py-2 rounded-lg font-medium hover:bg-turquoise/90 transition-all disabled:opacity-60"
                   >
-                    Search
+                    {ui("Search")}
                   </button>
 
                   <button
@@ -428,7 +430,7 @@ export default function RequestHistory() {
                     onClick={handleClear}
                     className="flex-1 bg-gray-300 text-[#0b2149] py-2 rounded-lg font-medium hover:bg-gray-400 transition-all disabled:opacity-60"
                   >
-                    Clear
+                    {ui("Clear")}
                   </button>
                 </div>
               </form>
@@ -437,13 +439,13 @@ export default function RequestHistory() {
                 rows={requests}
                 theme={theme}
                 loading={loading}
-                error={error}
-                emptyMessage={resultSummary || "No matching requests found."}
+                error={ui.feedback(error)}
+                emptyMessage={ui(resultSummary || "No matching requests found.")}
                 getRowKey={(req) => req.id}
                 columns={[
                   {
                     key: "business",
-                    label: "Business",
+                    label: ui("Business"),
                     className: "px-4 py-3 font-semibold text-turquoise",
                     render: (req) => {
                       const name = req.business_name || "—";
@@ -458,24 +460,24 @@ export default function RequestHistory() {
                   },
                   {
                     key: "type",
-                    label: "Type",
+                    label: ui("Type"),
                     className: "px-4 py-3 capitalize",
-                    render: (req) => req.request_type,
+                    render: (req) => ui.code(req.request_type),
                   },
                   {
                     key: "ticket",
-                    label: "Ticket",
+                    label: ui("Ticket"),
                     className: "px-4 py-3 font-mono",
-                    render: (req) => req.ticket_code,
+                    render: (req) => <bdi dir="ltr">{req.ticket_code}</bdi>,
                   },
                   {
                     key: "created",
-                    label: "Created",
+                    label: ui("Created"),
                     render: (req) => formatDate(req.created_at),
                   },
                   {
                     key: "status",
-                    label: "Status",
+                    label: ui("Status"),
                     render: (req) => (
                       <RequestStatusBadge
                         status={req.status}
@@ -485,12 +487,12 @@ export default function RequestHistory() {
                   },
                   {
                     key: "processed",
-                    label: "Processed",
+                    label: ui("Processed"),
                     render: (req) => formatDate(req.processed_at),
                   },
                   {
                     key: "adminNote",
-                    label: "Admin Note",
+                    label: ui("Admin Note"),
                     className:
                       "px-4 py-3 max-w-[180px] truncate " +
                       (theme === "dark"
@@ -498,20 +500,20 @@ export default function RequestHistory() {
                         : "text-gray-600"),
                     render: (req) => (
                       <span title={req.admin_note || "—"}>
-                        {req.admin_note || "—"}
+                        <bdi dir="auto">{req.admin_note || "—"}</bdi>
                       </span>
                     ),
                   },
                   {
                     key: "view",
-                    label: "View",
+                    label: ui("View"),
                     render: (req) => (
                       <button
                         type="button"
                         onClick={() => setSelectedRequest(req)}
                         className="text-turquoise font-medium hover:underline"
                       >
-                        View
+                        {ui("View")}
                       </button>
                     ),
                   },
@@ -519,19 +521,19 @@ export default function RequestHistory() {
                 renderMobileCard={(req) => (
                   <>
                     <h2 className="text-lg font-semibold text-turquoise mb-1">
-                      {req.business_name || "—"}
+                      <bdi dir="auto">{req.business_name || "—"}</bdi>
                     </h2>
 
                     <p className="text-sm mb-1 capitalize">
-                      Type: {req.request_type}
+                      {ui("Type:")} {ui.code(req.request_type)}
                     </p>
 
                     <p className="text-sm mb-1 font-mono">
-                      Ticket: {req.ticket_code}
+                      {ui("Ticket:")} <bdi dir="ltr">{req.ticket_code}</bdi>
                     </p>
 
                     <p className="text-sm mb-1">
-                      Created: {formatDate(req.created_at)}
+                      {ui("Created:")} {formatDate(req.created_at)}
                     </p>
 
                     <div className="mb-1">
@@ -542,7 +544,7 @@ export default function RequestHistory() {
                     </div>
 
                     <p className="text-sm mb-1">
-                      Processed: {formatDate(req.processed_at)}
+                      {ui("Processed:")} {formatDate(req.processed_at)}
                     </p>
 
                     <button
@@ -550,7 +552,7 @@ export default function RequestHistory() {
                       onClick={() => setSelectedRequest(req)}
                       className="text-turquoise font-medium mt-1 hover:underline"
                     >
-                      View
+                      {ui("View")}
                     </button>
                   </>
                 )}
@@ -601,45 +603,45 @@ export default function RequestHistory() {
                   setSelectedRequest(null)
                 }
                 className="absolute top-3 right-4 text-turquoise text-lg font-bold"
-                aria-label="Close request details"
+                aria-label={ui("Close request details")}
               >
                 ✖
               </button>
 
               <h2 className="text-xl font-semibold text-center mb-4">
-                📄 Request Details
+                {ui("📄 Request Details")}
               </h2>
 
               <div className="space-y-2 text-sm">
                 <p>
-                  <strong>Business:</strong>{" "}
-                  {selectedRequest.business_name || "—"}
+                  <strong>{ui("Business:")}</strong>{" "}
+                  <bdi dir="auto">{selectedRequest.business_name || "—"}</bdi>
                 </p>
 
                 <p>
-                  <strong>Type:</strong>{" "}
-                  {selectedRequest.request_type}
+                  <strong>{ui("Type:")}</strong>{" "}
+                  {ui.code(selectedRequest.request_type)}
                 </p>
 
                 <p>
-                  <strong>Ticket:</strong>{" "}
-                  {selectedRequest.ticket_code}
+                  <strong>{ui("Ticket:")}</strong>{" "}
+                  <bdi dir="ltr">{selectedRequest.ticket_code}</bdi>
                 </p>
 
                 <p>
-                  <strong>Created:</strong>{" "}
+                  <strong>{ui("Created:")}</strong>{" "}
                   {new Date(
                     selectedRequest.created_at
                   ).toLocaleString()}
                 </p>
 
                 <p>
-                  <strong>Status:</strong>{" "}
-                  {selectedRequest.status}
+                  <strong>{ui("Status:")}</strong>{" "}
+                  {ui.code(selectedRequest.status)}
                 </p>
 
                 <p>
-                  <strong>Processed:</strong>{" "}
+                  <strong>{ui("Processed:")}</strong>{" "}
                   {selectedRequest.processed_at
                     ? new Date(
                         selectedRequest.processed_at
@@ -648,12 +650,12 @@ export default function RequestHistory() {
                 </p>
 
                 <p>
-                  <strong>Admin Note:</strong>
+                  <strong>{ui("Admin Note:")}</strong>
                 </p>
 
                 <div className="p-3 border rounded-lg max-h-48 overflow-y-auto bg-white/30 text-gray-700 dark:text-gray-200">
                   {selectedRequest.admin_note ||
-                    "No note provided."}
+                    ui("No note provided.")}
                 </div>
               </div>
             </div>

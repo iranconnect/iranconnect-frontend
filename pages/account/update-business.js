@@ -1,6 +1,7 @@
 /*frontend/pages/account/update-business.js*/
 'use client';
 
+import { usePageCopy } from "../../locales/pageCopy";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import AccountLayout from "../../components/account/AccountLayout";
@@ -8,6 +9,7 @@ import BusinessWizard from "../../components/admin/BusinessWizard";
 import apiClient from "../../utils/apiClient";
 
 export default function UpdateBusinessRequest() {
+  const { ui } = usePageCopy();
 
   const router = useRouter();
 
@@ -271,7 +273,7 @@ return ( <AccountLayout>
         className="text-2xl font-semibold text-center mb-6"
         style={{ color: "#0A1D37" }}
       >
-        Update Business Request
+        {ui("Update Business Request")}
       </h2>
 
       <div>
@@ -279,7 +281,7 @@ return ( <AccountLayout>
         <div style={sectionStyle}>
 
           <h3 className="font-semibold mb-4">
-            Select Business
+            {ui("Select Business")}
           </h3>
 
           <select
@@ -309,7 +311,7 @@ return ( <AccountLayout>
             }}
           >
             <option value="">
-              Select business
+              {ui("Select business")}
             </option>
 
             {businesses.map((b) => (

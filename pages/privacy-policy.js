@@ -1,3 +1,5 @@
+import { useLanguage } from "../contexts/LanguageContext";
+import { legal } from "../locales/legal";
 // /frontend/pages/privacy-policy.js
 import { useEffect, useState } from "react";
 import DOMPurify from "isomorphic-dompurify";
@@ -8,7 +10,8 @@ import apiClient from "../utils/apiClient"; // ✅ axios حذف شد — apiClie
 const MAX_POLICY_LENGTH = 20000; // 🔐 hard safety cap
 
 export default function PrivacyPolicy() {
-  const [texts, setTexts] = useState({ en: "", fr: "", fa: "" });
+  const { lang } = useLanguage();
+  const [texts, setTexts] = useState({ en: null, fr: "", fa: null });
 
   useEffect(() => {
     let isMounted = true;
@@ -53,8 +56,8 @@ export default function PrivacyPolicy() {
 
   return (
     <>
-      <SiteHead title="Privacy Policy — IranConnect" />
-      <LegalLayout texts={texts} editorial normalizePolicy />
+      <SiteHead title={legal[lang].privacy} />
+      <LegalLayout texts={texts} editorial normalizePolicy contentLanguage={lang} />
     </>
   );
 }

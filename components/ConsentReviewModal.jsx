@@ -1,4 +1,6 @@
-import { ACTIVE_LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_SWITCHING_ENABLED, resolveLaunchLanguage } from "../utils/launchLanguage";
+import { useLanguage } from "../contexts/LanguageContext";
+import { legal } from "../locales/legal";
+import { usePageCopy } from "../locales/pageCopy";
 //frontend/components/ConsentReviewModal.jsx
 import {
   useEffect,
@@ -80,19 +82,23 @@ const TEXTS = {
   },
 };
 
-function getInitialLanguage(value) {
-  return resolveLaunchLanguage(value);
+export default function ConsentReviewModal({ onClose, onConfirmed }) {
+  const { lang, ready, isolated } = useLanguage();
+  if (!ready && !isolated) return null;
+  // A review is tied to one presentation. A new locale must start from scratch,
+  // not reuse even one render of the previous token, checkbox or viewed tabs.
+  return (
+    <ReviewSession
+      key={lang}
+      language={lang}
+      onClose={onClose}
+      onConfirmed={onConfirmed}
+    />
+  );
 }
 
-export default function ConsentReviewModal({
-  initialLanguage = DEFAULT_LANGUAGE,
-  onClose,
-  onConfirmed,
-}) {
-  const [language, setLanguage] = useState(
-    getInitialLanguage(initialLanguage)
-  );
-
+function ReviewSession({ language, onClose, onConfirmed }) {
+  const { ui, lang: interfaceLang, dir: interfaceDir } = usePageCopy();
   const [bundle, setBundle] = useState(null);
   const [activeTab, setActiveTab] = useState("terms");
   const [viewedTabs, setViewedTabs] = useState(
@@ -131,6 +137,13 @@ export default function ConsentReviewModal({
         );
 
         if (!mounted) {
+          return;
+        }
+
+        // Never relabel a different or unidentified presentation as the requested one.
+        if (response.data?.language !== language) {
+          setBundle(null);
+          setError(text.error);
           return;
         }
 
@@ -224,6 +237,9 @@ export default function ConsentReviewModal({
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"
       role="dialog"
+      lang={language}
+      dir={interfaceDir}
+      data-ic-content=""
       aria-modal="true"
       aria-labelledby="consent-review-title"
       style={{
@@ -252,7 +268,7 @@ export default function ConsentReviewModal({
               </h2>
 
               <p className="mt-1 text-sm opacity-70">
-                {text.language}
+                {text.language}: {language === "fa" ? "فارسی" : "English"}
               </p>
             </div>
 
@@ -260,38 +276,10 @@ export default function ConsentReviewModal({
               type="button"
               onClick={onClose}
               className="rounded-lg px-3 py-1 text-sm opacity-70 transition hover:opacity-100"
-              aria-label="Close"
+              aria-label={legal[language].close}
             >
               ✕
             </button>
-          </div>
-
-          <div
-            className="mt-4 flex flex-wrap gap-2"
-            style={{
-              display: LANGUAGE_SWITCHING_ENABLED
-                ? undefined
-                : "none",
-            }}
-          >
-            {ACTIVE_LANGUAGES.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setLanguage(resolveLaunchLanguage(item))}
-                className={`rounded-lg border px-3 py-2 text-sm font-medium transition ${
-                  language === item
-                    ? "border-turquoise bg-turquoise text-navy"
-                    : "border-[var(--border)]"
-                }`}
-              >
-                {item === "en"
-                  ? "English"
-                  : item === "fr"
-                  ? "Français"
-                  : "فارسی"}
-              </button>
-            ))}
           </div>
         </div>
 
@@ -335,7 +323,7 @@ export default function ConsentReviewModal({
 
           {!loading && error && (
             <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-              {error}
+              <span lang={interfaceLang} dir={interfaceDir}>{ui.feedback(error)}</span>
             </p>
           )}
 
@@ -344,7 +332,7 @@ export default function ConsentReviewModal({
               <div className="mb-4 flex flex-wrap gap-3 text-xs opacity-70">
                 <span>
                   {text.version}:{" "}
-                  <strong>
+                  <strong dir="ltr">
                     {activePolicy.version}
                   </strong>
                 </span>
@@ -363,6 +351,7 @@ export default function ConsentReviewModal({
               </div>
 
               <article
+                lang={language}
                 className="consent-policy-content prose max-w-none prose-sm"
                 dir={
                   language === "fa"

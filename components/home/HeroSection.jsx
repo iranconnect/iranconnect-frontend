@@ -1,10 +1,14 @@
 //frontend/components/home/HeroSection.jsx
 
+import { useLanguage } from "../../contexts/LanguageContext";
+import { home } from "../../locales/home";
 import SectionWrapper from "./SectionWrapper";
 import TrustStats from "./TrustStats";
 import HeroCTA from "./HeroCTA";
 
 export default function HeroSection({ stats }) {
+  const { lang } = useLanguage();
+  const t = home[lang];
   return (
     <SectionWrapper className="pt-10 md:pt-16">
       <div
@@ -40,7 +44,7 @@ export default function HeroSection({ stats }) {
           {/* Desktop Illustration */}
           <img
             src="/images/find-trusted-iranian-businesses-worldwide.webp"
-            alt="Find trusted Iranian businesses, local services, and professionals worldwide through the IranConnect global business directory"
+            alt={t.heroAlt}
             loading="eager"
             fetchPriority="high"
             className="
@@ -62,7 +66,7 @@ export default function HeroSection({ stats }) {
           {/* Mobile + Tablet Illustration */}
           <img
             src="/images/find-trusted-iranian-businesses-worldwide-mobile-version.webp"
-            alt="Find trusted Iranian businesses, local services, and professionals worldwide through the IranConnect global business directory"
+            alt={t.heroAlt}
             loading="eager"
             className="
               block
@@ -91,7 +95,7 @@ export default function HeroSection({ stats }) {
               leading-tight
             "
           >
-            Find trusted Iranian businesses worldwide
+            {t.headline}
           </h1>
 
           <p
@@ -105,9 +109,7 @@ export default function HeroSection({ stats }) {
               leading-relaxed
             "
           >
-            Discover trusted professionals, local services,
-            and Iranian-owned businesses across Europe and
-            North America.
+            {t.intro}
           </p>
 
           <div className="mt-14 flex justify-center">

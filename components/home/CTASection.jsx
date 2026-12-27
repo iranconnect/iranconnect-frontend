@@ -1,10 +1,14 @@
 // frontend/components/home/CTASection.jsx
 
+import { useLanguage } from "../../contexts/LanguageContext";
+import { home } from "../../locales/home";
 import Link from "next/link";
 import SectionWrapper from "./SectionWrapper";
 import RevealOnScroll from "../ui/RevealOnScroll";
 
 export default function CTASection({ stats }) {
+  const { lang } = useLanguage();
+  const t = home[lang];
   return (
     <SectionWrapper>
       <RevealOnScroll>
@@ -53,7 +57,7 @@ export default function CTASection({ stats }) {
 
             <img
               src="/images/iranconnect-register-business-online.webp"
-              alt="IranConnect business directory platform helping Iranian-owned businesses increase online visibility, attract customers, and grow across Europe and North America"
+              alt={t.growthAlt}
               loading="lazy"
               decoding="async"
               className="
@@ -91,7 +95,7 @@ export default function CTASection({ stats }) {
                 mb-5
               "
             >
-              🚀 Business Growth
+              {t.growth}
             </span>
 
             <h2
@@ -105,7 +109,7 @@ export default function CTASection({ stats }) {
                 mb-5
               "
             >
-              Ready to Reach More Customers?
+              {t.ready}
             </h2>
 
             <p
@@ -117,8 +121,7 @@ export default function CTASection({ stats }) {
                 mb-8
               "
             >
-              Introduce your business to people looking for
-              Iranian-owned businesses and professional services.
+              {t.pitch}
             </p>
 
             <div
@@ -132,9 +135,9 @@ export default function CTASection({ stats }) {
               "
             >
               {[
-                { label: "Businesses", value: stats?.businesses },
-                { label: "Categories", value: stats?.categories },
-                { label: "Cities", value: stats?.cities },
+                { label: t.businesses, value: stats?.businesses },
+                { label: t.categories, value: stats?.categories },
+                { label: t.cities, value: stats?.cities },
               ]
                 .filter(
                   (item) =>
@@ -165,7 +168,7 @@ export default function CTASection({ stats }) {
                 py-4
               "
             >
-              Add Your Business
+              {t.add}
             </Link>
           </div>
         </div>

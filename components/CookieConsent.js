@@ -1,4 +1,5 @@
-import { ACTIVE_LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_SWITCHING_ENABLED, resolveLaunchLanguage } from "../utils/launchLanguage";
+import { useLanguage } from "../contexts/LanguageContext";
+import { bannerCopy } from "../locales/legal";
 // frontend/components/CookieConsent.js
 import { useEffect, useState } from "react";
 import CookieSettingsModal from "./CookieSettingsModal";
@@ -27,22 +28,17 @@ export default function CookieConsent({
   const { status } = useAuthSession();
   const [visible, setVisible] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
-  const [lang, setLang] = useState(DEFAULT_LANGUAGE);
-  const [texts, setTexts] = useState(null);
+  const { lang, dir, ready } = useLanguage();
+  const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
-
-  /* 🌍 Detect language */
-  useEffect(() => {
-    const stored =
-      localStorage.getItem("iran_lang") ||
-      document.documentElement.getAttribute("lang") ||
-      "en";
-    setLang(resolveLaunchLanguage(stored));
-  }, []);
 
   /* 📄 Load cookie banner texts */
   useEffect(() => {
-    if (!lang) return;
+    if (!ready) return;
+    let current = true;
+    function publish(data) {
+      if (current) setResult({ lang, data });
+    }
 
     apiClient
       .get("/policies/cookie_banner", {
@@ -52,13 +48,14 @@ export default function CookieConsent({
       .then((res) => {
         try {
           const data = JSON.parse(res.data.content);
-          setTexts(data);
+          publish(data);
         } catch {
-          setTexts(null);
+          publish(null);
         }
       })
-      .catch(() => setTexts(null));
-  }, [lang]);
+      .catch(() => publish(null));
+    return () => { current = false; };
+  }, [lang, ready]);
 
   /* 🔍 Show banner only if no consent cookie exists
      ✅ FIX: after logout banner must NOT reappear
@@ -127,22 +124,12 @@ export default function CookieConsent({
 
 
   if (!visible) return null;
-  const t =
-    texts ||
-    ({
-      title: "Cookies",
-      desc: "You can manage your cookie preferences.",
-      accept: "Accept",
-      reject: "Reject",
-      manage: "Manage",
-    });
-
+  const t = bannerCopy(result, lang);
 
   return (
     <>
       {showSettings && (
         <CookieSettingsModal
-          lang={lang}
           onClose={() => setShowSettings(false)}
         />
       )}
@@ -150,7 +137,10 @@ export default function CookieConsent({
       <div
         className="fixed bottom-4 left-1/2 transform -translate-x-1/2 w-[90%] md:w-[600px]
                    bg-white border border-gray-200 shadow-lg rounded-2xl p-5 z-50 text-[#0a1a44]"
-        style={{ direction: lang === "fa" ? "rtl" : "ltr" }}
+        lang={lang}
+        dir={dir}
+        data-ic-content=""
+        style={{ direction: dir }}
       >
         <div className="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
           <div className="flex-1">
@@ -158,7 +148,7 @@ export default function CookieConsent({
             <p className="text-sm mt-1">{t.desc}</p>
           </div>
 
-          <div className="flex gap-2 flex-row">
+          <div className="flex flex-wrap gap-2 flex-row">
             <button
               onClick={() => handleChoice("accepted")}
               disabled={loading}
@@ -182,34 +172,6 @@ export default function CookieConsent({
               {t.manage}
             </button>
           </div>
-        </div>
-
-        <div
-          className="flex justify-center mt-3 gap-2"
-          style={{
-            direction: "ltr",
-            display: LANGUAGE_SWITCHING_ENABLED
-              ? undefined
-              : "none",
-          }}
-        >
-          {ACTIVE_LANGUAGES.map((l) => (
-            <button
-              key={l}
-              onClick={() => setLang(resolveLaunchLanguage(l))}
-              className={`text-xs px-2 py-1 rounded-md transition-all ${
-                lang === l
-                  ? "bg-[#0a1a44] text-white"
-                  : "bg-gray-100 text-[#0a1a44]"
-              }`}
-            >
-              {l === "en"
-                ? "English"
-                : l === "fr"
-                ? "Français"
-                : "فارسی"}
-            </button>
-          ))}
         </div>
       </div>
     </>

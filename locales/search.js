@@ -1,0 +1,76 @@
+export const search = {
+  "en": {
+    "country": "Country",
+    "city": "City",
+    "category": "Category",
+    "subcategory": "Subcategory",
+    "search": "Search",
+    "loading": "Loading...",
+    "byName": "Search by name or address",
+    "headline": "Search Iranian Businesses & Professionals — IranConnect",
+    "loadingCities": "Loading cities...",
+    "clear": "Clear",
+    "empty": "No results found.",
+    "adjust": "Try adjusting your search filters.",
+    "more": "Load more",
+    "unavailable": "(Unavailable)",
+    "long": "Search text must not exceed 100 characters.",
+    "busy": "Too many search requests. Please wait a moment and try again.",
+    "timeout": "The search timed out. Please try again.",
+    "loadError": "Unable to load search results. Please try again."
+  },
+  "fa": {
+    "country": "کشور",
+    "city": "شهر",
+    "category": "دسته‌بندی",
+    "subcategory": "زیردسته",
+    "search": "جستجو",
+    "loading": "در حال بارگذاری…",
+    "byName": "جستجو بر اساس نام یا نشانی",
+    "headline": "جستجوی کسب‌وکارها و متخصصان ایرانی — ایران‌کانکت",
+    "loadingCities": "در حال بارگذاری شهرها…",
+    "clear": "پاک کردن",
+    "empty": "نتیجه‌ای پیدا نشد.",
+    "adjust": "فیلترهای جستجو را تغییر دهید و دوباره امتحان کنید.",
+    "more": "نمایش موارد بیشتر",
+    "unavailable": "(در دسترس نیست)",
+    "long": "عبارت جستجو نباید بیشتر از ۱۰۰ نویسه باشد.",
+    "busy": "تعداد جستجوها زیاد است. کمی صبر کنید و دوباره تلاش کنید.",
+    "timeout": "زمان جستجو به پایان رسید. لطفاً دوباره تلاش کنید.",
+    "loadError": "نتایج جستجو بارگذاری نشد. لطفاً دوباره تلاش کنید."
+  }
+};
+
+// Keep French copy dormant. Only the UI policy selects the displayed labels.
+export const searchSort = {
+  en: [
+    "Sort by",
+    "Newest first",
+    "Oldest first",
+    "Verified first",
+    "Highest rated",
+    "Most reviewed",
+    "Name A–Z",
+    "Name Z–A",
+  ],
+  fr: [
+    "Trier par",
+    "Plus récents",
+    "Plus anciens",
+    "Vérifiés en priorité",
+    "Mieux notés",
+    "Plus d’avis",
+    "Nom A–Z",
+    "Nom Z–A",
+  ],
+  fa: [
+    "مرتب‌سازی بر اساس",
+    "جدیدترین‌ها",
+    "قدیمی‌ترین‌ها",
+    "تأییدشده‌ها در اولویت",
+    "بالاترین امتیاز",
+    "بیشترین تعداد نظرات",
+    "نام، صعودی",
+    "نام، نزولی",
+  ],
+};

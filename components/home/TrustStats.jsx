@@ -1,17 +1,21 @@
 //frontend/components/home/TrustStats.jsx
+import { useLanguage } from "../../contexts/LanguageContext";
+import { home } from "../../locales/home";
 export default function TrustStats({ stats }) {
+  const { lang } = useLanguage();
+  const t = home[lang];
   const statItems = [
     {
       value: stats?.businesses,
-      label: "Businesses",
+      label: t.businesses,
     },
     {
       value: stats?.categories,
-      label: "Categories",
+      label: t.categories,
     },
     {
       value: stats?.cities,
-      label: "Cities",
+      label: t.cities,
     },
   ];
 

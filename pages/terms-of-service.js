@@ -1,3 +1,5 @@
+import { useLanguage } from "../contexts/LanguageContext";
+import { legal } from "../locales/legal";
 // frontend/pages/terms-of-service.js
 import { useEffect, useState } from "react";
 import DOMPurify from "isomorphic-dompurify";
@@ -8,7 +10,8 @@ import apiClient from "../utils/apiClient"; // ✅ apiClient استفاده می
 const MAX_POLICY_LENGTH = 20000; // 🔐 hard safety cap
 
 export default function TermsOfService() {
-  const [texts, setTexts] = useState({ en: "", fr: "", fa: "" });
+  const { lang } = useLanguage();
+  const [texts, setTexts] = useState({ en: null, fr: "", fa: null });
 
   useEffect(() => {
     let isMounted = true;
@@ -53,8 +56,8 @@ export default function TermsOfService() {
 
   return (
     <>
-      <SiteHead title="Terms of Service — IranConnect" />
-      <LegalLayout texts={texts} editorial normalizePolicy />
+      <SiteHead title={legal[lang].terms} />
+      <LegalLayout texts={texts} editorial normalizePolicy contentLanguage={lang} />
     </>
   );
 }

@@ -1,4 +1,5 @@
 // frontend/components/BusinessClaim.jsx
+import { usePageCopy } from "../../locales/pageCopy";
 import ClaimBusinessWidget from "../ClaimBusinessWidget";
 
 export default function BusinessClaim({
@@ -6,6 +7,7 @@ export default function BusinessClaim({
   isLoggedIn,
   isAdminView,
 }) {
+  const { ui } = usePageCopy();
   if (!biz) {
     return null;
   }
@@ -20,26 +22,24 @@ export default function BusinessClaim({
         <div
           className="text-3xl"
           role="img"
-          aria-label="Verified business owner"
+          aria-label={ui("Verified business owner")}
         >
           🎖️
         </div>
 
         <h2 className="text-lg font-semibold text-turquoise">
-          Verified Business
+          {ui("Verified Business")}
         </h2>
 
         <p className="mx-auto max-w-xl text-sm text-[var(--text)]">
-          This business has been verified by its owner.
-          If you are the rightful owner and believe this verification
-          is incorrect, please contact IranConnect support.
+          {ui("This business has been verified by its owner. If you are the rightful owner and believe this verification is incorrect, please contact IranConnect support.")}
         </p>
 
         <a
           href="/contact"
           className="mt-2 inline-block text-sm text-turquoise hover:underline"
         >
-          Contact Support
+          {ui("Contact Support")}
         </a>
       </section>
     );
@@ -56,11 +56,11 @@ export default function BusinessClaim({
           }}
           className="btn-primary inline-block px-6 py-3"
         >
-          Claim this business
+          {ui("Claim this business")}
         </button>
 
         <p className="mt-2 text-sm opacity-70">
-          Sign in to start a business claim.
+          {ui("Sign in to start a business claim.")}
         </p>
       </section>
     );

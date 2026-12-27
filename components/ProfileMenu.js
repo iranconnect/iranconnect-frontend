@@ -1,6 +1,8 @@
 // frontend/components/ProfileMenu.js
 'use client';
 
+import { useLanguage } from "../contexts/LanguageContext";
+import { shared } from "../locales/shared";
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -22,6 +24,8 @@ export default function ProfileMenu({
   hasRequests,
   hasBusiness,
 }) {
+  const { lang, dir } = useLanguage();
+  const t = shared[lang];
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const buttonRef = useRef(null);
@@ -102,7 +106,7 @@ export default function ProfileMenu({
         ref={buttonRef}
         type="button"
         onClick={() => setMenuOpen((value) => !value)}
-        aria-label="Profile menu"
+        aria-label={t.profileMenu}
         aria-expanded={menuOpen}
         aria-controls="desktop-profile-navigation"
         className="flex items-center justify-center w-9 h-9 rounded-full bg-[var(--card-bg)] shadow-[4px_4px_8px_var(--shadow-dark),-4px_-4px_8px_var(--shadow-light)] hover:scale-[1.05] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 transition"
@@ -117,7 +121,8 @@ export default function ProfileMenu({
       {/* PLR-14: Animated desktop profile navigation */}
       <nav
         id="desktop-profile-navigation"
-        aria-label="Account navigation"
+        dir={dir} lang={lang} data-ic-content=""
+        aria-label={t.accountNav}
         aria-hidden={!menuOpen}
         ref={(node) => {
           node?.toggleAttribute('inert', !menuOpen);
@@ -144,11 +149,11 @@ export default function ProfileMenu({
 
             <div className="min-w-0 flex-1">
               <div className="text-sm font-semibold">
-                My Account
+                {t.account}
               </div>
 
               {email && (
-                <div className="truncate text-xs text-turquoise">
+                <div dir="ltr" className="truncate text-xs text-turquoise">
                   {email}
                 </div>
               )}
@@ -156,7 +161,7 @@ export default function ProfileMenu({
 
             <ChevronRight
               size={18}
-              className="shrink-0"
+              className={lang === "fa" ? "shrink-0 -scale-x-100" : "shrink-0"}
               aria-hidden="true"
             />
           </Link>
@@ -171,7 +176,7 @@ export default function ProfileMenu({
               className={rowClass}
             >
               <History size={18} aria-hidden="true" />
-              <span>Requests / History</span>
+              <span>{t.history}</span>
             </Link>
           )}
 
@@ -183,7 +188,7 @@ export default function ProfileMenu({
               className={`${rowClass} font-medium`}
             >
               <Building2 size={18} aria-hidden="true" />
-              <span>Business Management</span>
+              <span>{t.manage}</span>
             </Link>
           )}
 
@@ -199,7 +204,7 @@ export default function ProfileMenu({
               className={rowClass}
             >
               <LayoutDashboard size={18} aria-hidden="true" />
-              <span>Admin Dashboard</span>
+              <span>{t.admin}</span>
             </Link>
           )}
 
@@ -210,7 +215,7 @@ export default function ProfileMenu({
             className={rowClass}
           >
             <LockKeyhole size={18} aria-hidden="true" />
-            <span>Change Password</span>
+            <span>{t.password}</span>
           </Link>
 
           <button
@@ -219,7 +224,7 @@ export default function ProfileMenu({
             className="flex w-full min-h-[44px] items-center gap-3 rounded-lg px-2 text-sm text-red-500 hover:text-red-600 hover:bg-[var(--card-bg)] focus-visible:outline focus-visible:outline-2 transition-colors"
           >
             <LogOut size={18} aria-hidden="true" />
-            <span>Logout</span>
+            <span>{t.logout}</span>
           </button>
 
         </div>

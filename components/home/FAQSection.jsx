@@ -1,3 +1,5 @@
+import { useLanguage } from "../../contexts/LanguageContext";
+import { home } from "../../locales/home";
 import Head from "next/head";
 import { useState } from "react";
 
@@ -5,63 +7,10 @@ import SectionWrapper from "./SectionWrapper";
 import SectionTitle from "./SectionTitle";
 import RevealOnScroll from "../ui/RevealOnScroll";
 
-const faqItems = [
-  {
-    question: "What is IranConnect?",
-    answer:
-      "IranConnect is a directory designed to help people discover Iranian-owned businesses and Iranian professionals across different cities and service categories.",
-  },
-  {
-    question: "How can I find Iranian businesses near me?",
-    answer:
-      "Use IranConnect search filters to explore businesses by country, city, category, subcategory, or keyword and find relevant services in your area.",
-  },
-  {
-    question:
-      "What types of businesses and professionals can I find on IranConnect?",
-    answer:
-      "IranConnect covers a growing range of categories, including professional services, healthcare, legal services, beauty and wellness, home services, restaurants, and other local businesses.",
-  },
-  {
-    question: "Which countries and cities does IranConnect cover?",
-    answer:
-      "IranConnect is built to support Iranian communities across multiple cities in Europe and North America, with additional locations and businesses added as the directory grows.",
-  },
-  {
-    question: "Is it free to search for businesses on IranConnect?",
-    answer:
-      "Yes. Visitors can search and explore public business profiles on IranConnect without paying a search fee.",
-  },
-  {
-    question: "How can I add my business to IranConnect?",
-    answer:
-      "Business owners and professionals can use the Add Your Business process to submit their information for inclusion in the IranConnect directory.",
-  },
-  {
-    question: "Can I claim an existing business profile?",
-    answer:
-      "Yes. If a business profile already exists on IranConnect, the eligible business owner can use the claim process to request ownership verification.",
-  },
-  {
-    question:
-      "How can I update my business information on IranConnect?",
-    answer:
-      "Verified business owners can use their account workflow to request updates to business information and keep their profile accurate and current.",
-  },
-  {
-    question: "How are reviews handled on IranConnect?",
-    answer:
-      "Reviews are subject to IranConnect's review and moderation workflow before approved reviews are shown publicly on business profiles.",
-  },
-  {
-    question:
-      "How can IranConnect help my business reach more customers?",
-    answer:
-      "A complete IranConnect profile can make it easier for people searching for Iranian businesses and professionals to discover your services, location, contact information, and other useful business details.",
-  },
-];
-
 export default function FAQSection() {
+  const { lang } = useLanguage();
+  const t = home[lang];
+  const faqItems = t.faq;
   const [openIndex, setOpenIndex] =
     useState(null);
 
@@ -100,8 +49,8 @@ export default function FAQSection() {
       <SectionWrapper id="faq">
         <RevealOnScroll>
           <SectionTitle
-            title="Frequently Asked Questions"
-            subtitle="Find quick answers about discovering, adding, claiming, and managing businesses on IranConnect."
+            title={t.faqTitle}
+            subtitle={t.faqIntro}
             center
           />
         </RevealOnScroll>
@@ -125,7 +74,7 @@ export default function FAQSection() {
 
             return (
               <RevealOnScroll
-                key={item.question}
+                key={index}
                 delayMs={Math.min(
                   (index % 4) * 45,
                   135
@@ -156,7 +105,7 @@ export default function FAQSection() {
                         py-5
                         md:px-6
                         md:py-6
-                        text-left
+                        [text-align:start]
                       "
                     >
                       <span

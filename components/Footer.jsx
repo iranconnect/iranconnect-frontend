@@ -1,7 +1,8 @@
 // components/Footer.jsx
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useLanguage } from "../contexts/LanguageContext";
+import { footer } from "../locales/footer";
 import Link from 'next/link';
 import {
   Instagram,
@@ -11,60 +12,6 @@ import {
   Linkedin,
   ChevronDown,
 } from 'lucide-react';
-
-const FOOTER_TEXT = {
-  en: {
-    description:
-      'IranConnect is an online directory of Iranian businesses and professional services, providing information across various categories and locations to help users discover businesses within Iranian communities in Europe and beyond.',
-    explore: 'Explore',
-    search: 'Explore Businesses',
-    categories: 'Browse Categories',
-    cities: 'Popular Cities',
-    addBusiness: 'Add Your Business',
-    about: 'About Us',
-    faq: 'FAQ',
-    legal: 'Legal',
-    privacy: 'Privacy Policy',
-    terms: 'Terms of Service',
-    cookies: 'Cookies Policy',
-    copyright: 'All rights reserved',
-    cookieSettings: 'Change cookie settings',
-  },
-  fr: {
-    description:
-      "Aider les Iraniens à l’étranger à trouver des professionnels et à rester en contact avec leur communauté.",
-    explore: 'Explorer',
-    search: 'Explorer les entreprises',
-    categories: 'Parcourir les catégories',
-    cities: 'Villes populaires',
-    addBusiness: 'Ajouter votre entreprise',
-    about: 'À propos',
-    faq: 'FAQ',
-    legal: 'Mentions légales',
-    privacy: 'Politique de confidentialité',
-    terms: "Conditions d’utilisation",
-    cookies: 'Politique de cookies',
-    copyright: 'Tous droits réservés',
-    cookieSettings: 'Modifier les cookies',
-  },
-  fa: {
-    description:
-      'کمک به ایرانیان خارج از کشور برای یافتن متخصصان و ارتباط با جامعه ایرانی.',
-    explore: 'جستجو و کشف',
-    search: 'جستجوی کسب‌وکارها',
-    categories: 'مرور دسته‌بندی‌ها',
-    cities: 'شهرهای محبوب',
-    addBusiness: 'ثبت کسب‌وکار شما',
-    about: 'درباره ما',
-    faq: 'سؤالات متداول',
-    legal: 'اطلاعات حقوقی',
-    privacy: 'سیاست حفظ حریم خصوصی',
-    terms: 'شرایط استفاده',
-    cookies: 'سیاست کوکی‌ها',
-    copyright: 'تمام حقوق محفوظ است',
-    cookieSettings: 'تغییر تنظیمات کوکی‌ها',
-  },
-};
 
 const SOCIAL_LINKS = [
   {
@@ -132,36 +79,8 @@ function FooterGroup({ title, links }) {
 }
 
 export default function Footer() {
-  const [lang, setLang] = useState('en');
-
-  useEffect(() => {
-    const root = document.documentElement;
-
-    function syncLanguage() {
-      const value = (root.getAttribute('lang') || 'en')
-        .toLowerCase()
-        .split('-')[0];
-
-      setLang(
-        Object.prototype.hasOwnProperty.call(FOOTER_TEXT, value)
-          ? value
-          : 'en'
-      );
-    }
-
-    syncLanguage();
-
-    const observer = new MutationObserver(syncLanguage);
-
-    observer.observe(root, {
-      attributes: true,
-      attributeFilter: ['lang'],
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  const t = FOOTER_TEXT[lang];
+  const { lang, dir } = useLanguage();
+  const t = footer[lang];
 
   const groups = [
     {
@@ -195,7 +114,7 @@ export default function Footer() {
       className="site-footer"
       style={{ paddingInline: 0 }}
       lang={lang}
-      dir={lang === 'fa' ? 'rtl' : 'ltr'}
+      dir={dir}
     >
       <div className="ic-footer-inner mx-auto w-full max-w-5xl px-4 md:px-2">
         <div className="ic-footer-grid">

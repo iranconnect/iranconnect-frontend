@@ -1,4 +1,5 @@
 //frontend/pages/auth/forgot.js
+import { usePageCopy } from "../../locales/pageCopy";
 import { useState, useEffect } from "react";
 import apiClient from "../../utils/apiClient"; // ← اضافه شد
 import Head from "next/head";
@@ -7,13 +8,13 @@ import Footer from "../../components/Footer";
 import ReCAPTCHA from "react-google-recaptcha";
 
 export default function ForgotPassword() {
+  const { ui, lang, dir } = usePageCopy();
   const [email, setEmail] = useState("");
   const [msg, setMsg] = useState("");
   const [msgType, setMsgType] = useState("info");
   const [loading, setLoading] = useState(false);
   const [captchaToken, setCaptchaToken] = useState(null);
   const [theme, setTheme] = useState("light");
-  const [lang, setLang] = useState("en");
 
   // 🌓 تم دینامیک هماهنگ با Header
   useEffect(() => {
@@ -82,12 +83,12 @@ export default function ForgotPassword() {
       }}
     >
       <Head>
-        <title>Forgot Password — IranConnect</title>
+        <title>{ui("Forgot Password — IranConnect")}</title>
         <meta name="robots" content="noindex,nofollow" />
       </Head>
       <Header />
 
-      <main
+      <main lang={lang} dir={dir}
         style={{
           flex: 1,
           display: "flex",
@@ -112,16 +113,16 @@ export default function ForgotPassword() {
           }}
         >
           <h1 className="text-2xl font-semibold text-center mb-6">
-            Reset your password 🔑
+            {ui("Reset your password 🔑")}
           </h1>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            <label htmlFor="forgot-email" className="sr-only">Email address</label>
+            <label htmlFor="forgot-email" className="sr-only">{ui("Email address")}</label>
             <input
-              id="forgot-email"
+              dir="ltr" id="forgot-email"
               type="email"
               required
-              placeholder="Email address"
+              placeholder={ui("Email address")}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full p-3 rounded-lg border border-gray-300 bg-[#f5f7fa] text-gray-900 shadow-inner focus:outline-none focus:ring-2 focus:ring-turquoise"
@@ -140,7 +141,7 @@ export default function ForgotPassword() {
               disabled={loading}
               className="w-full bg-turquoise text-navy py-2 rounded-lg font-medium shadow-md hover:bg-turquoise/90 transition-all duration-200"
             >
-              {loading ? "Sending..." : "Send Reset Link"}
+              {loading ? ui("Sending...") : ui("Send Reset Link")}
             </button>
           </form>
 
@@ -158,27 +159,19 @@ export default function ForgotPassword() {
                     : "#333",
               }}
             >
-              {msg}
+              {ui.feedback(msg)}
             </p>
           )}
 
           {/* لینک ورود */}
           <div className="mt-6 text-center text-sm text-white-600">
             <p>
-              {lang === "fa"
-                ? "قبلاً حساب کاربری دارید؟"
-                : lang === "fr"
-                ? "Vous avez déjà un compte ?"
-                : "Already have an account?"}{" "}
+              {ui("Already have an account?")}{" "}
               <a
                 href="/auth/login"
                 className="text-accent-on-light font-medium hover:underline"
               >
-                {lang === "fa"
-                  ? "ورود"
-                  : lang === "fr"
-                  ? "Connexion"
-                  : "Login"}
+                {ui("Login")}
               </a>
             </p>
           </div>

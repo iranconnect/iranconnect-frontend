@@ -1,4 +1,6 @@
 //frontend/components/home/PopularCities.jsx
+import { useLanguage } from "../../contexts/LanguageContext";
+import { home } from "../../locales/home";
 import SectionWrapper from "./SectionWrapper";
 import SectionTitle from "./SectionTitle";
 import CityCard from "./CityCard";
@@ -7,12 +9,14 @@ import RevealOnScroll from "../ui/RevealOnScroll";
 import popularCities from "../../data/popularCities";
 
 export default function PopularCities({ cityCounts = {} }) {
+  const { lang } = useLanguage();
+  const t = home[lang];
   return (
     <SectionWrapper id="popular-cities">
       <RevealOnScroll>
         <SectionTitle
-          title="Popular Cities"
-          subtitle="Explore Iranian businesses and professionals in major cities worldwide."
+          title={t.popular}
+          subtitle={t.cityIntro}
           center
         />
       </RevealOnScroll>
@@ -35,6 +39,7 @@ export default function PopularCities({ cityCounts = {} }) {
           >
             <CityCard
               {...item}
+              display={t.places?.[item.slug]}
               businesses={cityCounts[item.slug]}
             />
           </RevealOnScroll>

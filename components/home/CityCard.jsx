@@ -1,5 +1,7 @@
 //frontend/components/home/CityCard.jsx
 
+import { useLanguage } from "../../contexts/LanguageContext";
+import { home } from "../../locales/home";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -10,7 +12,10 @@ export default function CityCard({
   businesses,
   image,
   imageAlt,
+  display,
 }) {
+  const { lang } = useLanguage();
+  const t = home[lang];
   return (
     <Link
       href={{
@@ -52,7 +57,7 @@ export default function CityCard({
                 transition-colors
               "
             >
-              {city}
+              {display?.city ?? city}
             </h3>
 
             <p
@@ -63,7 +68,7 @@ export default function CityCard({
                 opacity-70
               "
             >
-              {country}
+              {display?.country ?? country}
             </p>
 
             <div
@@ -76,11 +81,7 @@ export default function CityCard({
             >
               {Number.isInteger(businesses) &&
               businesses >= 0
-                ? `${businesses} ${
-                    businesses === 1
-                      ? "business"
-                      : "businesses"
-                  }`
+                ? t.count(businesses)
                 : null}
             </div>
           </div>
@@ -98,7 +99,7 @@ export default function CityCard({
           >
             <Image
               src={image}
-              alt={imageAlt}
+              alt={display?.alt ?? imageAlt}
               fill
               unoptimized
               sizes="160px"

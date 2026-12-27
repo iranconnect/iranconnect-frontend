@@ -1,4 +1,5 @@
 //components/admin/DuplicateModal.jsx
+import { useWizardCopy } from "../../locales/wizardCopy";
 import Link from "next/link";
 
 export default function DuplicateModal({
@@ -7,6 +8,7 @@ export default function DuplicateModal({
   onForce,
   mode = "admin-create",
 }) {
+  const wc = useWizardCopy();
   const matches = Array.isArray(data?.matches)
     ? data.matches
     : [];
@@ -26,12 +28,11 @@ export default function DuplicateModal({
         "
       >
         <h3 className="mb-2 text-lg font-semibold">
-          Possible duplicate business
+          {wc("Possible duplicate business")}
         </h3>
 
         <p className="mb-5 text-sm opacity-75">
-          A business with similar details already exists. Review it before
-          continuing.
+          {wc("A business with similar details already exists. Review it before continuing.")}
         </p>
 
         <div className="space-y-3">
@@ -44,7 +45,7 @@ export default function DuplicateModal({
               "
             >
               <p className="font-semibold">
-                {business.name || "Unnamed business"}
+                {business.name || wc("Unnamed business")}
                 {business.city ? ` — ${business.city}` : ""}
               </p>
 
@@ -55,11 +56,11 @@ export default function DuplicateModal({
                   rel="noopener noreferrer"
                   className="mt-2 inline-block text-sm font-medium text-turquoise hover:underline"
                 >
-                  Open existing profile
+                  {wc("Open existing profile")}
                 </Link>
               ) : (
                 <p className="mt-2 text-sm text-red-500">
-                  Existing profile link is unavailable.
+                  {wc("Existing profile link is unavailable.")}
                 </p>
               )}
             </div>
@@ -76,7 +77,7 @@ export default function DuplicateModal({
               text-[var(--text)] transition hover:opacity-80
             "
           >
-            Cancel
+            {wc("Cancel")}
           </button>
 
           <button
@@ -87,7 +88,7 @@ export default function DuplicateModal({
               text-white transition hover:bg-red-700
             "
           >
-            {forceLabel}
+            {wc(forceLabel)}
           </button>
         </div>
       </div>

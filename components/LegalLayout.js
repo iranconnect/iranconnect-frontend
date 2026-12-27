@@ -1,13 +1,16 @@
-import { DEFAULT_LANGUAGE, LANGUAGE_SWITCHING_ENABLED, resolveLaunchLanguage } from "../utils/launchLanguage";
+import { DEFAULT_LANGUAGE } from "../utils/launchLanguage";
 // components/LegalLayout.js
-import { useEffect, useRef, useState } from "react";
-import LanguageToggle from "./LanguageToggle";
+import { useEffect, useRef } from "react";
+import { policyView, legal } from "../locales/legal";
 import Header from "./Header";
 import Footer from "./Footer";
 import styles from "../styles/legalContent.module.css";
 
-export default function LegalLayout({ texts, editorial = false, normalizePolicy = false }) {
-  const [lang, setLang] = useState(DEFAULT_LANGUAGE);
+export default function LegalLayout({ texts, editorial = false, normalizePolicy = false, contentLanguage }) {
+  const requested = contentLanguage === "fa" ? "fa" : "en";
+  const { lang, notice } = normalizePolicy
+    ? policyView(texts, requested)
+    : { lang: requested === "fa" && texts?.fa ? "fa" : "en", notice: null };
 
   const contentRef = useRef(null);
 
@@ -69,20 +72,18 @@ export default function LegalLayout({ texts, editorial = false, normalizePolicy 
       <Header />
 
       <main
+        lang={lang}
+        dir={lang === "fa" ? "rtl" : "ltr"}
         className={editorial ? `flex-grow w-full max-w-5xl mx-auto px-4 md:px-2 pt-8 pb-20 ${styles.main}` : "flex-grow w-full max-w-5xl mx-auto px-4 md:px-2 pt-10 pb-32"}
         style={{
           direction: lang === "fa" ? "rtl" : "ltr",
           textAlign: editorial ? "start" : "justify",
         }}
       >
-        {LANGUAGE_SWITCHING_ENABLED && (
-          <div className={editorial ? styles.languageBar : undefined}>
-            <LanguageToggle
-              onChange={(value) =>
-                setLang(resolveLaunchLanguage(value))
-              }
-            />
-          </div>
+        {notice && (
+          <p role="status" lang={requested} dir={requested === "fa" ? "rtl" : "ltr"}>
+            {legal[requested][notice]}
+          </p>
         )}
         {editorial ? <div className={styles.cardStartMarker} aria-hidden="true" /> : null}
 

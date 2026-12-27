@@ -1,8 +1,11 @@
+import { useLanguage } from "../contexts/LanguageContext";
+import { legal } from "../locales/legal";
 //frontend/components/ConsentModal.js
 import { useState, useEffect } from "react";
 import apiClient from "../utils/apiClient";
 
-export default function ConsentModal({ userId, lang = "en", onClose }) {
+export default function ConsentModal({ onClose }) {
+  const { lang, dir } = useLanguage();
   const [checked, setChecked] = useState(false);
   const [loading, setLoading] = useState(false);
   const [theme, setTheme] = useState("light");
@@ -50,6 +53,7 @@ export default function ConsentModal({ userId, lang = "en", onClose }) {
   };
 
   const t = texts[lang] || texts.en;
+  const copy = legal[lang];
 
   /* ----------------------------------------------------
      🧩 Submit user consent (HttpOnly session)
@@ -86,7 +90,7 @@ export default function ConsentModal({ userId, lang = "en", onClose }) {
       if (status === 403) {
         alert(
           err.response?.data?.error ||
-            "You do not have permission to complete this action."
+            copy.denied
         );
         return;
       }
@@ -95,12 +99,12 @@ export default function ConsentModal({ userId, lang = "en", onClose }) {
         status === 401 ||
         msg.toLowerCase().includes("expired")
       ) {
-        alert("⚠️ Session expired. Please log in again.");
+        alert(copy.expired);
         window.location.replace("/auth/login");
         return;
       }
   
-      alert("❌ Error saving consent. Please try again.");
+      alert(copy.saveError);
     } finally {
       setLoading(false);
     }
@@ -117,6 +121,9 @@ export default function ConsentModal({ userId, lang = "en", onClose }) {
   return (
     <div
       className="fixed inset-0 flex items-center justify-center z-50"
+      lang={lang}
+      dir={dir}
+      data-ic-content=""
       onClick={blockClose}
       style={{
         background:
@@ -149,7 +156,7 @@ export default function ConsentModal({ userId, lang = "en", onClose }) {
             rel="noopener noreferrer"
             className="text-turquoise underline mx-1"
           >
-            Privacy Policy
+            {lang === "fa" ? copy.links.privacy : "Privacy Policy"}
           </a>
           •
           <a
@@ -158,7 +165,7 @@ export default function ConsentModal({ userId, lang = "en", onClose }) {
             rel="noopener noreferrer"
             className="text-turquoise underline mx-1"
           >
-            Terms of Service
+            {lang === "fa" ? copy.links.terms : "Terms of Service"}
           </a>
           •
           <a
@@ -167,7 +174,7 @@ export default function ConsentModal({ userId, lang = "en", onClose }) {
             rel="noopener noreferrer"
             className="text-turquoise underline mx-1"
           >
-            Cookies
+            {lang === "fa" ? copy.links.cookies : "Cookies"}
           </a>
         </div>
 

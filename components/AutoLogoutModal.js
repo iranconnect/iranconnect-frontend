@@ -1,6 +1,8 @@
 // frontend/components/AutoLogoutModal.js
 'use client';
 
+import { useLanguage } from "../contexts/LanguageContext";
+import { shared } from "../locales/shared";
 import { useEffect, useState, useRef, useCallback } from 'react';
 
 /**
@@ -18,6 +20,8 @@ export default function AutoLogoutModal({
   onLogout,
   warningTime = 30000, // ms
 }) {
+  const { lang, dir } = useLanguage();
+  const t = shared[lang];
   const [secondsLeft, setSecondsLeft] = useState(warningTime / 1000);
 
   const intervalRef = useRef(null);
@@ -85,7 +89,9 @@ export default function AutoLogoutModal({
   return (
     <div
       className="fixed inset-0 bg-black/60 flex items-center justify-center z-[9999]"
+      data-ic-content="" lang={lang} dir={dir}
       role="dialog"
+      aria-label={t.stillHere}
       aria-modal="true"
     >
       <div
@@ -93,15 +99,15 @@ export default function AutoLogoutModal({
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="text-xl font-bold mb-3 text-[#0A1D37] dark:text-white">
-          Are you still there?
+          {t.stillHere}
         </h2>
 
         <p className="text-gray-600 dark:text-gray-300 mb-5 leading-relaxed">
-          Your session will expire in{' '}
+          {t.expiry}{' '}
           <strong className="text-[#00bfa6]">
             {secondsLeft}
           </strong>{' '}
-          seconds.
+          {t.seconds}
         </p>
 
         <div className="flex justify-center gap-4">
@@ -112,14 +118,14 @@ export default function AutoLogoutModal({
             }}
             className="px-4 py-2 rounded-lg bg-[#00bfa6] text-white font-medium shadow-md hover:opacity-90 transition"
           >
-            I’m here
+            {t.stay}
           </button>
 
           <button
             onClick={safeLogout}
             className="px-4 py-2 rounded-lg bg-red-500 text-white font-medium shadow-md hover:opacity-90 transition"
           >
-            Logout
+            {t.logout}
           </button>
         </div>
       </div>

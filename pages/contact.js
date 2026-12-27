@@ -1,5 +1,7 @@
 //pages/contact.js
 'use client';
+import { useLanguage } from "../contexts/LanguageContext";
+import { publicPages } from "../locales/publicPages";
 import SiteHead from "../components/SiteHead";
 import { useState, useEffect, useRef } from 'react';
 import Header from '../components/Header';
@@ -8,6 +10,8 @@ import apiClient from '../utils/apiClient';
 import ReCAPTCHA from 'react-google-recaptcha';
 
 export default function ContactPage() {
+  const { lang, dir } = useLanguage();
+  const t = publicPages[lang];
   // 🧱 حالت اولیه فرم
   const [formData, setFormData] = useState({
     email: '',
@@ -45,7 +49,7 @@ export default function ContactPage() {
     if (e.target.name === 'email' && e.target.value) {
       setErrors((prev) => ({
         ...prev,
-        email: validateEmail(e.target.value) ? '' : 'Invalid email format',
+        email: validateEmail(e.target.value) ? '' : 'emailFormat',
       }));
     }
   };
@@ -63,13 +67,13 @@ export default function ContactPage() {
     const newErrors = {};
 
     if (!validateEmail(email)) {
-      newErrors.email = 'Enter a valid email address';
+      newErrors.email = 'emailValid';
     }
     if (!message || message.length > 3000) {
-      newErrors.message = 'Enter a message of up to 3000 characters';
+      newErrors.message = 'length';
     }
     if (!captchaToken) {
-      newErrors.captcha = 'Please verify reCAPTCHA';
+      newErrors.captcha = 'captcha';
     }
 
     if (Object.keys(newErrors).length) {
@@ -93,10 +97,7 @@ export default function ContactPage() {
         throw new Error('Unexpected unblock response');
       }
 
-      setSuccess(
-        res.data.message ||
-        'If this account is eligible, a verification link may be sent to its registered email address.'
-      );
+      setSuccess(res.data.message || publicPages.en.eligible);
 
       setFormData({ email: '', message: '' });
       setCaptchaToken(null);
@@ -105,14 +106,14 @@ export default function ContactPage() {
       const status = err.response?.status;
       const message =
         status === 404
-          ? 'This service is currently unavailable.'
+          ? 'unavailable'
           : status === 503
-            ? 'Verification is temporarily unavailable. Please try again later.'
+            ? 'later'
             : status === 403
-              ? 'This request cannot be submitted.'
+              ? 'blocked'
               : status === 400
-                ? 'Please check your information and verification.'
-                : 'Unable to submit your request. Please try again later.';
+                ? 'checkInput'
+                : 'retry';
 
       setErrors({ global: message });
       setCaptchaToken(null);
@@ -132,10 +133,10 @@ export default function ContactPage() {
           color: "var(--text)",
         }}
       >
-        <SiteHead title="Contact IranConnect" />
+        <SiteHead title={t.contact} />
         <Header />
   
-        <main
+        <main lang={lang} dir={dir}
           style={{
             flex: 1,
             display: "flex",
@@ -159,43 +160,43 @@ export default function ContactPage() {
                 : "6px 6px 15px rgba(0,0,0,0.1), -6px -6px 15px rgba(255,255,255,0.4)",
           }}
         >
-          <h1 className="text-2xl font-semibold text-center mb-6">Request Account Unblock</h1>
+          <h1 className="text-2xl font-semibold text-center mb-6">{t.requestUnblock}</h1>
 
           {/* پیام‌های وضعیت */}
-          {errors.global && <p role="alert" className="text-red-500 text-sm mb-3">{errors.global}</p>}
-          {success && <p role="status" className="text-green-500 text-sm mb-3">{success}</p>}
+          {errors.global && <p role="alert" className="text-red-500 text-sm mb-3">{t[errors.global]}</p>}
+          {success && <p role="status" className="text-green-500 text-sm mb-3">{lang === "fa" && success === publicPages.en.eligible ? t.eligible : success}</p>}
 
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
-            <label htmlFor="contact-email" className="sr-only">Registered email address</label>
+            <label htmlFor="contact-email" className="sr-only">{t.registered}</label>
             <input
               id="contact-email"
               required
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? "contact-email-error" : undefined}
-              type="email"
+              type="email" dir="ltr"
               name="email"
-              placeholder="Registered email address"
+              placeholder={t.registered}
               value={formData.email}
               onChange={handleChange}
               className={`input-default w-full ${errors.email ? 'border-red-500' : ''}`}
             />
-            {errors.email && <p id="contact-email-error" role="alert" className="text-red-500 text-xs">{errors.email}</p>}
+            {errors.email && <p id="contact-email-error" role="alert" className="text-red-500 text-xs">{t[errors.email]}</p>}
 
-            <label htmlFor="contact-message" className="sr-only">Explain your account unblock request</label>
+            <label htmlFor="contact-message" className="sr-only">{t.explain}</label>
             <textarea
-              id="contact-message"
+              id="contact-message" dir="auto"
               required
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? "contact-message-error" : undefined}
               name="message"
-              placeholder="Explain your account unblock request"
+              placeholder={t.explain}
               rows="4"
               maxLength={3000}
               value={formData.message}
               onChange={handleChange}
               className="input-default w-full"
             />
-            {errors.message && <p id="contact-message-error" role="alert" className="text-red-500 text-xs">{errors.message}</p>}
+            {errors.message && <p id="contact-message-error" role="alert" className="text-red-500 text-xs">{t[errors.message]}</p>}
 
             {/* 🔐 Google reCAPTCHA */}
             <div className="flex justify-center my-3">
@@ -205,10 +206,10 @@ export default function ContactPage() {
                 onChange={(token) => setCaptchaToken(token)}
               />
             </div>
-            {errors.captcha && <p id="contact-captcha-error" role="alert" className="text-red-500 text-xs text-center">{errors.captcha}</p>}
+            {errors.captcha && <p id="contact-captcha-error" role="alert" className="text-red-500 text-xs text-center">{t[errors.captcha]}</p>}
 
             <button type="submit" disabled={loading} className="btn-primary w-full">
-              {loading ? 'Sending...' : 'Send Verification Request'}
+              {loading ? t.sending : t.sendRequest}
             </button>
           </form>
         </div>

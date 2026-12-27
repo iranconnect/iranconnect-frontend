@@ -16,18 +16,25 @@ export const ACTIVE_LANGUAGES = Object.freeze([
 export const LANGUAGE_SWITCHING_ENABLED =
   ACTIVE_LANGUAGES.length > 1;
 
-export function resolveLaunchLanguage(value) {
+// Context-controlled UI only. Keep the existing EN-only gate for independent
+// legal, consent and claim controls until each is migrated to the shared state.
+export const INTERFACE_LANGUAGES = Object.freeze(
+  SUPPORTED_LANGUAGES.filter((code) => code === DEFAULT_LANGUAGE || code === "fa")
+);
+
+export function resolveLaunchLanguage(value, scope = "launch") {
   const normalized = String(value ?? "")
     .trim()
     .toLowerCase();
 
-  return ACTIVE_LANGUAGES.includes(normalized)
+  const active = scope === "ui" ? INTERFACE_LANGUAGES : ACTIVE_LANGUAGES;
+  return active.includes(normalized)
     ? normalized
     : DEFAULT_LANGUAGE;
 }
 
-export function getLaunchLanguageDirection(value) {
-  return resolveLaunchLanguage(value) === "fa"
+export function getLaunchLanguageDirection(value, scope = "launch") {
+  return resolveLaunchLanguage(value, scope) === "fa"
     ? "rtl"
     : "ltr";
 }
